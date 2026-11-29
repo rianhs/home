@@ -1,573 +1,436 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en" class="dark scroll-smooth scroll-pt-24">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metodologi Ilmiah · Prodi Kedokteran Hewan Unhas</title>
-<meta name="description" content="Portal mata kuliah Metodologi Ilmiah, Program Studi Kedokteran Hewan, Fakultas Kedokteran, Universitas Hasanuddin.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23059669'/%3E%3Ctext x='16' y='22' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='17' fill='%23fff' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
-<script>
-/* Tema: dibaca sebelum halaman digambar agar tidak berkedip. Kunci sama dengan rps.html. */
-(function () {
-  var t = null;
-  try { t = localStorage.getItem("mi-tema"); } catch (e) {}
-  document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
-})();
-</script>
-<script src="https://unpkg.com/lucide@latest"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rian Hari Suharto - Academic Profile</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!--
-╔══════════════════════════════════════════════════════════════════╗
-║  BAGIAN YANG DIEDIT                                               ║
-║  Semua isi halaman berasal dari objek MI di bawah ini.            ║
-║  - href kosong = tampil sebagai "Segera hadir".                   ║
-║  - Foto dosen: simpan di img/dosen/ dengan nama sesuai kolom foto ║
-║    (rasio 4:5, misalnya 800 × 1000 piksel). Jika foto belum ada,  ║
-║    kode dosen tampil sebagai pengganti.                           ║
-╚══════════════════════════════════════════════════════════════════╝
--->
-<script>
-const MI = {
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            950: '#0f172a',
+                        },
+                        // Adjusted to Teal to match the new Hero Section gradient perfectly
+                        accent: {
+                            400: '#2dd4bf', // teal-400
+                            500: '#14b8a6', // teal-500
+                            600: '#0d9488', // teal-600
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
 
-  tahun: "2026",
+    <style>
+        body {
+            overflow-x: hidden;
+        }
 
-  info: {
-    kode: "23C03112802",
-    bobot: "2 sks",
-    semester: "IV · semester genap",
-    sifat: "Mata kuliah wajib",
-    prasyarat: "Biostatistika",
-    koordinator: "drh. Rian Hari Suharto, M.Sc."
-  },
+        /* Blob Animations from AI-B */
+        @keyframes blob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        .animate-blob { animation: blob 8s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
 
-  deskripsi: "Mata kuliah wajib semester IV yang membekali mahasiswa dengan kemampuan menelaah dan membuat karya ilmiah secara sistematis, lalu mengomunikasikan karya ilmiah melalui poster dan presentasi lisan. Perkuliahan memakai pembelajaran berbasis kasus dan berbasis proyek, dan ditutup dengan presentasi proposal riset di hadapan dosen penguji.",
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
 
-  dosen: [
-    { kode: "RHS", nama: "drh. Rian Hari Suharto, M.Sc.", peran: "Koordinator", foto: "img/dosen/rhs.jpg" },
-    { kode: "DKS", nama: "Prof. Dr. drh. Dwi Kesuma Sari, APVet.", peran: "", foto: "img/dosen/dks.jpg" },
-    { kode: "FYP", nama: "Dr. drh. Fika Yuliza Purba, M.Sc.", peran: "", foto: "img/dosen/fyp.jpg" },
-    { kode: "AWJ", nama: "Abdul Wahid Jamaluddin, S.Farm., M.Farm., Apt.", peran: "", foto: "img/dosen/awj.jpg" },
-    { kode: "BY",  nama: "drh. Baso Yusuf, M.Sc.", peran: "", foto: "img/dosen/by.jpg" },
-    { kode: "KDK", nama: "drh. Kadek Dian Krisna Putri K., M.Sc.", peran: "", foto: "img/dosen/kdk.jpg" },
-    { kode: "AMK", nama: "drh. Anjani Marisa Kartikasari, M.Si.", peran: "", foto: "img/dosen/amk.jpg" }
-  ],
+        .glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(20, 184, 166, 0.3); /* Teal-500 with opacity */
+            box-shadow: 0 10px 30px -10px rgba(20, 184, 166, 0.15);
+        }
 
-  /* Kartu bergeser otomatis setiap sekian milidetik. 0 = mati. */
-  jedaCarousel: 5000,
-
-  perencanaan: [
-    { judul: "Rencana Pembelajaran Semester", singkat: "RPS", ikon: "calendar-range",
-      deskripsi: "Capaian pembelajaran, jadwal per pekan, penilaian, dan tim pengajar.",
-      href: "rps.html", label: "Buka RPS" },
-    { judul: "Satuan Acara Perkuliahan", singkat: "SAP", ikon: "list-checks",
-      deskripsi: "Rincian kegiatan dan alur pembelajaran untuk setiap pekan.",
-      href: "sap.html", label: "Buka SAP" }
-  ],
-
-  /* Tugas mengikuti penomoran RPS.
-     Formatif (Tugas 1–5): dikerjakan di lembar kerja, penilaian diri oleh mahasiswa.
-     Sumatif (Tugas 6–7): setiap tugas punya satu RTM dan satu rubrik. */
-  lembarKerja: "lembar-kerja.html",
-  tugas: [
-    { no: 1, sifat: "formatif", judul: "Calon topik riset", pekan: "Pekan 3–5" },
-    { no: 2, sifat: "formatif", judul: "Topik final dan kesenjangan riset", pekan: "Pekan 6" },
-    { no: 3, sifat: "formatif", judul: "Draf pendahuluan proposal", pekan: "Pekan 7" },
-    { no: 4, sifat: "formatif", judul: "Draf metode proposal", pekan: "Pekan 8–10" },
-    { no: 5, sifat: "formatif", judul: "Rencana penyajian data", pekan: "Pekan 11–12" },
-    { no: 6, sifat: "sumatif", judul: "Poster artikel ilmiah", ikon: "presentation", pekan: "Pekan 13–14", bobot: "10%",
-      deskripsi: "Membuat poster dari artikel riset terpublikasi yang relevan dengan topik proposal, lalu mempresentasikannya di hadapan dosen tim pengajar.",
-      rtm: "rtm-poster.html", rubrik: "rubrik-poster.html" },
-    { no: 7, sifat: "sumatif", judul: "Naskah dan presentasi proposal", ikon: "file-text", pekan: "Pekan 15–16", bobot: "70%",
-      deskripsi: "Menyusun naskah proposal riset final, lalu mempresentasikannya secara lisan di hadapan dosen penguji.",
-      rtm: "rtm-proposal.html", rubrik: "rubrik-proposal.html" }
-  ],
-
-  bahanAjar: {
-    href: "",   // isi jika halaman bahan ajar sudah siap, misalnya "bahan-ajar.html"
-    deskripsi: "Materi kuliah, bahan tayangan, dan latihan untuk setiap pekan."
-  }
-};
-</script>
-<style>
-/* Warna mengikuti rps.html: terang = marun di atas kertas, gelap = emerald */
-:root{
-  --paper:#F7F6F2; --surface:#FFFFFF; --sunk:#F0EEE8;
-  --ink:#1C1D1F; --ink-2:#45484D; --ink-3:#74777D;
-  --rule:#E3E1DA; --rule-2:#CDCAC1;
-  --accent:#8E2B1E; --tint:#F4E8E4; --on-accent:#fff;
-  --shadow:rgba(28,29,31,.18);
-  --sans:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --radius:8px;
-}
-[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#0B1120; --surface:#172033; --sunk:#222D44;
-  --ink:#F1F5F9; --ink-2:#CBD5E1; --ink-3:#94A3B8;
-  --rule:#2A3650; --rule-2:#3A4866;
-  --accent:#34d399; --tint:rgba(16,185,129,.16); --on-accent:#022c22;
-  --shadow:rgba(16,185,129,.3);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
-p,dl,dd{margin:0}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-[data-theme="dark"] ::selection{background:rgba(16,185,129,.3)}
-
-.wrap{max-width:1180px;margin:0 auto;padding-inline:28px}
-.box{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius)}
-
-/* Kepala */
-.hero{padding-block:72px 8px;text-align:center}
-.hero-icon{display:inline-flex;padding:14px;border-radius:50%;background:var(--tint);color:var(--accent);margin-bottom:20px}
-.hero-icon svg{width:36px;height:36px}
-.hero h1{font-size:clamp(2.4rem,6vw,3.75rem);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin-bottom:18px}
-.hero p{color:var(--ink-2);max-width:640px;margin:0 auto;font-size:1.0625rem}
-
-/* Bagian */
-main{padding-block:56px 96px;display:flex;flex-direction:column;gap:80px}
-.sec-head{margin-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.eyebrow{font:600 .75rem/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
-.sec-head h2{font-size:1.6rem;line-height:1.2}
-.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:var(--sunk);color:var(--ink-2);font-size:.75rem;font-weight:600;white-space:nowrap}
-.tag-accent{background:var(--tint);color:var(--accent)}
-.code{font-weight:600;font-size:.8125rem;letter-spacing:.02em;color:var(--ink-3)}
-
-/* Informasi umum */
-.info{display:grid;grid-template-columns:2fr 3fr;gap:16px}
-.desc{padding:24px;color:var(--ink-2);font-size:.95rem;line-height:1.7}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.facts div{padding:16px 18px}
-.facts dt{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
-.facts dd{font-weight:600;font-size:.95rem;line-height:1.4}
-
-/* Dosen */
-.nav{display:flex;gap:8px;flex:none}
-.carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:2px 2px 6px;margin:-2px -2px 0}
-.carousel::-webkit-scrollbar{display:none}
-.carousel{scroll-padding-inline:2px;cursor:grab}
-.carousel.geser{scroll-snap-type:none;cursor:grabbing;-webkit-user-select:none;user-select:none}
-.ctl[hidden]{display:none}
-.person{flex:none;width:240px;scroll-snap-align:start;padding:14px;display:flex;flex-direction:column}
-.photo{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--tint);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.9rem;letter-spacing:.04em;margin-bottom:14px}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.p-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.p-name{font-size:.95rem;line-height:1.4}
-
-/* Kartu */
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{padding:24px;display:flex;flex-direction:column}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
-.icon{display:inline-flex;padding:10px;border-radius:var(--radius);background:var(--tint);color:var(--accent);transition:background .2s,color .2s}
-.icon svg{width:22px;height:22px}
-.card h3{font-size:1.1rem;line-height:1.35;margin-bottom:8px;transition:color .2s}
-.card > p{color:var(--ink-2);font-size:.92rem;flex:1}
-.card-foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule)}
-.soon{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.is-off{opacity:.65}
-.is-off .icon{background:var(--sunk);color:var(--ink-3)}
-.card-link{transition:border-color .2s,box-shadow .2s,transform .2s}
-.card-link:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 28px -14px var(--shadow)}
-.card-link:hover h3{color:var(--accent)}
-.card-link:hover .icon{background:var(--accent);color:var(--on-accent)}
-.go{display:flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;font-size:.9rem}
-.go svg,.link svg{width:16px;height:16px;flex:none;transition:transform .2s}
-.card-link:hover .go svg{transform:translateX(3px)}
-
-/* Tugas */
-.meta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.8125rem;color:var(--ink-3);margin-bottom:10px}
-.meta span{display:flex;align-items:center;gap:6px}
-.meta svg{width:14px;height:14px;color:var(--accent)}
-.links{display:flex;flex-direction:column;gap:2px;padding-top:8px}
-.link{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 -8px;padding:8px;border-radius:6px;font-size:.9rem;font-weight:600;color:var(--accent);transition:background .2s}
-.link span{display:flex;align-items:center;gap:8px}
-a.link:hover{background:var(--tint)}
-a.link:hover > svg{transform:translateX(3px)}
-.link.off{color:var(--ink-3)}
-.link.off small{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
-
-/* Tahapan tugas */
-.stage{margin-bottom:28px}
-.stage:last-child{margin-bottom:0}
-.stage-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:14px;flex-wrap:wrap}
-.stage-head h3{font-size:1.05rem;display:flex;align-items:center;gap:10px}
-.stage-head p{color:var(--ink-2);font-size:.9rem;max-width:640px;margin-top:4px}
-.grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.mini{padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.mini h3{font-size:.95rem;line-height:1.35;margin:4px 0 0;transition:color .2s}
-.mini .wk{font-size:.8rem;color:var(--ink-3);flex:1}
-.mini .go{font-size:.82rem;margin-top:8px}
-
-/* Bahan ajar */
-.wide{padding:28px;display:flex;align-items:center;gap:24px}
-.wide-text{flex:1}
-.wide-title{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.wide-title .icon{padding:8px}
-.wide-title .icon svg{width:20px;height:20px}
-.wide p{color:var(--ink-2);font-size:.92rem;max-width:640px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:var(--radius);font-size:.9rem;font-weight:600;white-space:nowrap}
-.btn svg{width:16px;height:16px}
-.btn-primary{background:var(--accent);color:var(--on-accent);transition:filter .2s,box-shadow .2s}
-.btn-primary:hover{filter:brightness(1.1)}
-.btn-off{background:var(--sunk);border:1px solid var(--rule-2);color:var(--ink-3);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
-
-footer{border-top:1px solid var(--rule);padding:28px 0;text-align:center;font-size:.8125rem;color:var(--ink-3)}
-
-/* Tombol bundar: tema dan geser carousel */
-.theme-ctl{position:fixed;top:14px;right:16px;z-index:45}
-.ctl{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--rule-2);background:var(--surface);color:var(--ink-2);cursor:pointer;padding:0;transition:color .2s,border-color .2s,box-shadow .2s}
-.ctl:hover{color:var(--accent);border-color:var(--accent)}
-.ctl svg{width:18px;height:18px}
-.ic-sun{display:none}
-[data-theme="dark"] .ic-sun{display:block}
-[data-theme="dark"] .ic-moon{display:none}
-
-/* Sentuhan mode gelap, sama dengan rps.html */
-[data-theme="dark"] .hero h1{background:linear-gradient(90deg,#34d399,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-[data-theme="dark"] .eyebrow{text-shadow:0 0 18px rgba(52,211,153,.45)}
-[data-theme="dark"] .card-link:hover{border-color:rgba(16,185,129,.45)}
-[data-theme="dark"] .person{transition:border-color .2s,box-shadow .2s}
-[data-theme="dark"] .person:hover{border-color:rgba(16,185,129,.45);box-shadow:0 8px 24px -12px rgba(16,185,129,.3)}
-[data-theme="dark"] .ctl:hover,[data-theme="dark"] .btn-primary:hover{box-shadow:0 0 16px -4px rgba(52,211,153,.6)}
-
-/* Cahaya latar (mode gelap) */
-@keyframes blob{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-50px) scale(1.1)}66%{transform:translate(-20px,20px) scale(.9)}}
-.bg-fx{display:none}
-[data-theme="dark"] .bg-fx{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.bg-fx span{position:absolute;width:24rem;height:24rem;border-radius:50%;filter:blur(64px);opacity:.12;animation:blob 12s ease-in-out infinite}
-.bg-fx span:nth-child(1){top:2.5rem;left:2.5rem;background:#059669}
-.bg-fx span:nth-child(2){top:6rem;right:2.5rem;background:#2563eb;animation-delay:-4s}
-.bg-fx span:nth-child(3){bottom:2.5rem;left:33%;background:#9333ea;opacity:.08;animation-delay:-8s}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .bg-fx span{animation:none}
-}
-
-/* Responsif */
-@media (max-width:1023px){
-  .info{grid-template-columns:1fr}
-  .grid-5{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:720px){
-  body{font-size:15px}
-  .wrap{padding-inline:20px}
-  .hero{padding-block-start:64px}
-  main{gap:64px;padding-block-start:40px}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid-2{grid-template-columns:1fr}
-  .grid-5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
-  .grid-5::-webkit-scrollbar{display:none}
-  .mini{flex:none;width:200px;scroll-snap-align:start}
-  .person{width:220px}
-  .wide{flex-direction:column;align-items:stretch}
-  .theme-ctl{top:10px;right:10px}
-  .ctl{width:36px;height:36px}
-}
-</style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
 </head>
-<body>
+<body class="min-h-screen relative bg-slate-950 text-slate-100 font-sans antialiased selection:bg-accent-500/30">
 
-<div class="bg-fx" aria-hidden="true"><span></span><span></span><span></span></div>
-
-<div class="theme-ctl">
-  <button class="ctl" type="button" id="theme-toggle">
-    <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  </button>
-</div>
-
-<header class="hero wrap">
-  <div class="hero-icon"><i data-lucide="book-open-text"></i></div>
-  <h1>Metodologi Ilmiah</h1>
-  <p>Portal mata kuliah Metodologi Ilmiah untuk mahasiswa S1 Kedokteran Hewan Fakultas Kedokteran Universitas Hasanuddin</p>
-</header>
-
-<main class="wrap">
-
-  <section id="informasi">
-    <div class="sec-head"><div><p class="eyebrow">Informasi umum</p><h2>Tentang mata kuliah</h2></div></div>
-    <div class="info">
-      <p id="deskripsi" class="box desc"></p>
-      <dl id="facts" class="facts"></dl>
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-10 left-10 w-72 h-72 md:w-96 md:h-96 bg-teal-600 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob"></div>
+        <div class="absolute top-20 right-10 w-72 h-72 md:w-96 md:h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-10 left-1/3 w-72 h-72 md:w-96 md:h-96 bg-violet-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-4000"></div>
     </div>
-  </section>
 
-  <section id="dosen">
-    <div class="sec-head">
-      <div><p class="eyebrow">Tim pengajar</p><h2>Dosen</h2></div>
-      <div class="nav">
-        <button id="dosen-jeda" class="ctl" type="button" hidden></button>
-        <button id="dosen-prev" class="ctl" type="button" aria-label="Geser ke dosen sebelumnya"><i data-lucide="chevron-left"></i></button>
-        <button id="dosen-next" class="ctl" type="button" aria-label="Geser ke dosen berikutnya"><i data-lucide="chevron-right"></i></button>
-      </div>
-    </div>
-    <div id="daftar-dosen" class="carousel" tabindex="0" role="region" aria-label="Daftar dosen, geser atau seret untuk melihat semua"></div>
-  </section>
+    <nav class="sticky top-0 z-50 glass-panel border-b border-slate-800/50 bg-[#0f172a]/80">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-accent-500/10 border border-accent-500/20 flex items-center justify-center text-accent-500 font-bold text-sm">
+                    RHS
+                </div>
+                <h1 class="font-bold text-sm tracking-wide text-slate-200">Rian Hari Suharto</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#courses" class="text-sm font-medium text-slate-400 hover:text-accent-400 transition-colors hidden sm:block">Courses</a>
+                <a href="#ai-tools" class="text-sm font-medium text-slate-400 hover:text-accent-400 transition-colors hidden sm:block">AI Tools</a>
+                <a href="#research" class="text-sm font-medium text-slate-400 hover:text-accent-400 transition-colors hidden sm:block">Research</a>
+                <a href="cv.html" class="px-4 py-2 bg-slate-800 border border-slate-700 text-slate-200 rounded-lg text-xs font-semibold hover:bg-slate-700 hover:border-accent-500/50 hover:text-white transition-all flex items-center gap-1.5">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i> View CV
+                </a>
+            </div>
+        </div>
+    </nav>
 
-  <section id="perencanaan">
-    <div class="sec-head"><div><p class="eyebrow">Perangkat pembelajaran</p><h2>Rencana perkuliahan</h2></div></div>
-    <div id="daftar-perencanaan" class="grid-2"></div>
-  </section>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24 pb-24">
 
-  <section id="tugas">
-    <div class="sec-head"><div><p class="eyebrow">Proyek riset</p><h2>Tugas dan penilaian</h2></div></div>
-    <div class="stage">
-      <div class="stage-head">
-        <div><h3>Tahap formatif <span class="tag">Tanpa nilai</span></h3>
-          <p>Tugas 1 sampai 5 dikerjakan bertahap di lembar kerja dan menjadi bahan penilaian diri oleh mahasiswa. Dosen dapat menjadi tempat konsultasi bila dibutuhkan.</p></div>
-        <a id="tombol-lembar" class="btn btn-primary" href="#">Buka lembar kerja <i data-lucide="arrow-right"></i></a>
-      </div>
-      <div id="daftar-formatif" class="grid-5"></div>
-    </div>
-    <div class="stage">
-      <div class="stage-head"><div><h3>Tahap sumatif <span class="tag tag-accent">Penilaian oleh dosen</span></h3>
-        <p>Tugas 6 dan 7 memakai rubrik penilaian dan menentukan nilai akhir.</p></div></div>
-      <div id="daftar-tugas" class="grid-2"></div>
-    </div>
-  </section>
+        <section id="hero" class="pt-6">
+            <div class="flex flex-col sm:flex-row sm:items-start gap-6 md:gap-8">
+                
+                <div class="w-40 h-40 md:w-52 md:h-52 rounded-2xl overflow-hidden shrink-0 border-2 border-accent-500/30 shadow-[0_0_32px_rgba(20,184,166,0.15)]">
+                    <img src="img/foto-profil.jpg" alt="Rian Hari Suharto" class="w-full h-full object-cover block">
+                </div>
 
-  <section id="bahan-ajar">
-    <div class="sec-head"><div><p class="eyebrow">Belajar</p><h2>Bahan ajar</h2></div></div>
-    <div id="kartu-bahan"></div>
-  </section>
+                <div class="flex-1">
+                    <p class="text-accent-400 text-sm font-mono tracking-widest mb-3 uppercase">DVM., M.Sc.</p>
+                    <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-5 text-transparent bg-clip-text bg-gradient-to-r from-accent-400 via-cyan-300 to-blue-400 leading-none">
+                        Rian Hari Suharto
+                    </h1>
+                    <p class="text-slate-400 text-base leading-relaxed max-w-lg mb-8">
+                        Lecturer at <strong class="text-slate-200 font-semibold">Hasanuddin University</strong>, Makassar, Indonesia. Former quarantine medical veterinarian. Exploring the intersection of Veterinary Education, Veterinary Epidemiology, and One Welfare.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="mailto:rianhs.89@gmail.com" class="p-3 rounded-xl bg-slate-800/50 border border-slate-700 text-slate-400 hover:bg-accent-500/10 hover:border-accent-500/30 hover:text-accent-400 transition-all" title="Personal Email"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                        <a href="mailto:rianhs@unhas.ac.id" class="p-3 rounded-xl bg-slate-800/50 border border-slate-700 text-slate-400 hover:bg-accent-500/10 hover:border-accent-500/30 hover:text-accent-400 transition-all" title="Academic Email"><i data-lucide="mail" class="w-5 h-5"></i></a>
+                        <a href="https://instagram.com/rianhs_" target="_blank" class="p-3 rounded-xl bg-slate-800/50 border border-slate-700 text-slate-400 hover:bg-accent-500/10 hover:border-accent-500/30 hover:text-accent-400 transition-all" title="Instagram"><i data-lucide="camera" class="w-5 h-5"></i></a>
+						<a href="https://www.youtube.com/@RianHS" target="_blank" class="p-3 rounded-xl bg-slate-800/50 border border-slate-700 text-slate-400 hover:bg-accent-500/10 hover:border-accent-500/30 hover:text-accent-400 transition-all" title="YouTube"><i data-lucide="play-circle" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-</main>
+        <section id="courses">
+            <div class="mb-8 border-l-4 border-accent-500 pl-4">
+                <h2 class="text-2xl font-bold text-white">Courses</h2>
+                <p class="text-slate-400 text-sm mt-1">Undergraduate (Bachelor of Veterinary Science) and Professional (Doctor of Veterinary Medicine) Phase of Veterinary Education in Hasanuddin University.</p>
+            </div>
 
-<footer><div class="wrap" id="footer-teks"></div></footer>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <a href="https://rianhs.github.io/kesrawan-kesmavet/" target="_blank" class="glass-card rounded-2xl p-6 group block">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-accent-500/20 rounded-lg text-accent-400 group-hover:bg-accent-500 group-hover:text-white transition-colors">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex flex-col items-end gap-1">
+                            <span class="bg-accent-500/20 text-accent-300 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Undergraduate Program</span>
+                            <span class="text-xs text-slate-500 font-medium">3rd Semester</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-slate-100 group-hover:text-accent-400 transition-colors">Animal Welfare & Veterinary Public Health</h3>
+                    <div class="flex items-center text-sm text-accent-400 font-bold mt-6 pt-4 border-t border-accent-500/30">
+                        Open Portal <i data-lucide="arrow-right" class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+                
+                <div class="glass-panel rounded-2xl p-6 opacity-60 flex flex-col justify-between border border-slate-800">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 bg-slate-800 rounded-lg text-slate-500">
+                                <i data-lucide="calculator" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="bg-slate-800 text-slate-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Undergraduate Program</span>
+                                <span class="text-xs text-slate-500 font-medium">3rd Semester</span>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-300">Biostatistics</h3>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 pt-4 border-t border-slate-800">Coming Soon</div>
+                </div>
+				
+                <a href="https://rianhs.github.io/metodologi-ilmiah/" target="_blank" class="glass-card rounded-2xl p-6 group block">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-accent-500/20 rounded-lg text-accent-400 group-hover:bg-accent-500 group-hover:text-white transition-colors">
+                            <i data-lucide="book-open-text" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex flex-col items-end gap-1">
+                            <span class="bg-accent-500/20 text-accent-300 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Undergraduate Program</span>
+                            <span class="text-xs text-slate-500 font-medium">4th Semester</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-slate-100 group-hover:text-accent-400 transition-colors">Scientific Methodology</h3>
+                    <div class="flex items-center text-sm text-accent-400 font-bold mt-6 pt-4 border-t border-accent-500/30">
+                        Open Portal <i data-lucide="arrow-right" class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
 
-<script>
-(() => {
-"use strict";
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+                <div class="glass-panel rounded-2xl p-6 opacity-60 flex flex-col justify-between border border-slate-800">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 bg-slate-800 rounded-lg text-slate-500">
+                                <i data-lucide="beef" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="bg-slate-800 text-slate-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Undergraduate Program</span>
+                                <span class="text-xs text-slate-500 font-medium">5th Semester</span>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-300">Food Hygiene of Animal Origin</h3>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 pt-4 border-t border-slate-800">Coming Soon</div>
+                </div>
 
-/* Komponen kecil */
-const icon = ikon => `<span class="icon"><i data-lucide="${esc(ikon)}"></i></span>`;
-const tag = (txt, aktif) => `<span class="tag${aktif ? " tag-accent" : ""}">${esc(txt)}</span>`;
+                <a href="https://rianhs.github.io/epidemiologi-dan-ekonomi-veteriner/" target="_blank" class="glass-card rounded-2xl p-6 group block">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-accent-500/20 rounded-lg text-accent-400 group-hover:bg-accent-500 group-hover:text-white transition-colors">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex flex-col items-end gap-1">
+                            <span class="bg-accent-500/20 text-accent-300 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Undergraduate Program</span>
+                            <span class="text-xs text-slate-500 font-medium">6th Semester</span>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-slate-100 group-hover:text-accent-400 transition-colors">Veterinary Epidemiology and Economics</h3>
+                    <div class="flex items-center text-sm text-accent-400 font-bold mt-6 pt-4 border-t border-accent-500/30">
+                        Open Portal <i data-lucide="arrow-right" class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
 
-/* Informasi umum */
-function renderInfo() {
-  $("deskripsi").textContent = MI.deskripsi;
-  const I = MI.info;
-  $("facts").innerHTML = [
-    ["Kode", I.kode], ["Bobot", I.bobot], ["Semester", I.semester],
-    ["Sifat", I.sifat], ["Prasyarat", I.prasyarat], ["Koordinator", I.koordinator]
-  ].map(([k, v]) => `<div class="box"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-}
+                <div class="glass-panel rounded-2xl p-6 opacity-60 flex flex-col justify-between border border-slate-800">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 bg-slate-800 rounded-lg text-slate-500">
+                                <i data-lucide="scale" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="bg-slate-800 text-slate-400 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide">Undergraduate Program</span>
+                                <span class="text-xs text-slate-500 font-medium">6th Semester</span>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-300">Veterinary Regulation and Ethics</h3>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 pt-4 border-t border-slate-800">Coming Soon</div>
+                </div>
 
-/* Dosen: kartu vertikal. Jika foto gagal dimuat, kode dosen tampil sebagai pengganti.
-   Daftar dirangkai tiga kali agar bisa berputar tanpa ujung. Salinan di kiri dan kanan disembunyikan dari pembaca layar. */
-function renderDosen() {
-  const kartu = salinan => MI.dosen.map(d => `
-    <article class="box person"${salinan ? ' aria-hidden="true"' : ""}>
-      <div class="photo">${esc(d.kode)}${d.foto ? `<img src="${esc(d.foto)}" alt="Foto ${esc(d.nama)}" loading="lazy" draggable="false" onerror="this.remove()">` : ""}</div>
-      <div class="p-meta"><span class="code">${esc(d.kode)}</span>${d.peran ? tag(d.peran, true) : ""}</div>
-      <h3 class="p-name">${esc(d.nama)}</h3>
-    </article>`).join("");
-  $("daftar-dosen").innerHTML = kartu(true) + kartu(false) + kartu(true);
-}
+                <div class="glass-panel rounded-2xl p-6 opacity-60 flex flex-col justify-between border border-slate-800">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 bg-slate-800 rounded-lg text-slate-500">
+                                <i data-lucide="building-2" class="w-6 h-6"></i>
+                            </div>
+                            <span class="bg-[#5a4d72]/30 text-[#8b7db3] text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide border border-[#5a4d72]/50">Professional Program</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-300">Vet Public Health, Epidemiology, and Official Services</h3>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 pt-4 border-t border-slate-800">Coming Soon</div>
+                </div>
 
-/* Carousel: berputar, otomatis dengan tombol jeda, tombol geser, seret tetikus, sentuh, papan ketik */
-function setupCarousel() {
-  const track = $("daftar-dosen"), tombolJeda = $("dosen-jeda");
-  const behavior = reduceMotion ? "auto" : "smooth";
-  const jumlah = MI.dosen.length;
-  const step = () => track.children[1].offsetLeft - track.children[0].offsetLeft;
-  const putaran = () => step() * jumlah;
-  /* Kembalikan posisi ke salinan tengah. Isi tiap salinan sama, jadi perpindahan tidak terlihat. */
-  const normal = () => {
-    const p = putaran(), x = track.scrollLeft;
-    const geser = x < p * .5 ? p : x >= p * 1.5 ? -p : 0;
-    if (geser) track.scrollLeft = x + geser;
-    return geser;
-  };
-  const go = dir => { normal(); track.scrollBy({ left: dir * step(), behavior }); };
+                <div class="glass-panel rounded-2xl p-6 opacity-60 flex flex-col justify-between border border-slate-800">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="p-3 bg-slate-800 rounded-lg text-slate-500">
+                                <i data-lucide="plane-takeoff" class="w-6 h-6"></i>
+                            </div>
+                            <span class="bg-[#5a4d72]/30 text-[#8b7db3] text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wide border border-[#5a4d72]/50">Professional Program</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-slate-300">Quarantine Field Practice</h3>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 pt-4 border-t border-slate-800">Coming Soon</div>
+                </div>
+            </div>
+        </section>
 
-  let timer = null, jedaPengguna = false, diArahkan = false, disentuh = false, terlihat = true, seret = null, tunda, lanjut;
-  const otomatis = !reduceMotion && MI.jedaCarousel > 0;
-  const atur = () => {
-    clearInterval(timer); timer = null;
-    if (otomatis && !jedaPengguna && !diArahkan && !disentuh && !seret && terlihat && !document.hidden && !track.matches(":focus-visible"))
-      timer = setInterval(() => go(1), MI.jedaCarousel);
-  };
+        <section id="ai-tools">
+            <div class="mb-8 border-l-4 border-accent-500 pl-4">
+                <h2 class="text-2xl font-bold text-white">AI Tools & Prompts</h2>
+                <p class="text-slate-400 text-sm mt-1">Prompt templates and custom AI assistants for students and colleagues, now in a dedicated repository.</p>
+            </div>
 
-  /* Tombol jeda dan putar */
-  const gambarJeda = () => {
-    const label = jedaPengguna ? "Putar geser otomatis" : "Jeda geser otomatis";
-    tombolJeda.setAttribute("aria-label", label); tombolJeda.title = label;
-    tombolJeda.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${jedaPengguna ? '<path d="M7 4.5v15l13-7.5z"/>' : '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'}</svg>`;
-  };
-  tombolJeda.hidden = !otomatis;
-  gambarJeda();
-  tombolJeda.addEventListener("click", () => { jedaPengguna = !jedaPengguna; gambarJeda(); atur(); });
-  $("dosen-prev").addEventListener("click", () => { go(-1); atur(); });
-  $("dosen-next").addEventListener("click", () => { go(1); atur(); });
+            <!-- Setelah repo baru siap: ganti <div> pembungkus kartu ini menjadi <a href="URL_REPO_BARU" target="_blank" ...> dan ganti label "Coming Soon" menjadi "Open Repository" -->
+            <div class="glass-panel rounded-2xl p-6 opacity-60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-slate-800">
+                <div class="flex items-start gap-4">
+                    <div class="p-3 bg-slate-800 rounded-lg text-slate-500 shrink-0">
+                        <i data-lucide="library" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-1 text-slate-300">Prompt Library & Custom AI Assistants</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed">Structured prompt frameworks for self-directed learning.</p>
+                    </div>
+                </div>
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider shrink-0">Coming Soon</div>
+            </div>
+        </section>
 
-  /* Setelah gerakan berhenti */
-  const tenang = () => {
-    if (seret || disentuh) return;
-    track.classList.remove("geser");
-    normal();
-  };
-  track.addEventListener("scroll", () => { clearTimeout(tunda); tunda = setTimeout(tenang, 140); }, { passive: true });
+        <section id="research" class="grid lg:grid-cols-2 gap-12">
+            
+            <div>
+                <div class="mb-8 border-l-4 border-accent-500 pl-4">
+                    <h2 class="text-2xl font-bold text-white">Research & Publications</h2>
+                </div>
+                
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-6">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Interests</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-md text-xs text-slate-300">Veterinary Epidemiology</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-md text-xs text-slate-300">One Welfare</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-md text-xs text-slate-300">One Health</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-md text-xs text-slate-300">Animal Welfare</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-md text-xs text-slate-300">AI in Vet Education</span>
+                            <span class="px-3 py-1 bg-slate-800 border border-slate-700 rounded-md text-xs text-slate-300">Vet Public Health</span>
+                        </div>
+                    </div>
 
-  /* Seret dengan tetikus. Layar sentuh memakai geser bawaan peramban. */
-  track.addEventListener("pointerdown", e => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
-    e.preventDefault();
-    seret = { x: e.clientX, kiri: track.scrollLeft, akhirX: e.clientX, waktu: e.timeStamp, laju: 0 };
-    track.setPointerCapture(e.pointerId);
-    track.classList.add("geser");
-    atur();
-  });
-  track.addEventListener("pointermove", e => {
-    if (!seret) return;
-    track.scrollLeft = seret.kiri - (e.clientX - seret.x);
-    seret.kiri += normal();
-    const dt = e.timeStamp - seret.waktu;
-    if (dt > 0) seret.laju = (e.clientX - seret.akhirX) / dt;
-    seret.akhirX = e.clientX; seret.waktu = e.timeStamp;
-  });
-  const lepas = e => {
-    if (!seret) return;
-    const diam = e.timeStamp - seret.waktu > 80;
-    const dorong = diam ? 0 : Math.max(-2, Math.min(2, seret.laju)) * 180;
-    const tujuan = Math.round((track.scrollLeft - dorong) / step()) * step();
-    seret = null;
-    track.scrollTo({ left: tujuan, behavior });
-    clearTimeout(tunda); tunda = setTimeout(tenang, 140);
-    atur();
-  };
-  track.addEventListener("pointerup", lepas);
-  track.addEventListener("pointercancel", lepas);
+                    <div class="border-t border-slate-800 pt-6">
+                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Selected Publications</h4>
+                        <div class="space-y-4">
+                            <a href="https://doi.org/10.1186/s12917-025-05274-x" target="_blank" class="block p-4 rounded-xl border border-transparent hover:bg-slate-800 hover:border-slate-700 transition-all group">
+                                <h5 class="font-medium text-slate-200 group-hover:text-accent-400 transition-colors mb-1 leading-snug">Development and Validation of A Custom Matrix-Assisted Laser Desorption/Ionization Time-of-Flight Mass Spectrometry (MALDI-TOF MS) Peptide Database for the Rapid and Accurate Identification of Aeromonas spp. isolated from diseased fish</h5>
+                                <p class="text-xs text-slate-500">2026 · <span class="italic">BMC Veterinary Research</span> · M.F. Mursalim, H.M. Raharjo, H. Budiyansah, P. Chokmangmeepisarn, M. Mabrok, J. Yindee, P. Piamsomboon, M. Hatta, R.H. Suharto, and C. Rodkhum.</p>
+                            </a>
+                            <a href="https://doi.org/10.5455/OVJ.2025.v15.i10.18" target="_blank" class="block p-4 rounded-xl border border-transparent hover:bg-slate-800 hover:border-slate-700 transition-all group">
+                                <h5 class="font-medium text-slate-200 group-hover:text-accent-400 transition-colors mb-1 leading-snug">Veterinary Education and Sustainable Development Goals: A Perspective from Professional Students in Indonesia</h5>
+                                <p class="text-xs text-slate-500">2025 · <span class="italic">Open Veterinary Journal</span> · R.H. Suharto, B. Yusuf, and A.A.P.J. Wahyuda</p>
+                            </a>
+                            <a href="https://doi.org/10.47278/journal.ijvs/2025.070" target="_blank" class="block p-4 rounded-xl border border-transparent hover:bg-slate-800 hover:border-slate-700 transition-all group">
+                                <h5 class="font-medium text-slate-200 group-hover:text-accent-400 transition-colors mb-1 leading-snug">Exploration of Tuberculosis Transmission between Humans and Cows through Milk Testing in South Sulawesi, Indonesia</h5>
+                                <p class="text-xs text-slate-500">2025 · <span class="italic">International Journal of Veterinary Science</span> ·  A.A.P.J. Wahyuda, R.H. Suharto, M. Muflih, Rasdiyanah, and M. Danawir</p>
+                            </a>
+                        </div>
+                    </div>
+					
+					<div class="mt-6 pt-6 border-t border-slate-800">
+						<h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4">Full Publications</h4>
+						<div class="flex flex-wrap gap-2">
+						<a href="https://scholar.google.com/citations?user=SXG-IGMAAAAJ" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/50 border border-slate-700 text-slate-300 text-xs font-medium hover:bg-teal-500/10 hover:border-teal-500/30 hover:text-teal-300 transition-all">
+							<i data-lucide="book-open" class="w-3.5 h-3.5"></i> Google Scholar
+						</a>
+						<a href="https://www.scopus.com/authid/detail.uri?authorId=60001699800" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/50 border border-slate-700 text-slate-300 text-xs font-medium hover:bg-teal-500/10 hover:border-teal-500/30 hover:text-teal-300 transition-all">
+							<i data-lucide="microscope" class="w-3.5 h-3.5"></i> Scopus
+						</a>
+						<a href="https://sinta.kemdiktisaintek.go.id/authors/profile/6857037" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/50 border border-slate-700 text-slate-300 text-xs font-medium hover:bg-teal-500/10 hover:border-teal-500/30 hover:text-teal-300 transition-all">
+							<i data-lucide="activity" class="w-3.5 h-3.5"></i> SINTA
+						</a>
+						<a href="https://orcid.org/0009-0006-0753-535X" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/50 border border-slate-700 text-slate-300 text-xs font-medium hover:bg-teal-500/10 hover:border-teal-500/30 hover:text-teal-300 transition-all">
+							<i data-lucide="fingerprint" class="w-3.5 h-3.5"></i> ORCID
+						</a>
+						<a href="https://www.researchgate.net/profile/Rian-Suharto-2" target="_blank" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/50 border border-slate-700 text-slate-300 text-xs font-medium hover:bg-teal-500/10 hover:border-teal-500/30 hover:text-teal-300 transition-all">
+							<i data-lucide="network" class="w-3.5 h-3.5"></i> ResearchGate
+						</a>
+						</div>
+					</div>
+          </div>
+					
+					
+					
+                </div>
+            </div>
 
-  track.addEventListener("touchstart", () => { clearTimeout(lanjut); disentuh = true; atur(); }, { passive: true });
-  const usaiSentuh = () => {
-    disentuh = false; clearTimeout(tunda); tunda = setTimeout(tenang, 140);
-    clearTimeout(lanjut); lanjut = setTimeout(atur, 4000);
-  };
-  track.addEventListener("touchend", usaiSentuh, { passive: true });
-  track.addEventListener("touchcancel", usaiSentuh, { passive: true });
+            <div id="cv">
+                <div class="mb-8 border-l-4 border-accent-500 pl-4">
+                    <h2 class="text-2xl font-bold text-white">Curriculum Vitae</h2>
+                </div>
 
-  track.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-  });
+                <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-8">
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i> Education
+                        </h4>
+                        <div class="space-y-4 border-l-2 border-slate-800 ml-2 pl-4">
+                            <div class="relative">
+                                <div class="absolute -left-[21px] top-1.5 w-2 h-2 rounded-full bg-accent-500"></div>
+                                <div class="text-xs text-slate-500 font-mono mb-1">2016</div>
+                                <h5 class="font-medium text-slate-200 text-sm">M.Sc. in Veterinary Science</h5>
+                                <p class="text-xs text-slate-400">Universitas Gadjah Mada</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[21px] top-1.5 w-2 h-2 rounded-full bg-slate-600"></div>
+                                <div class="text-xs text-slate-500 font-mono mb-1">2012</div>
+                                <h5 class="font-medium text-slate-200 text-sm">drh. (Doctor of Veterinary Medicine)</h5>
+                                <p class="text-xs text-slate-400">Universitas Gadjah Mada</p>
+                            </div>
+                        </div>
+                    </div>
 
-  // Berhenti saat dibaca atau tidak terlihat
-  track.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { diArahkan = true; atur(); } });
-  track.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { diArahkan = false; atur(); } });
-  track.addEventListener("focus", atur);
-  track.addEventListener("blur", atur);
-  document.addEventListener("visibilitychange", atur);
-  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { terlihat = en.isIntersecting; atur(); }, { threshold: .4 }).observe(track);
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i> Experience
+                        </h4>
+                        <div class="space-y-4 border-l-2 border-slate-800 ml-2 pl-4">
+                            <div class="relative">
+                                <div class="absolute -left-[21px] top-1.5 w-2 h-2 rounded-full bg-accent-500"></div>
+                                <div class="text-xs text-slate-500 font-mono mb-1">2023–now</div>
+                                <h5 class="font-medium text-slate-200 text-sm">Lecturer</h5>
+                                <p class="text-xs text-slate-400">Hasanuddin University</p>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute -left-[21px] top-1.5 w-2 h-2 rounded-full bg-slate-600"></div>
+                                <div class="text-xs text-slate-500 font-mono mb-1">2014–2023</div>
+                                <h5 class="font-medium text-slate-200 text-sm">Quarantine Veterinary Medical Officer</h5>
+                                <p class="text-xs text-slate-400">Agricultural Quarantine Agency, Ministry of Agriculture</p>
+                            </div>
+                        </div>
+                    </div>
 
-  /* Posisi awal di salinan tengah, dipertahankan saat lebar kartu berubah */
-  let lebar = step();
-  track.scrollLeft = putaran();
-  addEventListener("resize", () => {
-    if (step() === lebar) return;
-    const urut = Math.round(track.scrollLeft / lebar);
-    lebar = step(); track.scrollLeft = urut * lebar;
-  });
+                    <div>
+                        <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i data-lucide="network" class="w-4 h-4"></i> Roles at Unhas
+                        </h4>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-500 mt-0.5 shrink-0"></i> Lecturer — Bachelor of Veterinary Science, Veterinary Profession, and Applied Bachelor of Veterinary Paramedics study programs</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-500 mt-0.5 shrink-0"></i> Head of Animal Ethics and Research, Unhas Veterinary Hospital</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-500 mt-0.5 shrink-0"></i> Web & Social Media Manager</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-500 mt-0.5 shrink-0"></i> Program Coordinator, OHCC Unhas</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-500 mt-0.5 shrink-0"></i> Halal Auditor, LPPM Unhas</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-500 mt-0.5 shrink-0"></i> Faculty Advisor, Karsa Student Activity Unit</li>
+                        </ul>
+                    </div>
 
-  atur();
-}
+                    <div class="pt-2">
+                        <a href="cv.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-accent-500/50 text-slate-200 rounded-lg text-sm font-semibold transition-all w-full justify-center group">
+                            <i data-lucide="file-text" class="w-4 h-4 text-accent-500"></i> Read Full CV <i data-lucide="arrow-right" class="w-4 h-4 text-slate-500 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-/* Rencana perkuliahan */
-function kartuPerencanaan(d) {
-  const aktif = !!d.href;
-  const isi = `<div class="card-top">${icon(d.ikon)}${tag(d.singkat, aktif)}</div>
-      <h3>${esc(d.judul)}</h3>
-      <p>${esc(d.deskripsi)}</p>`;
-  if (!aktif) return `<div class="box card is-off">${isi}<div class="card-foot soon">Segera hadir</div></div>`;
-  return `<a href="${esc(d.href)}" class="box card card-link">${isi}
-      <div class="card-foot go">${esc(d.label)} <i data-lucide="arrow-right"></i></div>
-    </a>`;
-}
+    </main>
 
-/* Tugas dan penilaian */
-function barisTautan(label, ikon, href) {
-  const kiri = `<span><i data-lucide="${ikon}"></i>${esc(label)}</span>`;
-  if (!href) return `<div class="link off">${kiri}<small>Segera hadir</small></div>`;
-  return `<a href="${esc(href)}" class="link">${kiri}<i data-lucide="arrow-right"></i></a>`;
-}
+    <footer class="border-t border-slate-800/50 bg-[#0f172a]">
+		<div class="max-w-7xl mx-auto px-6 py-8 text-center text-slate-500 text-sm">
+            <p>&copy; 2026 Rian Hari Suharto &nbsp;·&nbsp; Makassar, Indonesia</p>
+        </div>
+    </footer>
 
-function kartuFormatif(t) {
-  return `<a href="${esc(MI.lembarKerja)}#tugas-${t.no}" class="box mini card-link">
-    ${tag("Tugas " + t.no)}
-    <h3>${esc(t.judul)}</h3>
-    <span class="wk">${esc(t.pekan)}</span>
-    <span class="go">Buka <i data-lucide="arrow-right"></i></span>
-  </a>`;
-}
-
-function kartuTugas(t) {
-  return `<div class="box card">
-    <div class="card-top">${icon(t.ikon)}${tag("Tugas " + t.no, true)}</div>
-    <h3>${esc(t.judul)}</h3>
-    <div class="meta">
-      <span><i data-lucide="calendar-days"></i>${esc(t.pekan)}</span>
-      <span><i data-lucide="percent"></i>Bobot ${esc(t.bobot)} nilai akhir</span>
-    </div>
-    <p>${esc(t.deskripsi)}</p>
-    <div class="card-foot links">
-      ${barisTautan("Rencana tugas mahasiswa", "clipboard-list", t.rtm)}
-      ${barisTautan("Rubrik penilaian", "clipboard-check", t.rubrik)}
-    </div>
-  </div>`;
-}
-
-/* Bahan ajar */
-function renderBahan() {
-  const b = MI.bahanAjar, aktif = !!b.href;
-  $("kartu-bahan").innerHTML = `
-    <div class="box wide${aktif ? "" : " is-off"}">
-      <div class="wide-text">
-        <div class="wide-title">${icon("book-open")}<h3>Bahan ajar per pekan</h3></div>
-        <p>${esc(b.deskripsi)}</p>
-      </div>
-      ${aktif
-        ? `<a href="${esc(b.href)}" class="btn btn-primary">Buka bahan ajar <i data-lucide="arrow-right"></i></a>`
-        : `<span class="btn btn-off">Segera hadir</span>`}
-    </div>`;
-}
-
-/* Tema terang/gelap, disimpan dengan kunci yang sama dengan rps.html */
-function setupTheme() {
-  const btn = $("theme-toggle"), root = document.documentElement;
-  const sync = () => {
-    const label = root.dataset.theme === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap";
-    btn.setAttribute("aria-label", label);
-    btn.title = label;
-  };
-  btn.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("mi-tema", root.dataset.theme); } catch (e) {}
-    sync();
-  });
-  sync();
-}
-
-/* Mulai */
-$("footer-teks").textContent = `© ${MI.tahun} · Prodi Kedokteran Hewan, Fakultas Kedokteran, Universitas Hasanuddin · Dibuat oleh RianHS`;
-renderInfo();
-renderDosen();
-$("daftar-perencanaan").innerHTML = MI.perencanaan.map(kartuPerencanaan).join("");
-$("daftar-formatif").innerHTML = MI.tugas.filter(t => t.sifat === "formatif").map(kartuFormatif).join("");
-$("daftar-tugas").innerHTML = MI.tugas.filter(t => t.sifat === "sumatif").map(kartuTugas).join("");
-$("tombol-lembar").href = MI.lembarKerja;
-renderBahan();
-if (window.lucide) lucide.createIcons();
-setupCarousel();
-setupTheme();
-})();
-</script>
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 </html>
