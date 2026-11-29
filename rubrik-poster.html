@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubrik Penilaian Poster Artikel Ilmiah – Metodologi Ilmiah Unhas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rubrik.css?v=9">
+<script>
+/* Tema: dibaca sebelum halaman digambar agar tidak berkedip. Kunci sama dengan halaman lain. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("mi-tema"); } catch (e) {}
+  document.documentElement.dataset.theme = t === "light" ? "light" : "dark";
+})();
+</script>
+</head>
+<body>
+<noscript>Halaman ini memerlukan JavaScript.</noscript>
+<script>
+/* Isi rubrik. Desain dan fungsi ada di rubrik.css dan rubrik.js. */
+window.RUBRIK = {
+  "kunci": "mi-rubrik-poster-v2",
+  "jenis": "poster",
+  "draf": false,
+  "penilai": "Dosen penilai",
+  "labelJudul": "Judul artikel",
+  "dokumen": {
+    "judul": "Rubrik Penilaian Poster Artikel Ilmiah",
+    "sub": "Mata Kuliah Metodologi Ilmiah",
+    "no": "–",
+    "versi": "1.01",
+    "terbit": "27/11/2026",
+    "revisi": "-"
+  },
+  "bagian": [
+    {
+      "aspek": [
+        {
+          "judul": "Kaitan artikel dengan proposal",
+          "bobot": 25,
+          "ketLabel": "Unsur diperiksa",
+          "ket": "Periksa kotak “Kaitan dengan proposal saya”: judul sementara, pertanyaan riset, bagian artikel yang diadopsi, dan satu perbedaan.",
+          "d": [
+            "Kotak kaitan tidak ada, atau topik artikel berbeda dari proposal.",
+            "Kaitan disebut secara umum, tanpa menunjuk bagian artikel yang diadopsi.",
+            "Satu bagian artikel yang diadopsi disebut beserta alasannya.",
+            "Minimal dua bagian artikel yang diadopsi disebut beserta alasannya, ditambah satu perbedaan dengan proposal."
+          ]
+        },
+        {
+          "judul": "Kelengkapan dan keselarasan isi artikel",
+          "bobot": 25,
+          "ketLabel": "Bagian wajib",
+          "ket": "Bagian wajib: latar belakang, tujuan, metode, hasil, dan kesimpulan.",
+          "d": [
+            "Dua bagian atau lebih tidak ada.",
+            "Satu bagian tidak ada, atau kesimpulan tidak menjawab tujuan.",
+            "Semua bagian ada dan selaras, tetapi temuan utama kurang menonjol.",
+            "Semua bagian ada dan selaras, dengan temuan utama yang langsung terlihat."
+          ]
+        },
+        {
+          "judul": "Visual dan tata letak",
+          "bobot": 20,
+          "d": [
+            "Tidak ada gambar, tabel, atau diagram, dan teks sulit dibaca.",
+            "Teks terlalu padat, atau visual sulit dibaca.",
+            "Teks terbaca dan alurnya runtut, tetapi ada visual yang kurang jelas.",
+            "Teks terbaca, alurnya runtut, dan visual memperjelas metode atau hasil."
+          ]
+        },
+        {
+          "judul": "Penjelasan lisan",
+          "bobot": 20,
+          "ketLabel": "Pertanyaan lisan",
+          "ket": "Tanyakan: (1) Apa temuan utama artikel ini? (2) Apa manfaatnya bagi proposal Anda?",
+          "d": [
+            "Kedua pertanyaan tidak terjawab.",
+            "Satu pertanyaan terjawab dengan benar.",
+            "Kedua pertanyaan terjawab dengan benar, tetapi masih bergantung pada teks poster.",
+            "Kedua pertanyaan terjawab dengan benar, runtut, dan tanpa membaca poster."
+          ]
+        },
+        {
+          "judul": "Sumber dan izin gambar",
+          "bobot": 10,
+          "ketLabel": "Unsur diperiksa",
+          "ket": "Unsur yang diperiksa: sitasi artikel, DOI, sumber gambar, dan lisensi atau izin.",
+          "d": [
+            "Sitasi artikel tidak ada.",
+            "Sitasi ada, tetapi dua unsur lain atau lebih tidak ada.",
+            "Satu unsur tidak ada.",
+            "Keempat unsur lengkap."
+          ]
+        }
+      ]
+    }
+  ]
+};
+</script>
+<script src="rubrik.js?v=9"></script>
+</body>
+</html>
