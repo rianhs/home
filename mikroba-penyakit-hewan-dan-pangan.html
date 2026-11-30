@@ -109,6 +109,8 @@ section p+p{margin-top:12px}
 .term{border-bottom:1.5px dotted var(--ink-3);cursor:help}
 .term:hover,.term:focus-visible{border-bottom-color:var(--accent);color:var(--accent)}
 #tip{position:absolute;z-index:60;max-width:min(320px,calc(100vw - 24px));background:var(--ink);color:var(--paper);font-size:.84rem;line-height:1.5;padding:10px 12px;border-radius:8px;text-align:left;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#tip .tip-t{font-weight:700}
+#tip .tip-en{font-style:italic;font-weight:400;opacity:.7}
 
 /* Akordeon */
 details{border:1px solid var(--rule);border-radius:10px;background:var(--surface);margin-top:14px}
@@ -483,9 +485,9 @@ main ul{padding-left:22px;margin:8px 0}
 <section id="s2" data-nav="Hubungan mikroba dan hewan">
   <p class="eyebrow">Bagian A · Topik 2</p>
   <h2>Tidak semua mikroba menimbulkan penyakit</h2>
-  <p>Tubuh hewan sehat dihuni sangat banyak mikroba. Rumen sapi, misalnya, berisi mikroba yang mencerna serat hijauan. Mikroba yang dapat menimbulkan penyakit disebut <span class="term" role="button" tabindex="0" data-tip="Patogen (pathogen) adalah mikroba yang dapat menimbulkan penyakit.">patogen</span>. Jumlahnya jauh lebih sedikit daripada mikroba yang tidak berbahaya.</p>
+  <p>Tubuh hewan sehat dihuni sangat banyak mikroba. Rumen sapi, misalnya, berisi mikroba yang mencerna serat hijauan. Mikroba yang dapat menimbulkan penyakit disebut <span class="term" role="button" tabindex="0" data-judul="Patogen" data-en="pathogen" data-tip="Mikroba yang dapat menimbulkan penyakit.">patogen</span>. Jumlahnya jauh lebih sedikit daripada mikroba yang tidak berbahaya.</p>
 
-  <h3>Bentuk hubungan dengan <span class="term" role="button" tabindex="0" data-tip="Inang (host) adalah makhluk hidup tempat mikroba tinggal atau berkembang biak.">inang</span></h3>
+  <h3>Bentuk hubungan dengan <span class="term" role="button" tabindex="0" data-judul="Inang" data-en="host" data-tip="Makhluk hidup tempat mikroba tinggal atau berkembang biak.">inang</span></h3>
   <p>Hubungan mikroba dengan inang dibedakan menurut pihak yang untung dan pihak yang rugi.</p>
   <div class="grid g3">
     <div class="card"><h4>Mutualisme</h4><div class="pills"><span class="pill ok">Mikroba untung</span><span class="pill ok">Inang untung</span></div><p>Mikroba rumen mendapat tempat hidup. Sapi mendapat energi dari serat yang dicerna mikroba.</p></div>
@@ -504,8 +506,8 @@ main ul{padding-left:22px;margin:8px 0}
       <div><h4>Patogen primer</h4><p>Mampu membuat sakit hewan yang awalnya sehat, asalkan hewan itu rentan.</p></div>
     </div>
   </div>
-  <p class="mt">Pengelompokan ini tidak kaku. Bakteri <i>Staphylococcus aureus</i> dapat tinggal di kulit sapi tanpa menimbulkan <span class="term" role="button" tabindex="0" data-tip="Tanda klinis (clinical sign) adalah perubahan tubuh atau perilaku hewan sakit yang dapat dilihat atau diukur orang lain, misalnya demam, pincang, atau ambing bengkak.">tanda klinis</span>. Jika masuk ke ambing lewat puting, bakteri ini bisa menyebabkan <span class="term" role="button" tabindex="0" data-tip="Mastitis adalah radang kelenjar susu atau ambing, paling sering akibat infeksi bakteri.">mastitis</span>.</p>
-  <details><summary>Beda kolonisasi, infeksi, penyakit, dan <span class="term" role="button" tabindex="0" data-tip="Pembawa (carrier) adalah hewan yang tampak sehat, tetapi membawa patogen dan dapat menularkannya.">pembawa</span></summary><div>
+  <p class="mt">Pengelompokan ini tidak kaku. Bakteri <i>Staphylococcus aureus</i> dapat tinggal di kulit sapi tanpa menimbulkan <span class="term" role="button" tabindex="0" data-judul="Tanda klinis" data-en="clinical sign" data-tip="Perubahan tubuh atau perilaku hewan sakit yang dapat dilihat atau diukur orang lain, misalnya demam, pincang, atau ambing bengkak.">tanda klinis</span>. Jika masuk ke ambing lewat puting, bakteri ini bisa menyebabkan <span class="term" role="button" tabindex="0" data-judul="Mastitis" data-en="mastitis" data-tip="Radang kelenjar susu atau ambing, paling sering akibat infeksi bakteri.">mastitis</span>.</p>
+  <details><summary>Beda kolonisasi, infeksi, penyakit, dan <span class="term" role="button" tabindex="0" data-judul="Pembawa" data-en="carrier" data-tip="Hewan yang tampak sehat, tetapi membawa patogen dan dapat menularkannya.">pembawa</span></summary><div>
     <p>Keempat istilah ini sering tertukar. Urutannya menggambarkan seberapa jauh mikroba memengaruhi tubuh.</p>
     <dl class="terms mt">
       <dt>Kolonisasi</dt><dd>Mikroba menetap dan berkembang biak di permukaan tubuh tanpa merusaknya secara nyata.</dd>
@@ -521,22 +523,22 @@ main ul{padding-left:22px;margin:8px 0}
     <script type="application/json">{"bins":[["n","Nonpatogen"],["o","Patogen oportunis"],["p","Patogen primer"]],"cards":[
     ["o","Jamur dari alas kandang menyerang paru anak ayam yang lemah.","Jamur lingkungan memanfaatkan daya tahan tubuh yang lemah."],
     ["n","Bakteri rumen membantu sapi mencerna rumput.","Dalam keadaan biasa, bakteri ini menguntungkan sapi."],
-    ["p","Virus penyakit mulut dan kuku menginfeksi sapi sehat yang belum <span class=\"term\" role=\"button\" tabindex=\"0\" data-tip=\"Kekebalan (immunity) adalah kemampuan tubuh melawan patogen tertentu. Didapat dari infeksi sebelumnya atau vaksinasi.\">kebal</span>.","Virus ini mampu menimbulkan penyakit pada hewan sehat yang rentan."],
+    ["p","Virus penyakit mulut dan kuku menginfeksi sapi sehat yang belum <span class=\"term\" role=\"button\" tabindex=\"0\" data-judul=\"Kekebalan\" data-en=\"immunity\" data-tip=\"Kemampuan tubuh melawan patogen tertentu. Didapat dari infeksi sebelumnya atau vaksinasi.\">kebal</span>.","Virus ini mampu menimbulkan penyakit pada hewan sehat yang rentan."],
     ["o","Bakteri di permukaan kulit masuk lewat puting yang lecet.","Luka memberi bakteri peluang masuk."],
-    ["p","Bakteri antraks menginfeksi kambing sehat yang menelan <span class=\"term\" role=\"button\" tabindex=\"0\" data-tip=\"Spora (spore) adalah bentuk bertahan bakteri tertentu. Spora antraks dapat bertahan puluhan tahun di tanah.\">spora</span>.","Bakteri antraks tidak menunggu daya tahan tubuh turun."],
-    ["n","Bakteri asam laktat tumbuh pada <span class=\"term\" role=\"button\" tabindex=\"0\" data-tip=\"Silase (silage) adalah pakan hijauan yang diawetkan lewat fermentasi dalam keadaan tanpa udara.\">silase</span>.","Bakteri ini berperan dalam pengawetan pakan."]]}</script>
+    ["p","Bakteri antraks menginfeksi kambing sehat yang menelan <span class=\"term\" role=\"button\" tabindex=\"0\" data-judul=\"Spora\" data-en=\"spore\" data-tip=\"Bentuk bertahan bakteri tertentu. Spora antraks dapat bertahan puluhan tahun di tanah.\">spora</span>.","Bakteri antraks tidak menunggu daya tahan tubuh turun."],
+    ["n","Bakteri asam laktat tumbuh pada <span class=\"term\" role=\"button\" tabindex=\"0\" data-judul=\"Silase\" data-en=\"silage\" data-tip=\"Pakan hijauan yang diawetkan lewat fermentasi dalam keadaan tanpa udara.\">silase</span>.","Bakteri ini berperan dalam pengawetan pakan."]]}</script>
   </div>
 </section>
 
 <section id="s3" data-nav="Patogenisitas dan virulensi">
   <p class="eyebrow">Bagian A · Topik 3</p>
-  <h2><span class="term" role="button" tabindex="0" data-tip="Patogenisitas (pathogenicity) adalah kemampuan mikroba menimbulkan penyakit.">Patogenisitas</span> dan <span class="term" role="button" tabindex="0" data-tip="Virulensi (virulence) adalah tingkat keganasan patogen.">virulensi</span></h2>
+  <h2><span class="term" role="button" tabindex="0" data-judul="Patogenisitas" data-en="pathogenicity" data-tip="Kemampuan mikroba menimbulkan penyakit.">Patogenisitas</span> dan <span class="term" role="button" tabindex="0" data-judul="Virulensi" data-en="virulence" data-tip="Tingkat keganasan patogen.">virulensi</span></h2>
   <p>Dua istilah ini mirip, tetapi menjawab pertanyaan yang berbeda tentang patogen.</p>
   <div class="grid g2">
     <div class="card"><h4>Patogenisitas</h4><p>Kemampuan mikroba menimbulkan penyakit.</p><div class="duo-vis" aria-hidden="true"><span class="on">Bisa</span><span>Tidak bisa</span></div><p class="ex">Pertanyaannya: bisa menimbulkan penyakit atau tidak?</p></div>
     <div class="card"><h4>Virulensi</h4><p>Tingkat keganasan patogen.</p><div class="scale" aria-hidden="true"></div><div class="scale-l" aria-hidden="true"><span>Ringan</span><span>Berat</span></div><p class="ex">Pertanyaannya: seberapa berat kerusakan yang ditimbulkan?</p></div>
   </div>
-  <p class="mt">Contohnya virus <i>Newcastle disease</i> pada ayam. Setiap <span class="term" role="button" tabindex="0" data-tip="Galur (strain) adalah variasi di dalam satu jenis mikroba. Galur berbeda dapat berbeda keganasannya.">galur</span> virus ini patogen. Galur bervirulensi rendah menimbulkan tanda klinis ringan, sedangkan galur ganas dapat membunuh sebagian besar ayam yang tidak kebal.</p>
+  <p class="mt">Contohnya virus <i>Newcastle disease</i> pada ayam. Setiap <span class="term" role="button" tabindex="0" data-judul="Galur" data-en="strain" data-tip="Variasi di dalam satu jenis mikroba. Galur berbeda dapat berbeda keganasannya.">galur</span> virus ini patogen. Galur bervirulensi rendah menimbulkan tanda klinis ringan, sedangkan galur ganas dapat membunuh sebagian besar ayam yang tidak kebal.</p>
 
   <h3>Tiga penentu kejadian penyakit</h3>
   <p>Ternak yang terpapar patogen belum tentu sakit. Hasilnya bergantung pada interaksi tiga pihak dalam diagram berikut. Penyakit muncul saat ketiganya berada dalam keadaan yang menguntungkan patogen.</p>
@@ -550,7 +552,7 @@ main ul{padding-left:22px;margin:8px 0}
     </svg>
     <ul>
       <li><h4>Agen</h4><p>Jenis mikroba, virulensinya, dan jumlah yang masuk ke tubuh.</p></li>
-      <li><h4>Inang</h4><p>Spesies, umur, kekebalan, status <span class="term" role="button" tabindex="0" data-tip="Vaksinasi (vaccination) adalah pemberian vaksin untuk melatih sistem imun mengenali patogen tertentu sebelum hewan terpapar.">vaksinasi</span>, gizi, dan stres.</p></li>
+      <li><h4>Inang</h4><p>Spesies, umur, kekebalan, status <span class="term" role="button" tabindex="0" data-judul="Vaksinasi" data-en="vaccination" data-tip="Pemberian vaksin untuk melatih sistem imun mengenali patogen tertentu sebelum hewan terpapar.">vaksinasi</span>, gizi, dan stres.</p></li>
       <li><h4>Lingkungan</h4><p>Kebersihan, kepadatan kandang, ventilasi, suhu, kelembapan, air, dan pakan.</p></li>
     </ul>
   </div>
@@ -579,36 +581,11 @@ main ul{padding-left:22px;margin:8px 0}
     {"t":"Masuk","d":"Patogen masuk lewat jalur tertentu: mulut, saluran napas, kulit yang terluka, saluran reproduksi, atau puting.","ex":"Bakteri masuk melalui lubang puting, misalnya sesudah pemerahan."},
     {"t":"Melekat","d":"Patogen menempel pada sel inang agar tidak mudah terbuang, misalnya terbawa aliran susu atau lendir.","ex":"Bakteri menempel pada sel di saluran susu."},
     {"t":"Berkembang","d":"Patogen memperbanyak diri. Bakteri dapat membelah di jaringan, sedangkan virus memperbanyak diri di dalam sel inang.","ex":"Jumlah bakteri bertambah di dalam ambing."},
-    {"t":"Merusak","d":"<span class=\"term\" role=\"button\" tabindex=\"0\" data-tip=\"Toksin (toxin) adalah racun yang dihasilkan makhluk hidup, termasuk bakteri dan kapang.\">Toksin</span>, enzim, dan reaksi radang merusak jaringan atau mengganggu fungsinya. Pada tahap ini tanda klinis mulai terlihat.","ex":"Ambing bengkak, jaringan penghasil susu rusak, dan produksi susu turun."},
+    {"t":"Merusak","d":"<span class=\"term\" role=\"button\" tabindex=\"0\" data-judul=\"Toksin\" data-en=\"toxin\" data-tip=\"Racun yang dihasilkan makhluk hidup, termasuk bakteri dan kapang.\">Toksin</span> dan reaksi radang merusak jaringan atau mengganggu fungsinya. Pada tahap ini tanda klinis mulai terlihat.","ex":"Ambing bengkak, jaringan penghasil susu rusak, dan produksi susu turun."},
     {"t":"Keluar","d":"Patogen meninggalkan tubuh lewat susu, feses, urine, lendir, darah, atau udara napas.","ex":"Bakteri keluar bersama susu."},
-    {"t":"Menular","d":"Patogen berpindah ke inang baru lewat kontak, udara, air, pakan, alat, orang, atau <span class=\"term\" role=\"button\" tabindex=\"0\" data-tip=\"Vektor (vector) adalah hewan perantara, misalnya nyamuk, lalat, atau caplak, yang memindahkan patogen.\">vektor</span>.","ex":"Bakteri berpindah ke sapi lain lewat tangan pemerah, lap ambing, atau alat perah."}]</script>
+    {"t":"Menular","d":"Patogen berpindah ke inang baru lewat kontak, udara, air, pakan, alat, orang, atau <span class=\"term\" role=\"button\" tabindex=\"0\" data-judul=\"Vektor\" data-en=\"vector\" data-tip=\"Hewan perantara, misalnya nyamuk, lalat, atau caplak, yang memindahkan patogen.\">vektor</span>.","ex":"Bakteri berpindah ke sapi lain lewat tangan pemerah, lap ambing, atau alat perah."}]</script>
   </div>
-  <p class="mt">Sepanjang tahap tersebut, patogen berhadapan dengan <span class="term" role="button" tabindex="0" data-tip="Sistem imun (immune system) adalah sistem pertahanan tubuh yang mengenali dan melawan benda asing, termasuk mikroba.">sistem imun</span>. Penyakit lebih mungkin muncul saat patogen berhasil menghindar atau melawannya. Memutus satu tahap saja, misalnya mencuci alat perah, sudah membantu mencegah penularan.</p>
-
-  <h3><span class="term" role="button" tabindex="0" data-tip="Faktor virulensi (virulence factor) adalah bagian tubuh atau produk mikroba yang membantunya menimbulkan penyakit.">Faktor virulensi</span> sebagai “senjata” patogen</h3>
-  <p>Tahap melekat, berkembang, dan merusak dapat berhasil karena patogen memiliki faktor virulensi. Faktor virulensi adalah bagian tubuh atau produk mikroba yang membantunya menimbulkan penyakit. Enam contoh yang umum ditemui:</p>
-  <div class="grid g3">
-    <div class="card"><h4><span class="term" role="button" tabindex="0" data-tip="Adhesin adalah molekul perekat di permukaan mikroba. Pili adalah tonjolan mirip rambut yang sering membawa adhesin.">Adhesin dan pili</span></h4><p>Merekatkan mikroba pada sel inang.</p></div>
-    <div class="card"><h4>Kapsul</h4><p>Lapisan luar yang membuat sel imun sulit menelan bakteri.</p></div>
-    <div class="card"><h4><span class="term" role="button" tabindex="0" data-tip="Biofilm adalah kumpulan mikroba yang menempel pada permukaan dan terbungkus lendir buatannya sendiri.">Biofilm</span></h4><p>Melindungi bakteri dari sistem imun, antibiotik, dan pembersihan.</p></div>
-    <div class="card"><h4>Enzim perusak</h4><p>Merusak jaringan sehingga mikroba mudah menyebar.</p></div>
-    <div class="card"><h4>Eksotoksin</h4><p>Racun yang dikeluarkan bakteri ke sekitarnya.</p></div>
-    <div class="card"><h4>Endotoksin</h4><p>Bagian dinding bakteri <span class="term" role="button" tabindex="0" data-tip="Gram positif dan Gram negatif (Gram-positive, Gram-negative) adalah dua kelompok bakteri menurut hasil pewarnaan Gram, yang dibedakan dari susunan dinding selnya.">Gram negatif</span> yang memicu radang, terutama saat sel bakteri pecah.</p></div>
-  </div>
-  <details><summary>Racun dari <span class="term" role="button" tabindex="0" data-tip="Kapang (mold) adalah fungi berbentuk benang halus, sering disebut jamur. Contohnya Aspergillus.">kapang</span> pada pakan</summary><div>
-    <p>Selain bakteri, kapang juga dapat menghasilkan racun, yaitu <span class="term" role="button" tabindex="0" data-tip="Mikotoksin (mycotoxin) adalah racun buatan kapang, misalnya aflatoksin pada pakan yang lembap.">mikotoksin</span>. Contohnya aflatoksin pada jagung atau bungkil yang disimpan lembap.</p>
-    <p>Ternak yang makan pakan beraflatoksin dapat turun produksinya. Sapi yang memakan aflatoksin B1 juga dapat mengeluarkan turunannya, aflatoksin M1, lewat susu. Karena itu, penyimpanan pakan yang kering ikut menjaga keamanan pangan.</p>
-  </div></details>
-  <div class="act" data-match>
-    <div class="act-head"><p class="eyebrow">Latihan</p></div>
-    <h3>Senjata apa yang bekerja?</h3>
-    <p>Pilih faktor virulensi yang paling sesuai untuk setiap kejadian.</p>
-    <script type="application/json">{"options":["Adhesin","Kapsul","Biofilm","Eksotoksin"],"items":[
-    ["Bakteri menempel erat pada dinding usus anak sapi.","Adhesin","Adhesin membantu perlekatan."],
-    ["Lapisan luar bakteri membuat sel imun sulit menelannya.","Kapsul","Kapsul menghalangi penelanan oleh sel imun."],
-    ["Bakteri bertahan dalam lapisan lendir pada selang alat perah.","Biofilm","Lendir pelindung pada permukaan adalah ciri biofilm."],
-    ["Bakteri mengeluarkan racun ke lingkungan sekitarnya.","Eksotoksin","Racun yang dikeluarkan sel disebut eksotoksin."]]}</script>
-  </div>
+  <p class="mt">Sepanjang tahap tersebut, patogen berhadapan dengan <span class="term" role="button" tabindex="0" data-judul="Sistem imun" data-en="immune system" data-tip="Sistem pertahanan tubuh yang mengenali dan melawan benda asing, termasuk mikroba.">sistem imun</span>. Penyakit lebih mungkin muncul saat patogen berhasil menghindar atau melawannya. Memutus satu tahap saja, misalnya mencuci alat perah, sudah membantu mencegah penularan.</p>
 </section>
 
 <section id="s5" data-nav="Mengenali ternak sakit">
@@ -643,16 +620,16 @@ main ul{padding-left:22px;margin:8px 0}
   <h3>Pembagian peran</h3>
   <p>Penanganan penyakit ternak melibatkan peternak dan dokter hewan. Keduanya punya tugas yang saling melengkapi.</p>
   <div class="grid g2">
-    <div class="card"><h4>Peternak dan sarjana peternakan</h4><ul><li>mengamati ternak setiap hari</li><li>mencatat kelainan dan produksi</li><li>memisahkan ternak sakit</li><li>menjaga <span class="term" role="button" tabindex="0" data-tip="Biosekuriti (biosecurity) adalah rangkaian tindakan untuk mencegah patogen masuk ke peternakan dan menyebar di dalamnya, misalnya karantina ternak baru, desinfeksi, dan pembatasan tamu.">biosekuriti</span></li><li>melapor lebih awal</li></ul></div>
+    <div class="card"><h4>Peternak dan sarjana peternakan</h4><ul><li>mengamati ternak setiap hari</li><li>mencatat kelainan dan produksi</li><li>memisahkan ternak sakit</li><li>menjaga <span class="term" role="button" tabindex="0" data-judul="Biosekuriti" data-en="biosecurity" data-tip="Rangkaian tindakan untuk mencegah patogen masuk ke peternakan dan menyebar di dalamnya, misalnya karantina ternak baru, desinfeksi, dan pembatasan tamu.">biosekuriti</span></li><li>melapor lebih awal</li></ul></div>
     <div class="card"><h4>Dokter hewan</h4><ul><li>memeriksa ternak sakit</li><li>menentukan penyebab penyakit</li><li>meresepkan dan mengawasi obat</li><li>mengambil sampel untuk laboratorium</li><li>memimpin pengendalian wabah</li></ul></div>
   </div>
   <details><summary>Mengapa sampel sering dikirim ke laboratorium?</summary><div>
     <p>Tanda klinis yang mirip bisa berasal dari penyebab yang berbeda. Diare pada anak sapi, misalnya, dapat disebabkan bakteri, virus, atau parasit. Pengobatannya pun berbeda.</p>
-    <p>Di laboratorium, petugas dapat melihat mikroba dengan mikroskop, menumbuhkannya di media (<span class="term" role="button" tabindex="0" data-tip="Kultur (culture) adalah penumbuhan mikroba pada media khusus di laboratorium agar dapat dikenali.">kultur</span>), mencari <span class="term" role="button" tabindex="0" data-tip="Antibodi (antibody) adalah protein buatan sistem imun yang mengenali bagian tertentu dari mikroba. Dapat muncul karena infeksi atau vaksinasi.">antibodi</span> dalam darah, atau mencari materi genetik mikroba. Rincian uji ini dipelajari di mata kuliah lanjutan.</p>
+    <p>Di laboratorium, petugas dapat melihat mikroba dengan mikroskop, menumbuhkannya di media (<span class="term" role="button" tabindex="0" data-judul="Kultur" data-en="culture" data-tip="Penumbuhan mikroba pada media khusus di laboratorium agar dapat dikenali.">kultur</span>), mencari <span class="term" role="button" tabindex="0" data-judul="Antibodi" data-en="antibody" data-tip="Protein buatan sistem imun yang mengenali bagian tertentu dari mikroba. Dapat muncul karena infeksi atau vaksinasi.">antibodi</span> dalam darah, atau mencari materi genetik mikroba. Rincian uji ini dipelajari di mata kuliah lanjutan.</p>
   </div></details>
   <details><summary>Uji cepat mastitis yang bisa dilakukan di kandang</summary><div>
     <p><i>California Mastitis Test</i> (CMT) memakai sedikit susu dari tiap puting yang dicampur cairan uji di atas papan. Campuran yang mengental menandakan banyak sel radang dalam susu.</p>
-    <p>Uji ini membantu menemukan mastitis <span class="term" role="button" tabindex="0" data-tip="Subklinis (subclinical) adalah keadaan terinfeksi tanpa tanda klinis yang terlihat. Hewan tampak sehat, tetapi produksi atau mutu produknya bisa turun.">subklinis</span>, yaitu saat sapi dan susunya tampak normal. Jenis bakterinya tetap perlu dipastikan di laboratorium.</p>
+    <p>Uji ini membantu menemukan mastitis <span class="term" role="button" tabindex="0" data-judul="Subklinis" data-en="subclinical" data-tip="Keadaan terinfeksi tanpa tanda klinis yang terlihat. Hewan tampak sehat, tetapi produksi atau mutu produknya bisa turun.">subklinis</span>, yaitu saat sapi dan susunya tampak normal. Jenis bakterinya tetap perlu dipastikan di laboratorium.</p>
   </div></details>
   <div class="act" data-sorter data-cols="2">
     <div class="act-head"><p class="eyebrow">Latihan</p></div>
@@ -671,7 +648,7 @@ main ul{padding-left:22px;margin:8px 0}
 <section id="s6" data-nav="Contoh penyakit ternak">
   <p class="eyebrow">Bagian A · Topik 6</p>
   <h2>Contoh penyakit pada ternak</h2>
-  <p>Sebagian penyakit ternak dapat menular ke manusia. Penyakit seperti ini disebut <span class="term" role="button" tabindex="0" data-tip="Zoonosis adalah penyakit atau infeksi yang dapat menular secara alami antara hewan dan manusia.">zoonosis</span>. Peternak termasuk kelompok yang berisiko karena sering bersentuhan dengan ternak dan produknya.</p>
+  <p>Sebagian penyakit ternak dapat menular ke manusia. Penyakit seperti ini disebut <span class="term" role="button" tabindex="0" data-judul="Zoonosis" data-en="zoonosis" data-tip="Penyakit atau infeksi yang dapat menular secara alami antara hewan dan manusia.">zoonosis</span>. Peternak termasuk kelompok yang berisiko karena sering bersentuhan dengan ternak dan produknya.</p>
   <p>Kartu berikut merangkum tujuh contoh penyakit menurut jenis penyebabnya. Pakai tombol penyaring untuk menampilkan satu kelompok saja.</p>
   <div class="filters" id="dz-filter" role="group" aria-label="Saring penyakit">
     <button type="button" data-f="all" aria-pressed="true">Semua</button>
@@ -687,14 +664,14 @@ main ul{padding-left:22px;margin:8px 0}
       <dt>Kaitan dengan manusia</dt><dd>Bakteri atau toksinnya dapat terbawa susu.</dd></dl></article>
     <article class="card dz" data-type="bakteri" data-z><div class="pills"><span class="pill">Bakteri</span><span class="pill bad">Zoonosis</span></div><h4>Antraks</h4><dl>
       <dt>Penyebab</dt><dd><i>Bacillus anthracis</i>.</dd>
-      <dt>Tanda pada ternak</dt><dd><span class="term" role="button" tabindex="0" data-tip="Ruminansia (ruminant) adalah hewan pemamah biak berlambung empat ruang, misalnya sapi, kerbau, kambing, dan domba.">Ruminansia</span> sering mati mendadak.</dd>
+      <dt>Tanda pada ternak</dt><dd><span class="term" role="button" tabindex="0" data-judul="Ruminansia" data-en="ruminant" data-tip="Hewan pemamah biak berlambung empat ruang, misalnya sapi, kerbau, kambing, dan domba.">Ruminansia</span> sering mati mendadak.</dd>
       <dt>Kaitan dengan manusia</dt><dd>Menular lewat kontak dengan hewan sakit atau produknya, daging tercemar, atau spora yang terhirup.</dd></dl></article>
     <article class="card dz" data-type="bakteri" data-z><div class="pills"><span class="pill">Bakteri</span><span class="pill bad">Zoonosis</span></div><h4>Bruselosis</h4><dl>
       <dt>Penyebab</dt><dd>Bakteri <i>Brucella</i>, misalnya <i>B. abortus</i> pada sapi.</dd>
       <dt>Tanda pada ternak</dt><dd>Keguguran, terutama pada kebuntingan tua, dan gangguan reproduksi.</dd>
       <dt>Kaitan dengan manusia</dt><dd>Menular lewat susu mentah atau kontak dengan cairan kelahiran.</dd></dl></article>
     <article class="card dz" data-type="virus"><div class="pills"><span class="pill">Virus</span></div><h4>Penyakit mulut dan kuku (PMK)</h4><dl>
-      <dt>Penyebab</dt><dd>Virus PMK pada <span class="term" role="button" tabindex="0" data-tip="Hewan berkuku belah (cloven-hoofed animal) adalah hewan yang kukunya terbelah dua, misalnya sapi, kerbau, kambing, domba, dan babi.">hewan berkuku belah</span>.</dd>
+      <dt>Penyebab</dt><dd>Virus PMK pada <span class="term" role="button" tabindex="0" data-judul="Hewan berkuku belah" data-en="cloven-hoofed animal" data-tip="Hewan yang kukunya terbelah dua, misalnya sapi, kerbau, kambing, domba, dan babi.">hewan berkuku belah</span>.</dd>
       <dt>Tanda pada ternak</dt><dd>Demam, liur berlebih, lepuh pada mulut dan kaki, serta pincang.</dd>
       <dt>Kaitan dengan manusia</dt><dd>Tidak dianggap ancaman kesehatan masyarakat. Dampak utamanya pada produksi dan perdagangan ternak.</dd></dl></article>
     <article class="card dz" data-type="virus"><div class="pills"><span class="pill">Virus</span></div><h4><i>Newcastle disease</i> (tetelo)</h4><dl>
@@ -702,7 +679,7 @@ main ul{padding-left:22px;margin:8px 0}
       <dt>Tanda pada ternak</dt><dd>Gangguan napas, pencernaan, atau saraf. Kematian bisa tinggi, bergantung pada virulensi galur.</dd>
       <dt>Kaitan dengan manusia</dt><dd>Kasus jarang, umumnya berupa radang mata ringan.</dd></dl></article>
     <article class="card dz" data-type="fungi"><div class="pills"><span class="pill">Fungi</span></div><h4>Aspergillosis pada unggas</h4><dl>
-      <dt>Penyebab</dt><dd>Kapang <i>Aspergillus</i>, terutama <i>A. fumigatus</i>.</dd>
+      <dt>Penyebab</dt><dd><span class="term" role="button" tabindex="0" data-judul="Kapang" data-en="mold" data-tip="Fungi berbentuk benang halus, sering disebut jamur. Contohnya Aspergillus.">Kapang</span> <i>Aspergillus</i>, terutama <i>A. fumigatus</i>.</dd>
       <dt>Tanda pada ternak</dt><dd>Sesak napas, terutama pada anak ayam.</dd>
       <dt>Kaitan dengan manusia</dt><dd>Manusia dapat terkena karena menghirup spora dari lingkungan, tidak langsung dari unggas.</dd></dl></article>
     <article class="card dz" data-type="fungi" data-z><div class="pills"><span class="pill">Fungi</span><span class="pill bad">Zoonosis</span></div><h4>Dermatofitosis (kurap)</h4><dl>
@@ -735,8 +712,8 @@ main ul{padding-left:22px;margin:8px 0}
   <p>Mikroba pada pangan tidak selalu merugikan. Perannya dapat dikelompokkan menjadi tiga.</p>
   <div class="grid g3">
     <div class="card"><div class="pills"><span class="pill ok">Bermanfaat</span></div><p>Dipakai untuk membuat atau mengawetkan produk.</p><p class="ex">Contoh: bakteri asam laktat pada yoghurt.</p></div>
-    <div class="card"><div class="pills"><span class="pill warn"><span class="term" role="button" tabindex="0" data-tip="Pembusuk adalah mikroba penyebab pembusukan (spoilage), yaitu penurunan mutu pangan seperti bau, lendir, dan perubahan warna.">Pembusuk</span></span></div><p>Menurunkan mutu: bau asam atau busuk, lendir, dan perubahan warna.</p><p class="ex">Contoh: <i>Pseudomonas</i> pada daging dingin.</p></div>
-    <div class="card"><div class="pills"><span class="pill bad">Patogen</span></div><p>Menimbulkan <span class="term" role="button" tabindex="0" data-tip="Penyakit bawaan pangan (foodborne disease) adalah penyakit akibat memakan pangan yang tercemar mikroba atau racunnya.">penyakit bawaan pangan</span> pada manusia.</p><p class="ex">Contoh: <i>Salmonella</i>, <i>Campylobacter</i>, dan <i>S. aureus</i>.</p></div>
+    <div class="card"><div class="pills"><span class="pill warn"><span class="term" role="button" tabindex="0" data-judul="Pembusukan" data-en="spoilage" data-tip="Penurunan mutu pangan akibat mikroba, misalnya bau, lendir, dan perubahan warna.">Pembusuk</span></span></div><p>Menurunkan mutu: bau asam atau busuk, lendir, dan perubahan warna.</p><p class="ex">Contoh: <i>Pseudomonas</i> pada daging dingin.</p></div>
+    <div class="card"><div class="pills"><span class="pill bad">Patogen</span></div><p>Menimbulkan <span class="term" role="button" tabindex="0" data-judul="Penyakit bawaan pangan" data-en="foodborne disease" data-tip="Penyakit akibat memakan pangan yang tercemar mikroba atau racunnya.">penyakit bawaan pangan</span> pada manusia.</p><p class="ex">Contoh: <i>Salmonella</i>, <i>Campylobacter</i>, dan <i>S. aureus</i>.</p></div>
   </div>
   <p class="mt">Anda perlu mengingat perbedaan antara pembusuk dan patogen. Pangan yang membawa patogen sering terlihat, berbau, dan berasa normal. Pemeriksaan dengan pancaindra tidak cukup untuk memastikan pangan itu aman.</p>
 
@@ -744,13 +721,13 @@ main ul{padding-left:22px;margin:8px 0}
   <p>Bakteri asam laktat adalah contoh mikroba bermanfaat yang paling sering dipakai. Alur kerjanya pada pembuatan yoghurt seperti berikut.</p>
   <ol class="flow">
     <li><span class="num">1</span><h4>Gula susu</h4>Laktosa dalam susu menjadi makanan bakteri.</li>
-    <li><span class="num">2</span><h4>Asam laktat</h4>Bakteri mengubah laktosa menjadi asam laktat lewat <span class="term" role="button" tabindex="0" data-tip="Fermentasi (fermentation) adalah proses mikroba mengubah gula menjadi senyawa lain, misalnya asam laktat.">fermentasi</span>.</li>
-    <li><span class="num">3</span><h4><span class="term" role="button" tabindex="0" data-tip="pH adalah ukuran keasaman. pH 7 netral, di bawah 7 asam, dan di atas 7 basa.">pH</span> turun</h4>Susu menjadi lebih asam.</li>
+    <li><span class="num">2</span><h4>Asam laktat</h4>Bakteri mengubah laktosa menjadi asam laktat lewat <span class="term" role="button" tabindex="0" data-judul="Fermentasi" data-en="fermentation" data-tip="Proses mikroba mengubah gula menjadi senyawa lain, misalnya asam laktat.">fermentasi</span>.</li>
+    <li><span class="num">3</span><h4><span class="term" role="button" tabindex="0" data-judul="pH" data-en="pH" data-tip="Ukuran keasaman. pH 7 netral, di bawah 7 asam, dan di atas 7 basa.">pH</span> turun</h4>Susu menjadi lebih asam.</li>
   </ol>
   <p class="note">Akibat pH yang turun:</p>
   <div class="flow-out"><span>Susu menggumpal menjadi yoghurt</span><span>Rasa dan aroma khas terbentuk</span><span>Banyak pembusuk dan patogen terhambat</span></div>
   <p class="mt">Bakteri asam laktat juga dipakai pada keju, sosis fermentasi, dan silase untuk pakan ternak.</p>
-  <details><summary>Apakah semua bakteri asam laktat tergolong <span class="term" role="button" tabindex="0" data-tip="Probiotik (probiotic) adalah mikroba hidup yang memberi manfaat kesehatan jika dikonsumsi dalam jumlah cukup.">probiotik</span>?</summary><div><p>Tidak. Probiotik adalah mikroba hidup yang memberi manfaat kesehatan pada inang jika dikonsumsi dalam jumlah cukup. Manfaat itu perlu dibuktikan untuk galur tertentu. Probiotik juga dipakai sebagai imbuhan pakan ternak.</p></div></details>
+  <details><summary>Apakah semua bakteri asam laktat tergolong <span class="term" role="button" tabindex="0" data-judul="Probiotik" data-en="probiotic" data-tip="Mikroba hidup yang memberi manfaat kesehatan jika dikonsumsi dalam jumlah cukup.">probiotik</span>?</summary><div><p>Tidak. Probiotik adalah mikroba hidup yang memberi manfaat kesehatan pada inang jika dikonsumsi dalam jumlah cukup. Manfaat itu perlu dibuktikan untuk galur tertentu. Probiotik juga dipakai sebagai imbuhan pakan ternak.</p></div></details>
   <div class="act" data-sorter data-cols="3">
     <div class="act-head"><p class="eyebrow">Latihan</p></div>
     <h3>Bermanfaat, pembusuk, atau patogen?</h3>
@@ -781,13 +758,13 @@ main ul{padding-left:22px;margin:8px 0}
     <div class="card"><h4>Oksigen</h4><p>Sebagian mikroba butuh oksigen, sebagian justru terhambat olehnya.</p></div>
   </div>
 
-  <h3><span class="term" role="button" tabindex="0" data-tip="Zona bahaya (danger zone) adalah rentang suhu 4,4 sampai 60 °C. Pada rentang ini banyak bakteri tumbuh cepat.">Zona bahaya</span> suhu</h3>
+  <h3><span class="term" role="button" tabindex="0" data-judul="Zona bahaya" data-en="danger zone" data-tip="Rentang suhu 4,4 sampai 60 °C. Pada rentang ini banyak bakteri tumbuh cepat.">Zona bahaya</span> suhu</h3>
   <p>Badan keamanan pangan Amerika Serikat (USDA) membagi suhu penyimpanan menjadi tiga rentang. Suhu ruang di Indonesia berada di dalam zona bahaya.</p>
   <div class="temp">
     <div class="temp-bar">
       <div class="cold" data-range="di bawah 4,4 °C"><span class="tl">Dingin</span><span>Pertumbuhan melambat. Lemari es dan pembeku.</span></div>
       <div class="danger" data-range="4,4 sampai 60 °C"><span class="tl">Zona bahaya</span><span>Jumlah bakteri dapat berlipat dua dalam 20 menit. Suhu ruang dan suhu tubuh ada di sini.</span></div>
-      <div class="heat" data-range="di atas 60 °C"><span class="tl">Panas</span><span>Banyak bakteri mati. Memasak dan <span class="term" role="button" tabindex="0" data-tip="Pasteurisasi (pasteurization) adalah pemanasan pada suhu dan lama tertentu untuk membunuh patogen, misalnya susu dipanaskan 72 °C selama 15 detik.">pasteurisasi</span>.</span></div>
+      <div class="heat" data-range="di atas 60 °C"><span class="tl">Panas</span><span>Banyak bakteri mati. Memasak dan <span class="term" role="button" tabindex="0" data-judul="Pasteurisasi" data-en="pasteurization" data-tip="Pemanasan pada suhu dan lama tertentu untuk membunuh patogen, misalnya susu dipanaskan 72 °C selama 15 detik.">pasteurisasi</span>.</span></div>
     </div>
     <div class="temp-ticks" aria-hidden="true"><span></span><span>4,4 °C</span><span>60 °C</span></div>
   </div>
@@ -802,7 +779,7 @@ main ul{padding-left:22px;margin:8px 0}
     <input type="range" id="jam" min="0" max="360" step="20" value="0">
     <div class="facts" aria-live="polite"><div><b id="n-ganda">0</b><span>kali penggandaan</span></div><div><b id="n-sel">100</b><span>sel bakteri</span></div><div><b id="n-kali">1×</b><span>dari jumlah awal</span></div></div>
     <div class="chart"><svg id="chart" viewBox="0 0 600 220" role="img" aria-label="Kurva pertambahan jumlah sel bakteri terhadap waktu"></svg></div>
-    <p class="note">Kurva menanjak tajam di akhir karena jumlah sel berlipat dua pada setiap penggandaan. Simulasi ini memakai kondisi ideal tanpa <span class="term" role="button" tabindex="0" data-tip="Fase lag (lag phase) adalah masa penyesuaian bakteri sebelum jumlahnya bertambah cepat.">fase lag</span>. Di dunia nyata, laju pertumbuhan bergantung pada jenis bakteri, pangan, dan suhu, serta melambat saat zat gizi berkurang.</p>
+    <p class="note">Kurva menanjak tajam di akhir karena jumlah sel berlipat dua pada setiap penggandaan. Simulasi ini memakai kondisi ideal tanpa <span class="term" role="button" tabindex="0" data-judul="Fase lag" data-en="lag phase" data-tip="Masa penyesuaian bakteri sebelum jumlahnya bertambah cepat.">fase lag</span>. Di dunia nyata, laju pertumbuhan bergantung pada jenis bakteri, pangan, dan suhu, serta melambat saat zat gizi berkurang.</p>
   </div>
 </section>
 
@@ -824,9 +801,9 @@ main ul{padding-left:22px;margin:8px 0}
   <table class="cmp"><thead><tr><th>Pembeda</th><th>Infeksi</th><th>Intoksikasi</th></tr></thead><tbody>
     <tr><th>Awal gejala</th><td>Umumnya berjam-jam sampai berhari-hari.</td><td>Bisa cepat. Pada toksin <i>S. aureus</i>, sekitar 30 menit sampai 8 jam.</td></tr>
     <tr><th>Efek pemanasan</th><td>Pemasakan yang cukup membunuh bakteri.</td><td>Sebagian toksin tetap aktif sesudah dipanaskan.</td></tr>
-    <tr><th>Contoh</th><td><i>Salmonella</i>, <i>Campylobacter</i></td><td><span class="term" role="button" tabindex="0" data-tip="Enterotoksin (enterotoxin) adalah toksin yang bekerja pada saluran cerna dan memicu mual, muntah, atau diare.">Enterotoksin</span> <i>S. aureus</i>, toksin <i>Clostridium botulinum</i></td></tr>
+    <tr><th>Contoh</th><td><i>Salmonella</i>, <i>Campylobacter</i></td><td><span class="term" role="button" tabindex="0" data-judul="Enterotoksin" data-en="enterotoxin" data-tip="Toksin yang bekerja pada saluran cerna dan memicu mual, muntah, atau diare.">Enterotoksin</span> <i>S. aureus</i>, toksin <i>Clostridium botulinum</i></td></tr>
   </tbody></table>
-  <p class="mt">Ketahanan toksin terhadap panas berbeda-beda. Enterotoksin <i>S. aureus</i> tahan pemanasan, sedangkan toksin <span class="term" role="button" tabindex="0" data-tip="Botulisme (botulism) adalah keracunan akibat toksin Clostridium botulinum. Toksinnya melumpuhkan otot.">botulinum</span> dapat rusak oleh panas yang cukup.</p>
+  <p class="mt">Ketahanan toksin terhadap panas berbeda-beda. Enterotoksin <i>S. aureus</i> tahan pemanasan, sedangkan toksin <span class="term" role="button" tabindex="0" data-judul="Botulisme" data-en="botulism" data-tip="Keracunan akibat toksin Clostridium botulinum. Toksinnya melumpuhkan otot.">botulinum</span> dapat rusak oleh panas yang cukup.</p>
   <div class="act" data-quiz>
     <div class="act-head"><p class="eyebrow">Cek pemahaman</p></div>
     <div class="qs">
@@ -844,13 +821,13 @@ main ul{padding-left:22px;margin:8px 0}
   <p>Keamanan pangan asal hewan dijaga di sepanjang rantai, mulai dari kandang. Setiap tahap punya risiko sendiri dan tindakan untuk mencegahnya. Pilih tahap untuk melihat rinciannya.</p>
   <div class="stepper" data-stepper>
     <script type="application/json">[
-    {"t":"Kandang","risk":"Ternak terinfeksi dan patogen menyebar antarternak.","pts":["Terapkan biosekuriti dan <span class=\"term\" role=\"button\" tabindex=\"0\" data-tip=\"Karantina (quarantine) adalah pemisahan ternak baru atau ternak sakit selama waktu tertentu untuk memastikan tidak membawa penyakit.\">karantina</span> ternak baru.","Lakukan vaksinasi sesuai program.","Jaga kebersihan kandang, air, dan pakan.","Pisahkan ternak sakit.","Pakai antibiotik atas arahan dokter hewan dan patuhi <span class=\"term\" role=\"button\" tabindex=\"0\" data-tip=\"Waktu henti obat (withdrawal period) adalah jeda dari pemberian obat terakhir sampai produk hewan boleh dikonsumsi.\">waktu henti obat</span>."]},
+    {"t":"Kandang","risk":"Ternak terinfeksi dan patogen menyebar antarternak.","pts":["Terapkan biosekuriti dan <span class=\"term\" role=\"button\" tabindex=\"0\" data-judul=\"Karantina\" data-en=\"quarantine\" data-tip=\"Pemisahan ternak baru atau ternak sakit selama waktu tertentu untuk memastikan tidak membawa penyakit.\">karantina</span> ternak baru.","Lakukan vaksinasi sesuai program.","Jaga kebersihan kandang, air, dan pakan.","Pisahkan ternak sakit.","Pakai antibiotik atas arahan dokter hewan dan patuhi <span class=\"term\" role=\"button\" tabindex=\"0\" data-judul=\"Waktu henti obat\" data-en=\"withdrawal period\" data-tip=\"Jeda dari pemberian obat terakhir sampai produk hewan boleh dikonsumsi.\">waktu henti obat</span>."]},
     {"t":"Panen","risk":"Produk tercemar dari ambing sakit, tangan, alat, atau isi saluran cerna.","pts":["Bersihkan ambing, tangan, dan alat perah.","Pisahkan susu dari sapi sakit.","Potong hewan yang sehat secara higienis.","Cegah isi saluran cerna mengotori daging."]},
-    {"t":"Simpan","risk":"Bakteri berlipat ganda di suhu hangat.","pts":["Dinginkan produk segera sesudah panen.","Jaga <span class=\"term\" role=\"button\" tabindex=\"0\" data-tip=\"Rantai dingin (cold chain) adalah penjagaan suhu dingin produk tanpa terputus, dari panen dan pengangkutan sampai penjualan.\">rantai dingin</span> selama pengangkutan.","Pakai wadah bersih dan tertutup."]},
-    {"t":"Olah","risk":"Bakteri bertahan karena kurang panas, atau berpindah dari bahan mentah.","pts":["Panaskan sampai suhu dan lama yang cukup, misalnya pasteurisasi susu.","Pisahkan bahan mentah dari makanan matang untuk mencegah <span class=\"term\" role=\"button\" tabindex=\"0\" data-tip=\"Kontaminasi silang (cross-contamination) adalah perpindahan mikroba dari bahan mentah ke makanan matang lewat tangan, alat, atau permukaan.\">kontaminasi silang</span>.","Pakai talenan dan pisau terpisah."]},
+    {"t":"Simpan","risk":"Bakteri berlipat ganda di suhu hangat.","pts":["Dinginkan produk segera sesudah panen.","Jaga <span class=\"term\" role=\"button\" tabindex=\"0\" data-judul=\"Rantai dingin\" data-en=\"cold chain\" data-tip=\"Penjagaan suhu dingin produk tanpa terputus, dari panen dan pengangkutan sampai penjualan.\">rantai dingin</span> selama pengangkutan.","Pakai wadah bersih dan tertutup."]},
+    {"t":"Olah","risk":"Bakteri bertahan karena kurang panas, atau berpindah dari bahan mentah.","pts":["Panaskan sampai suhu dan lama yang cukup, misalnya pasteurisasi susu.","Pisahkan bahan mentah dari makanan matang untuk mencegah <span class=\"term\" role=\"button\" tabindex=\"0\" data-judul=\"Kontaminasi silang\" data-en=\"cross-contamination\" data-tip=\"Perpindahan mikroba dari bahan mentah ke makanan matang lewat tangan, alat, atau permukaan.\">kontaminasi silang</span>.","Pakai talenan dan pisau terpisah."]},
     {"t":"Saji","risk":"Makanan matang tercemar ulang atau terlalu lama di suhu ruang.","pts":["Cuci tangan sebelum menyajikan.","Sajikan segera dan batasi waktu di suhu ruang.","Simpan sisa makanan di lemari es."]}]</script>
   </div>
-  <details><summary>Mengapa waktu henti obat penting?</summary><div><p>Waktu henti obat adalah jeda dari pemberian obat terakhir sampai produk hewan boleh dikonsumsi. Kepatuhan pada jeda ini menekan <span class="term" role="button" tabindex="0" data-tip="Residu (residue) adalah sisa obat atau zat kimia yang tertinggal dalam daging, susu, atau telur.">residu</span> obat dalam daging, susu, dan telur. Penggunaan antibiotik secara bijak juga memperlambat munculnya <span class="term" role="button" tabindex="0" data-tip="Resistansi antimikroba (antimicrobial resistance) adalah kemampuan mikroba bertahan terhadap obat yang sebelumnya efektif.">resistansi antimikroba</span>.</p></div></details>
+  <details><summary>Mengapa waktu henti obat penting?</summary><div><p>Waktu henti obat adalah jeda dari pemberian obat terakhir sampai produk hewan boleh dikonsumsi. Kepatuhan pada jeda ini menekan <span class="term" role="button" tabindex="0" data-judul="Residu" data-en="residue" data-tip="Sisa obat atau zat kimia yang tertinggal dalam daging, susu, atau telur.">residu</span> obat dalam daging, susu, dan telur. Penggunaan antibiotik secara bijak juga memperlambat munculnya <span class="term" role="button" tabindex="0" data-judul="Resistansi antimikroba" data-en="antimicrobial resistance" data-tip="Kemampuan mikroba bertahan terhadap obat yang sebelumnya efektif.">resistansi antimikroba</span>.</p></div></details>
   <div class="act" data-match>
     <div class="act-head"><p class="eyebrow">Latihan</p></div>
     <h3>Di tahap mana masalah ini dicegah?</h3>
@@ -893,16 +870,16 @@ main ul{padding-left:22px;margin:8px 0}
     <h3>Lima soal untuk menguji pemahaman</h3>
     <p>Jawab semua soal, lalu periksa jawaban Anda.</p>
     <div class="qs">
-      <fieldset data-q data-answer="c" data-why="Patogen oportunis memanfaatkan peluang, misalnya luka."><legend>1. Bakteri penghuni kulit menimbulkan infeksi sesudah puting terluka. Bakteri ini berperan sebagai apa?</legend>
-        <label class="opt"><input type="radio" name="u1" value="a"><span>Mikroba mutualis.</span></label><label class="opt"><input type="radio" name="u1" value="b"><span>Mikroba pembusuk.</span></label><label class="opt"><input type="radio" name="u1" value="c"><span>Patogen oportunis.</span></label></fieldset>
-      <fieldset data-q data-answer="b" data-why="Pemisahan mencegah penularan, dan catatan membantu dokter hewan menelusuri penyebab."><legend>2. Seekor ayam tampak lesu dan tidak mau makan. Apa langkah pertama yang tepat?</legend>
-        <label class="opt"><input type="radio" name="u2" value="a"><span>Langsung memberi antibiotik sisa dari bulan lalu.</span></label><label class="opt"><input type="radio" name="u2" value="b"><span>Memisahkannya, mencatat tanda yang terlihat, lalu melapor.</span></label><label class="opt"><input type="radio" name="u2" value="c"><span>Membiarkannya di kandang karena biasanya sembuh sendiri.</span></label></fieldset>
-      <fieldset data-q data-answer="b" data-why="Dalam 2 jam ada 6 kali penggandaan: 100 × 2⁶ = 100 × 64 = 6.400 sel."><legend>3. Ada 100 sel bakteri yang berlipat dua tiap 20 menit. Dalam kondisi ideal, berapa jumlahnya sesudah 2 jam?</legend>
-        <label class="opt"><input type="radio" name="u3" value="a"><span>1.200 sel.</span></label><label class="opt"><input type="radio" name="u3" value="b"><span>6.400 sel.</span></label><label class="opt"><input type="radio" name="u3" value="c"><span>12.800 sel.</span></label></fieldset>
-      <fieldset data-q data-answer="a" data-why="Patogen dapat ada tanpa mengubah tampilan, bau, atau rasa."><legend>4. Daging tampak segar dan tidak berbau. Pernyataan mana yang tepat?</legend>
-        <label class="opt"><input type="radio" name="u4" value="a"><span>Daging itu masih mungkin membawa patogen.</span></label><label class="opt"><input type="radio" name="u4" value="b"><span>Daging itu pasti bebas dari semua mikroba.</span></label><label class="opt"><input type="radio" name="u4" value="c"><span>Daging itu aman dimakan tanpa dimasak.</span></label></fieldset>
-      <fieldset data-q data-answer="c" data-why="Pemisahan sejak pemerahan mencegah susu tercemar masuk ke rantai pangan."><legend>5. Seekor sapi menunjukkan tanda mastitis. Tindakan mana yang melindungi konsumen sejak awal?</legend>
-        <label class="opt"><input type="radio" name="u5" value="a"><span>Mencampur susunya dengan susu sehat agar encer.</span></label><label class="opt"><input type="radio" name="u5" value="b"><span>Merebus susunya setelah disimpan semalaman.</span></label><label class="opt"><input type="radio" name="u5" value="c"><span>Memisahkan susunya dan memanggil dokter hewan.</span></label></fieldset>
+      <fieldset data-q data-answer="c" data-why="Bakteri ini tinggal tanpa menimbulkan penyakit sampai daya tahan pedet turun. Itulah ciri patogen oportunis."><legend>1. Sejenis bakteri biasa hidup di saluran napas pedet yang sehat. Setelah pengangkutan jauh yang melelahkan, bakteri itu menimbulkan radang paru. Penafsiran mana yang paling tepat?</legend>
+        <label class="opt"><input type="radio" name="u1" value="a"><span>Patogen primer, karena bakteri itu terbukti mampu menimbulkan radang paru.</span></label><label class="opt"><input type="radio" name="u1" value="b"><span>Nonpatogen, karena bakteri itu sebelumnya hidup pada pedet tanpa menimbulkan penyakit.</span></label><label class="opt"><input type="radio" name="u1" value="c"><span>Patogen oportunis, karena penyakit muncul saat daya tahan pedet menurun.</span></label></fieldset>
+      <fieldset data-q data-answer="a" data-why="Hewan yang tampak sehat dapat membawa dan menularkan patogen. Karantina dan pemeriksaan dilakukan sebelum sapi digabung."><legend>2. Seekor sapi baru tampak sehat dan langsung digabung dengan kawanan. Dua minggu kemudian beberapa sapi lama sakit, dan sapi baru terbukti membawa patogen penyebabnya. Penjelasan dan pencegahan mana yang paling tepat?</legend>
+        <label class="opt"><input type="radio" name="u2" value="a"><span>Sapi baru berperan sebagai pembawa. Sapi baru perlu dikarantina dan diperiksa sebelum digabung.</span></label><label class="opt"><input type="radio" name="u2" value="b"><span>Sapi baru berperan sebagai pembawa. Sapi baru cukup dipisahkan saat tanda klinisnya mulai muncul.</span></label><label class="opt"><input type="radio" name="u2" value="c"><span>Sapi baru mengalami kolonisasi sehingga tidak menularkan. Pembersihan kandang sudah cukup.</span></label></fieldset>
+      <fieldset data-q data-answer="b" data-why="Dalam 100 menit ada 5 kali penggandaan: 200 × 2⁵ = 200 × 32 = 6.400 sel."><legend>3. Susu berisi 200 sel bakteri dibiarkan selama 1 jam 40 menit. Bakteri berlipat dua tiap 20 menit. Dalam kondisi ideal, berapa jumlah selnya pada akhir penyimpanan?</legend>
+        <label class="opt"><input type="radio" name="u3" value="a"><span>1.000 sel.</span></label><label class="opt"><input type="radio" name="u3" value="b"><span>6.400 sel.</span></label><label class="opt"><input type="radio" name="u3" value="c"><span>3.200 sel.</span></label></fieldset>
+      <fieldset data-q data-answer="c" data-why="Lendir dan bau menandakan pembusukan. Salmonella adalah patogen yang dapat ada pada daging yang tampak segar."><legend>4. Daging A berlendir, berbau, dan mengandung banyak <i>Pseudomonas</i>. Daging B tampak segar, tetapi mengandung <i>Salmonella</i>. Penilaian mana yang paling tepat?</legend>
+        <label class="opt"><input type="radio" name="u4" value="a"><span>Daging A lebih berpeluang menyebabkan salmonelosis karena bakterinya lebih banyak.</span></label><label class="opt"><input type="radio" name="u4" value="b"><span>Daging B bermutu baik dan menjadi aman jika disimpan di lemari es.</span></label><label class="opt"><input type="radio" name="u4" value="c"><span>Daging A menunjukkan pembusukan, sedangkan daging B membawa risiko penyakit.</span></label></fieldset>
+      <fieldset data-q data-answer="a" data-why="Enterotoksin S. aureus terbentuk selama penyimpanan dan tahan pemanasan. Gejala yang cepat juga sesuai dengan intoksikasi."><legend>5. Daging olahan dibiarkan semalam di suhu ruang, lalu dididihkan. Tiga jam setelah memakannya, beberapa orang muntah. Penyebabnya terbukti <i>S. aureus</i>. Mekanisme mana yang paling sesuai?</legend>
+        <label class="opt"><input type="radio" name="u5" value="a"><span>Intoksikasi, karena toksin terbentuk selama penyimpanan dan bertahan saat dididihkan.</span></label><label class="opt"><input type="radio" name="u5" value="b"><span>Infeksi, karena sisa bakteri hidup berkembang biak di usus dan segera menimbulkan muntah.</span></label><label class="opt"><input type="radio" name="u5" value="c"><span>Intoksikasi, karena bakteri baru menghasilkan toksin ketika mati akibat dididihkan.</span></label></fieldset>
     </div>
   </div>
 </section>
@@ -955,7 +932,12 @@ if (store.get("mikro-nav") === "off") setNav(true);
 /* Tooltip */
 const tip = id("tip"); let tipFor = null;
 function showTip(el) {
-  tipFor = el; tip.textContent = el.dataset.tip;
+  tipFor = el;
+  const { judul, en, tip: arti } = el.dataset;
+  const t = document.createElement("strong"); t.className = "tip-t"; t.textContent = judul || el.textContent;
+  tip.replaceChildren(t);
+  if (en) { const i = document.createElement("em"); i.className = "tip-en"; i.textContent = " (" + en + ")"; tip.append(i); }
+  tip.append(document.createElement("br"), arti);
   tip.hidden = false; el.setAttribute("aria-describedby", "tip");
   const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth;
   const x = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, vw - w - 12));
