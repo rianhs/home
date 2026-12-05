@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronde 4: Fokus terbalik</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#101828;color:#f2f4f7;min-height:100vh;padding:12px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto 10px}
+h1{font-size:1.15rem}h2{font-size:1rem;margin-bottom:8px}
+button,input{font:inherit;border-radius:10px;border:1px solid #475467;padding:10px 14px}
+button{background:#1d2939;color:#f2f4f7;cursor:pointer;touch-action:manipulation;user-select:none}
+button:active:not(:disabled){transform:scale(.96);background:#344054}
+button.utama{background:#2e90fa;border-color:#2e90fa;font-weight:700}
+button:disabled{opacity:.35;cursor:default}
+input{background:#fff;color:#101828;width:100%}
+.kotak{background:#1d2939;border:1px solid #344054;border-radius:14px;padding:14px;margin-bottom:10px}
+.form{max-width:480px;margin:0 auto 10px}
+label{display:block;margin:10px 0 4px}
+ul{padding-left:20px;line-height:1.5}
+.sembunyi{display:none!important}
+.redup{color:#98a2b3;font-size:.85rem}
+#timer{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+#timer.genting{color:#fdb022}
+#game{max-width:720px;margin:0 auto}
+#skor{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+#skor .kotak{margin:0;text-align:center;padding:8px 4px}
+#skor .redup{display:block;font-size:.75rem}
+#skor b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+#main{text-align:center}
+#nomor{color:#98a2b3}
+#perintah{font-size:2rem;font-weight:800;margin:4px 0;min-height:1.3em}
+#petunjuk{color:#98a2b3;min-height:1.4em}
+#soal{height:min(36vh,280px);min-height:180px;position:relative;display:flex;align-items:center;justify-content:center}
+#soal svg{height:100%;max-width:100%}
+#kata{position:absolute;top:58%;left:50%;transform:translate(-50%,-50%);background:#0c111d;color:#fff;font-weight:800;font-size:1.35rem;padding:4px 12px;border-radius:8px}
+#pesan{min-height:1.6em;font-weight:700;margin:6px 0}
+#tombol{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#tombol button{padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;font-size:.9rem}
+#tombol svg{width:64px;max-width:100%;height:64px}
+#main.salah{border-color:#f04438;background:#3b1719}
+@media(max-width:520px){#skor{gap:4px}#skor .redup{font-size:.65rem}#skor b{font-size:1rem}#tombol button{font-size:.7rem}#tombol svg{height:44px;width:44px}#soal{height:200px}}
+#modal{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+#modal .kotak{width:100%}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶ "}
+details[open] summary::before{content:"▼ "}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ronde 4: Fokus terbalik</h1>
+  <div id="timer"></div>
+  <div><span id="info"></span> <button id="btnReset" class="sembunyi">Atur ulang</button></div>
+</header>
+
+<section id="setup" class="kotak form">
+  <h2>Pengaturan panitia</h2>
+  <p>Jam perangkat (WITA): <b id="jam"></b></p>
+  <label for="kode">Kode permainan (sama di semua perangkat)</label>
+  <input id="kode" autocomplete="off" placeholder="contoh: 1234">
+  <label for="mulai">Jam mulai (WITA)</label>
+  <input id="mulai" type="time">
+  <label for="durasi">Durasi (menit)</label>
+  <input id="durasi" type="number" min="1" max="60" value="3">
+  <label for="nama">Nama dan angkatan peserta</label>
+  <input id="nama" autocomplete="off">
+  <p id="galat" style="margin:10px 0;color:#fda29b"></p>
+  <button id="simpanSesi" class="utama">Siapkan perangkat</button>
+</section>
+
+<section id="aturan" class="kotak form sembunyi">
+  <h2>Aturan main</h2>
+  <ul>
+    <li>Jawaban selalu berupa <b>bentuk</b>. Warna adalah pengecoh.</li>
+    <li><b>BENTUK</b>: tekan bentuk gambarnya.</li>
+    <li><b>TULISAN</b>: tekan bentuk sesuai kata.</li>
+    <li><b>BUKAN KEDUANYA</b>: tekan bentuk selain gambar dan kata.</li>
+    <li>Soal 1-10 BENTUK, 11-20 TULISAN, 21-30 BUKAN KEDUANYA, lalu perintah acak.</li>
+    <li>Benar +1. Salah -1 dan tombol terkunci 1 detik.</li>
+    <li>Peringkat peserta ditentukan dari skor, akurasi, lalu rata-rata waktu jawab.</li>
+  </ul>
+</section>
+
+<section id="game" class="sembunyi">
+  <div id="skor">
+    <div class="kotak"><span class="redup">Skor</span><b id="sSkor">0</b></div>
+    <div class="kotak"><span class="redup">Benar / terjawab</span><b id="sJawab">0 / 0</b></div>
+    <div class="kotak"><span class="redup">Akurasi</span><b id="sAkurasi">-</b></div>
+    <div class="kotak"><span class="redup">Rata-rata waktu</span><b id="sRata">-</b></div>
+  </div>
+  <div id="main" class="kotak">
+    <div id="nomor"></div>
+    <div id="perintah"></div>
+    <div id="petunjuk"></div>
+    <div id="soal"></div>
+    <div id="pesan" aria-live="polite"></div>
+    <div id="tombol"></div>
+  </div>
+  <details class="kotak"><summary>Lihat aturan</summary><div id="salinAturan"></div></details>
+</section>
+
+<div id="modal" class="sembunyi">
+  <div class="kotak form">
+    <h2>Khusus panitia</h2>
+    <p>Sesi dan semua skor di perangkat ini akan dihapus.</p>
+    <label for="sandi">Ketik kata sandi</label>
+    <input id="sandi" type="password" autocomplete="off" autocapitalize="none">
+    <p id="salahSandi" style="margin:8px 0"></p>
+    <button id="ok" class="utama">Hapus</button>
+    <button id="batal">Batal</button>
+  </div>
+</div>
+
+<script>
+const SANDI = "tukar";
+const KUNCI = "ronde4-fokus";
+const JEDA = 1000; // tombol terkunci setelah salah (milidetik)
+const $ = id => document.getElementById(id);
+const BENTUK = [
+  {nama:"Lingkaran", warna:"#e5383b", isi:'<circle cx="50" cy="50" r="46"/>'},
+  {nama:"Segitiga",  warna:"#2e90fa", isi:'<polygon points="50,3 98,92 2,92"/>'},
+  {nama:"Persegi",   warna:"#fdd835", isi:'<rect x="7" y="7" width="86" height="86"/>'},
+  {nama:"Bintang",   warna:"#17b26a", isi:'<polygon points="50,1 63,35 99,37 71,60 81,96 50,76 19,96 29,60 1,37 37,35"/>'}
+];
+const PERINTAH = [
+  {nama:"BENTUK", arti:"Tekan bentuk gambarnya"},
+  {nama:"TULISAN", arti:"Tekan bentuk sesuai kata"},
+  {nama:"BUKAN KEDUANYA", arti:"Tekan bentuk selain gambar dan kata"}
+];
+const svg = (b, warna) => `<svg viewBox="0 0 100 100" fill="${warna}" aria-hidden="true">${BENTUK[b].isi}</svg>`;
+let S = null;
+
+function baca(){ try{ return JSON.parse(localStorage.getItem(KUNCI)); }catch(e){ return null; } }
+function simpan(){ try{ localStorage.setItem(KUNCI, JSON.stringify(S)); }catch(e){} }
+
+// Soal sama untuk kode dan nomor yang sama
+function buatSoal(kode, nomor){
+  let h = 2166136261;
+  for(const c of kode + "#" + nomor){ h ^= c.codePointAt(0); h = Math.imul(h, 16777619); }
+  const acak = k => {
+    h = (h + 0x6D2B79F5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return Math.floor(((t ^ (t >>> 14)) >>> 0) / 4294967296 * k);
+  };
+  const lain = x => (x + 1 + acak(3)) % 4;
+  const gambar = acak(4);
+  return {
+    gambar,
+    kata: lain(gambar),   // kata selalu berbeda dari gambar
+    warna: lain(gambar),  // warna selalu meminjam warna bentuk lain
+    perintah: nomor <= 10 ? 0 : nomor <= 20 ? 1 : nomor <= 30 ? 2 : acak(3)
+  };
+}
+const benarkah = (q, j) => q.perintah === 0 ? j === q.gambar : q.perintah === 1 ? j === q.kata : j !== q.gambar && j !== q.kata;
+
+const fmtJam = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Makassar", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
+const jamWITA = ms => fmtJam.format(ms) + "." + String(ms % 1000).padStart(3, "0");
+const waktuMulai = hm => Date.parse(new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Makassar"}).format(Date.now()) + "T" + hm + ":00+08:00");
+const fase = () => Date.now() < S.mulai ? "tunggu" : Date.now() < S.selesai ? "main" : "usai";
+const terkunci = () => Date.now() < S.bebas;
+
+function siapkan(){
+  const kode = $("kode").value.trim().toUpperCase(), nama = $("nama").value.trim();
+  const hm = $("mulai").value, durasi = +$("durasi").value;
+  if(!kode || !nama || !hm || !(durasi > 0)) return $("galat").textContent = "Lengkapi semua isian.";
+  const mulai = waktuMulai(hm);
+  if(mulai + durasi * 60000 <= Date.now()) return $("galat").textContent = "Waktu sesi sudah lewat. Periksa jam mulai.";
+  S = {kode, nama, mulai, selesai: mulai + durasi * 60000, nomor: 1, benar: 0, jawab: 0, totalWaktu: 0, tampil: 0, bebas: 0, akhir: ""};
+  $("galat").textContent = "";
+  simpan(); gambar();
+}
+
+function pilih(j){
+  if(!S || fase() !== "main" || terkunci() || !S.tampil) return;
+  const ok = benarkah(buatSoal(S.kode, S.nomor), j);
+  S.jawab++;
+  S.totalWaktu += Date.now() - S.tampil;
+  if(ok) S.benar++; else S.bebas = Date.now() + JEDA;
+  S.akhir = ok ? "✓ Benar" : "✗ Salah. Tunggu 1 detik";
+  S.nomor++;
+  S.tampil = 0;
+  simpan(); gambar();
+}
+
+function gambar(){
+  $("setup").classList.toggle("sembunyi", !!S);
+  $("btnReset").classList.toggle("sembunyi", !S);
+  const f = S ? fase() : "";
+  $("aturan").classList.toggle("sembunyi", f !== "tunggu");
+  $("game").classList.toggle("sembunyi", !S || f === "tunggu");
+  if(!S){ $("info").textContent = ""; $("timer").textContent = ""; return; }
+
+  // Angka cek: harus sama di semua perangkat
+  let cek = 7;
+  for(let i = 31; i <= 40; i++){ const q = buatSoal(S.kode, i); cek = (cek * 31 + q.gambar * 16 + q.kata * 4 + q.perintah) % 10000; }
+  $("info").textContent = `${S.nama} · kode ${S.kode} · cek ${String(cek).padStart(4, "0")}`;
+
+  $("sSkor").textContent = S.benar - (S.jawab - S.benar);
+  $("sJawab").textContent = `${S.benar} / ${S.jawab}`;
+  $("sAkurasi").textContent = S.jawab ? (S.benar / S.jawab * 100).toFixed(1) + "%" : "-";
+  $("sRata").textContent = S.jawab ? (S.totalWaktu / S.jawab / 1000).toFixed(2) + " dtk" : "-";
+
+  const kunci = f === "main" && terkunci();
+  $("main").classList.toggle("salah", kunci);
+  [...$("tombol").children].forEach(b => b.disabled = f !== "main" || kunci);
+  if(f === "usai" || kunci){
+    $("soal").innerHTML = "";
+    $("perintah").textContent = f === "usai" ? "Waktu habis" : "";
+    $("petunjuk").textContent = f === "usai" ? "Panggil panitia." : "";
+    $("nomor").textContent = "";
+    $("pesan").textContent = f === "usai" ? "" : S.akhir;
+    return;
+  }
+  const q = buatSoal(S.kode, S.nomor);
+  // waktu jawab dihitung sejak soal tampil
+  if(!S.tampil){ S.tampil = Date.now(); simpan(); }
+  $("nomor").textContent = "Soal " + S.nomor;
+  $("perintah").textContent = PERINTAH[q.perintah].nama;
+  $("petunjuk").textContent = PERINTAH[q.perintah].arti;
+  $("soal").innerHTML = svg(q.gambar, BENTUK[q.warna].warna) + `<span id="kata">${BENTUK[q.kata].nama.toUpperCase()}</span>`;
+  $("pesan").textContent = S.akhir.startsWith("✗") ? "✗ Jawaban sebelumnya salah" : S.akhir;
+}
+
+BENTUK.forEach((x, i) => {
+  const b = document.createElement("button");
+  b.innerHTML = svg(i, x.warna) + `<span>${i + 1}. ${x.nama}</span>`;
+  b.onclick = () => pilih(i);
+  $("tombol").appendChild(b);
+});
+$("salinAturan").innerHTML = $("aturan").querySelector("ul").outerHTML;
+$("simpanSesi").onclick = siapkan;
+
+// Laptop: tombol angka 1 sampai 4
+document.addEventListener("keydown", e => {
+  if(e.repeat || !S || !$("modal").classList.contains("sembunyi")) return;
+  const i = ["1","2","3","4"].indexOf(e.key);
+  if(i >= 0) pilih(i);
+});
+$("btnReset").onclick = () => { $("sandi").value = ""; $("salahSandi").textContent = ""; $("modal").classList.remove("sembunyi"); $("sandi").focus(); };
+function cekSandi(){
+  if($("sandi").value.trim().toLowerCase() !== SANDI) return $("salahSandi").textContent = "Kata sandi salah.";
+  $("modal").classList.add("sembunyi");
+  S = null;
+  try{ localStorage.removeItem(KUNCI); }catch(e){}
+  $("nama").value = "";
+  gambar();
+}
+$("ok").onclick = cekSandi;
+$("sandi").onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); cekSandi(); } };
+$("batal").onclick = () => $("modal").classList.add("sembunyi");
+
+let faseLalu = "", kunciLalu = false;
+setInterval(() => {
+  $("jam").textContent = jamWITA(Date.now()).slice(0, 8);
+  if(!S) return;
+  const f = fase();
+  const sisa = Math.max(0, Math.ceil(((f === "tunggu" ? S.mulai : S.selesai) - Date.now()) / 1000));
+  $("timer").textContent = (f === "tunggu" ? "Mulai dalam " : "Sisa ") + Math.floor(sisa / 60) + ":" + String(sisa % 60).padStart(2, "0");
+  $("timer").classList.toggle("genting", f === "main" && sisa <= 60);
+  const k = f === "main" && terkunci();
+  if(f !== faseLalu || k !== kunciLalu){ faseLalu = f; kunciLalu = k; gambar(); }
+}, 100);
+
+S = baca();
+gambar();
+</script>
+</body>
+</html>
