@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronde 3: Sambung pipa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#101828;color:#f2f4f7;min-height:100vh;padding:12px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;max-width:960px;margin:0 auto 10px}
+h1{font-size:1.15rem}h2{font-size:1rem;margin-bottom:8px}
+button,input{font:inherit;border-radius:10px;border:1px solid #475467;padding:10px 14px}
+button{background:#1d2939;color:#f2f4f7;cursor:pointer;touch-action:manipulation;user-select:none}
+button:active:not(:disabled){transform:scale(.96);background:#344054}
+button.utama{background:#2e90fa;border-color:#2e90fa;font-weight:700}
+button:disabled{opacity:.35;cursor:default}
+input{background:#fff;color:#101828;width:100%}
+.kotak{background:#1d2939;border:1px solid #344054;border-radius:14px;padding:14px;margin-bottom:10px}
+.form{max-width:480px;margin:0 auto 10px}
+label{display:block;margin:10px 0 4px}
+ul{padding-left:20px;line-height:1.5}
+.sembunyi{display:none!important}
+.redup{color:#98a2b3;font-size:.85rem}
+#timer{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+#timer.genting{color:#fdb022}
+#game{max-width:720px;margin:0 auto}
+#skor{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+#skor .kotak{margin:0;text-align:center;padding:8px 4px}
+#skor .redup{display:block;font-size:.75rem}
+#skor b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+#main{text-align:center}
+#judul{display:flex;justify-content:space-between;font-weight:700;margin-bottom:8px}
+#pesan{min-height:1.5em;margin-bottom:8px}
+#papan{display:grid;gap:3px;width:min(100%,max(300px,calc((100vh - 290px) * var(--rasio,1))));margin:0 auto}
+#papan button{padding:0;border-radius:6px;background:#0c111d;min-width:0;min-height:0;aspect-ratio:1}
+#papan button:disabled{opacity:1}
+#papan button:active:not(:disabled){transform:none}
+#papan button.sumber{border:3px solid #fdb022}
+#papan svg{display:block;width:100%;height:100%}
+#lanjut{margin-top:10px;min-width:220px;padding:14px}
+#main.berhasil{border-color:#17b26a;background:#10342a}
+#modal{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+#modal .kotak{width:100%}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶ "}
+details[open] summary::before{content:"▼ "}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ronde 3: Sambung pipa</h1>
+  <div id="timer"></div>
+  <div><span id="info"></span> <button id="btnReset" class="sembunyi">Atur ulang</button></div>
+</header>
+
+<section id="setup" class="kotak form">
+  <h2>Pengaturan panitia</h2>
+  <p>Jam perangkat (WITA): <b id="jam"></b></p>
+  <label for="kode">Kode permainan (sama di semua perangkat)</label>
+  <input id="kode" autocomplete="off" placeholder="contoh: 1234">
+  <label for="mulai">Jam mulai (WITA)</label>
+  <input id="mulai" type="time">
+  <label for="durasi">Durasi (menit)</label>
+  <input id="durasi" type="number" min="1" max="60" value="10">
+  <label for="nama">Nama dan angkatan peserta</label>
+  <input id="nama" autocomplete="off">
+  <p id="galat" style="margin:10px 0;color:#fda29b"></p>
+  <button id="simpanSesi" class="utama">Siapkan perangkat</button>
+</section>
+
+<section id="aturan" class="kotak form sembunyi">
+  <h2>Aturan main</h2>
+  <ul>
+    <li>Ketuk potongan pipa untuk memutarnya 90 derajat searah jarum jam.</li>
+    <li>Air mengalir dari kotak bergaris kuning. Pipa teraliri berwarna biru.</li>
+    <li>Level selesai jika semua potongan teraliri dan tidak ada ujung pipa terbuka.</li>
+    <li>Kisi membesar tiap dua level: 3×3, 3×4, 4×4, 4×5, lalu 5×5 mulai level 9.</li>
+    <li>Peringkat peserta ditentukan dari level yang diselesaikan, jumlah potongan teraliri, total putaran paling sedikit, lalu waktu.</li>
+  </ul>
+</section>
+
+<section id="game" class="sembunyi">
+  <div id="skor">
+    <div class="kotak"><span class="redup">Level selesai</span><b id="sLevel">0</b></div>
+    <div class="kotak"><span class="redup">Teraliri</span><b id="sAliri">0</b></div>
+    <div class="kotak"><span class="redup">Total putaran</span><b id="sPutar">0</b></div>
+    <div class="kotak"><span class="redup">Selesai terakhir (WITA)</span><b id="sJam">-</b></div>
+  </div>
+  <div id="main" class="kotak">
+    <div id="judul"><span id="level"></span><span id="ukur"></span></div>
+    <div id="pesan" aria-live="polite"></div>
+    <div id="papan"></div>
+    <button id="lanjut" class="utama sembunyi"></button>
+  </div>
+  <details class="kotak"><summary>Lihat aturan</summary><div id="salinAturan"></div></details>
+</section>
+
+<div id="modal" class="sembunyi">
+  <div class="kotak form">
+    <h2>Khusus panitia</h2>
+    <p>Sesi dan semua skor di perangkat ini akan dihapus.</p>
+    <label for="sandi">Ketik kata sandi</label>
+    <input id="sandi" type="password" autocomplete="off" autocapitalize="none">
+    <p id="salahSandi" style="margin:8px 0"></p>
+    <button id="ok" class="utama">Hapus</button>
+    <button id="batal">Batal</button>
+  </div>
+</div>
+
+<script>
+const SANDI = "tukar";
+// Ukuran kisi per level
+// Ditulis [baris, kolom]; dua level per ukuran, level 9 ke atas 5x5
+const UKURAN = [[3,3], [3,4], [4,4], [4,5], [5,5]];
+const ukuran = level => UKURAN[Math.min(Math.floor((level - 1) / 2), 4)];
+const KUNCI = "ronde3-pipa-v2";
+const $ = id => document.getElementById(id);
+// Arah sebagai bit: atas 1, kanan 2, bawah 4, kiri 8
+const ARAH = [{bit:1, dx:0, dy:-1, balik:4}, {bit:2, dx:1, dy:0, balik:8}, {bit:4, dx:0, dy:1, balik:1}, {bit:8, dx:-1, dy:0, balik:2}];
+let S = null;
+
+function baca(){ try{ return JSON.parse(localStorage.getItem(KUNCI)); }catch(e){ return null; } }
+function simpan(){ try{ localStorage.setItem(KUNCI, JSON.stringify(S)); }catch(e){} }
+
+const putar = m => ((m << 1) | (m >> 3)) & 15;
+const pusat = ([t, l]) => Math.floor((t - 1) / 2) * l + Math.floor((l - 1) / 2);
+function tetangga(i, a, [t, l]){
+  const x = i % l + a.dx, y = Math.floor(i / l) + a.dy;
+  return x < 0 || y < 0 || x >= l || y >= t ? -1 : y * l + x;
+}
+
+// Potongan yang tersambung ke sumber air
+function aliran(ubin, n){
+  const basah = new Set([pusat(n)]);
+  for(const i of basah){
+    for(const a of ARAH){
+      const j = tetangga(i, a, n);
+      if(j >= 0 && (ubin[i] & a.bit) && (ubin[j] & a.balik)) basah.add(j);
+    }
+  }
+  return basah;
+}
+function selesai(ubin, n){
+  return aliran(ubin, n).size === ubin.length && ubin.every((m, i) => ARAH.every(a => {
+    if(!(m & a.bit)) return true;
+    const j = tetangga(i, a, n);
+    return j >= 0 && (ubin[j] & a.balik) > 0;
+  }));
+}
+
+// Soal sama untuk kode dan level yang sama
+function buatSoal(kode, level){
+  const n = ukuran(level);
+  let h = 2166136261;
+  for(const c of kode + "#" + level){ h ^= c.codePointAt(0); h = Math.imul(h, 16777619); }
+  const acak = k => {
+    h = (h + 0x6D2B79F5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return Math.floor(((t ^ (t >>> 14)) >>> 0) / 4294967296 * k);
+  };
+  // 1. Susun jaringan pipa utuh tanpa lingkaran
+  const jumlah = n[0] * n[1];
+  const kunci = Array(jumlah).fill(0), ada = new Set([pusat(n)]);
+  while(ada.size < jumlah){
+    const calon = [];
+    for(const i of ada) for(const a of ARAH){
+      const j = tetangga(i, a, n);
+      // hindari potongan bercabang empat
+      if(j >= 0 && !ada.has(j) && [1,2,4,8].filter(b => kunci[i] & b).length < 3) calon.push([i, j, a]);
+    }
+    const [i, j, a] = calon[acak(calon.length)];
+    kunci[i] |= a.bit; kunci[j] |= a.balik; ada.add(j);
+  }
+  // 2. Acak arah tiap potongan
+  const awal = kunci.map(m => { for(let r = acak(4); r > 0; r--) m = putar(m); return m; });
+  while(selesai(awal, n)) awal[0] = putar(awal[0]);
+  return {n, kunci, awal};
+}
+
+const fmtJam = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Makassar", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
+const jamWITA = ms => fmtJam.format(ms) + "." + String(ms % 1000).padStart(3, "0");
+const waktuMulai = hm => Date.parse(new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Makassar"}).format(Date.now()) + "T" + hm + ":00+08:00");
+const fase = () => Date.now() < S.mulai ? "tunggu" : Date.now() < S.selesai ? "main" : "usai";
+
+function siapkan(){
+  const kode = $("kode").value.trim().toUpperCase(), nama = $("nama").value.trim();
+  const hm = $("mulai").value, durasi = +$("durasi").value;
+  if(!kode || !nama || !hm || !(durasi > 0)) return $("galat").textContent = "Lengkapi semua isian.";
+  const mulai = waktuMulai(hm);
+  if(mulai + durasi * 60000 <= Date.now()) return $("galat").textContent = "Waktu sesi sudah lewat. Periksa jam mulai.";
+  S = {kode, nama, mulai, selesai: mulai + durasi * 60000, level: 1, tuntas: 0, putaran: 0, jamTuntas: 0, ubin: buatSoal(kode, 1).awal, menang: false};
+  $("galat").textContent = "";
+  simpan(); gambar();
+}
+
+function gambarUbin(m, basah){
+  const warna = basah ? "#2e90fa" : "#98a2b3";
+  const ujung = {1:"50 0", 2:"100 50", 4:"50 100", 8:"0 50"};
+  const garis = [1,2,4,8].filter(b => m & b).map(b => "M50 50L" + ujung[b]).join("");
+  const buntu = [1,2,4,8].includes(m);
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${garis}" stroke="${warna}" stroke-width="20" fill="none"/><circle cx="50" cy="50" r="${buntu ? 22 : 10}" fill="${warna}"/></svg>`;
+}
+
+function ketuk(i){
+  if(!S || fase() !== "main" || S.menang) return;
+  const n = ukuran(S.level);
+  S.ubin[i] = putar(S.ubin[i]);
+  S.putaran++;
+  if(selesai(S.ubin, n)){
+    S.menang = true;
+    S.tuntas++;
+    S.jamTuntas = Date.now();
+  }
+  simpan(); gambar();
+  $("papan").children[i].firstChild.animate([{transform:"rotate(-90deg)"}, {transform:"rotate(0)"}], 110);
+}
+function lanjut(){
+  if(!S || fase() !== "main" || !S.menang) return;
+  S.level++;
+  S.ubin = buatSoal(S.kode, S.level).awal;
+  S.menang = false;
+  simpan(); gambar();
+}
+
+function gambar(){
+  $("setup").classList.toggle("sembunyi", !!S);
+  $("btnReset").classList.toggle("sembunyi", !S);
+  const f = S ? fase() : "";
+  $("aturan").classList.toggle("sembunyi", f !== "tunggu");
+  $("game").classList.toggle("sembunyi", !S || f === "tunggu");
+  if(!S){ $("info").textContent = ""; $("timer").textContent = ""; return; }
+
+  // Angka cek: harus sama di semua perangkat
+  const cek = buatSoal(S.kode, 1).awal.reduce((h, m) => (h * 31 + m) % 10000, 7);
+  $("info").textContent = `${S.nama} · kode ${S.kode} · cek ${String(cek).padStart(4, "0")}`;
+
+  const n = ukuran(S.level), basah = aliran(S.ubin, n), papan = $("papan");
+  $("sLevel").textContent = S.tuntas;
+  // level yang sudah tuntas tidak dihitung dua kali
+  $("sAliri").textContent = S.menang ? 0 : basah.size;
+  $("sPutar").textContent = S.putaran;
+  $("sJam").textContent = S.jamTuntas ? jamWITA(S.jamTuntas).slice(0, 10) : "-";
+  $("sJam").title = S.jamTuntas ? jamWITA(S.jamTuntas) : "";
+  $("level").textContent = "Level " + S.level;
+  $("ukur").textContent = `Kisi ${n[0]}×${n[1]}`;
+  $("pesan").textContent =
+    f === "usai" ? "Waktu habis. Panggil panitia." :
+    S.menang ? `Level ${S.level} selesai.` :
+    `${basah.size} dari ${S.ubin.length} potongan teraliri`;
+  $("main").classList.toggle("berhasil", S.menang);
+  $("lanjut").classList.toggle("sembunyi", !(S.menang && f === "main"));
+  $("lanjut").textContent = "Lanjut ke level " + (S.level + 1);
+
+  if(papan.dataset.ukuran !== n.join()){
+    papan.dataset.ukuran = n.join();
+    papan.innerHTML = "";
+    papan.style.gridTemplateColumns = `repeat(${n[1]},1fr)`;
+    papan.style.setProperty("--rasio", n[1] / n[0]);
+    for(let i = 0; i < S.ubin.length; i++){
+      const b = document.createElement("button");
+      b.onclick = () => ketuk(i);
+      papan.appendChild(b);
+    }
+  }
+  [...papan.children].forEach((b, i) => {
+    b.innerHTML = gambarUbin(S.ubin[i], basah.has(i));
+    b.className = i === pusat(n) ? "sumber" : "";
+    b.disabled = f !== "main" || S.menang;
+    b.setAttribute("aria-label", `Baris ${Math.floor(i / n[1]) + 1} kolom ${i % n[1] + 1}, ${basah.has(i) ? "teraliri" : "kering"}`);
+  });
+}
+
+$("salinAturan").innerHTML = $("aturan").querySelector("ul").outerHTML;
+$("simpanSesi").onclick = siapkan;
+$("lanjut").onclick = lanjut;
+$("btnReset").onclick = () => { $("sandi").value = ""; $("salahSandi").textContent = ""; $("modal").classList.remove("sembunyi"); $("sandi").focus(); };
+function cekSandi(){
+  if($("sandi").value.trim().toLowerCase() !== SANDI) return $("salahSandi").textContent = "Kata sandi salah.";
+  $("modal").classList.add("sembunyi");
+  S = null;
+  try{ localStorage.removeItem(KUNCI); }catch(e){}
+  $("nama").value = "";
+  gambar();
+}
+$("ok").onclick = cekSandi;
+$("sandi").onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); cekSandi(); } };
+$("batal").onclick = () => $("modal").classList.add("sembunyi");
+
+let faseLalu = "";
+setInterval(() => {
+  $("jam").textContent = jamWITA(Date.now()).slice(0, 8);
+  if(!S) return;
+  const f = fase();
+  const sisa = Math.max(0, Math.ceil(((f === "tunggu" ? S.mulai : S.selesai) - Date.now()) / 1000));
+  $("timer").textContent = (f === "tunggu" ? "Mulai dalam " : "Sisa ") + Math.floor(sisa / 60) + ":" + String(sisa % 60).padStart(2, "0");
+  $("timer").classList.toggle("genting", f === "main" && sisa <= 60);
+  if(f !== faseLalu){ faseLalu = f; gambar(); }
+}, 200);
+
+S = baca();
+gambar();
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronde 1: Memori urutan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#101828;color:#f2f4f7;min-height:100vh;padding:12px}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:1.15rem}h2{font-size:1rem;margin-bottom:8px}
+button,input{font:inherit;border-radius:10px;border:1px solid #475467;padding:10px 14px}
+button{background:#1d2939;color:#f2f4f7;cursor:pointer}
+button.utama{background:#2e90fa;border-color:#2e90fa;font-weight:700}
+button:disabled{opacity:.35;cursor:default}
+input{background:#fff;color:#101828;width:100%}
+.kotak{background:#1d2939;border:1px solid #344054;border-radius:14px;padding:14px;margin-bottom:10px}
+.form{max-width:440px;margin:0 auto}
+label{display:block;margin:10px 0 4px}
+.sembunyi{display:none!important}
+#timer{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);grid-auto-rows:1fr;gap:6px;height:calc(100vh - 90px)}
+.sel{background:#fff;color:#101828;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+/* jarak di tengah baris agar urutan mudah dikelompokkan per 5 */
+.sel:nth-child(10n+6){margin-left:18px}
+.sel small{font-size:clamp(10px,1.6vh,18px);font-weight:700}
+.sel span{font-size:min(6vw,calc(55vh / var(--baris,5)));line-height:1.15}
+#input{max-width:720px;margin:0 auto}
+#skor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#skor .kotak{margin:0;text-align:center}
+#skor small{display:block;color:#98a2b3}
+#skor b{font-size:2.2rem;font-variant-numeric:tabular-nums}
+#skor span{display:block;color:#98a2b3;font-size:.85rem;min-height:1.2em;font-variant-numeric:tabular-nums}
+#bar{height:8px;background:#344054;border-radius:8px;overflow:hidden;margin-bottom:10px}
+#isiBar{height:100%;background:#2e90fa;width:0;transition:width .15s}
+#pesan{font-size:1.25rem;font-weight:700;text-align:center;margin-bottom:10px}
+#jejak{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:12px}
+#jejak div{height:58px;border:1px solid #344054;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1.5rem;line-height:1.1}
+#jejak small{font-size:.7rem;color:#98a2b3}
+#area{height:260px}
+.kalah #area{height:330px}
+#palet{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:100%}
+#palet button{font-size:3.5rem;touch-action:manipulation;user-select:none}
+#palet button:active:not(:disabled){transform:scale(.95);background:#344054}
+#gameover{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+#hitung{font-size:5rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#lagi{min-width:240px;font-size:1.15rem;padding:16px}
+#main.kalah{border-color:#f04438;background:#3b1719}
+#timer.genting{color:#fdb022}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▶ "}
+details[open] summary::before{content:"▼ "}
+table{width:100%;border-collapse:collapse;text-align:center;margin-top:8px}
+td,th{border-bottom:1px solid #344054;padding:6px}
+@media(max-width:520px){#palet{grid-template-columns:repeat(2,1fr)}#jejak{grid-template-columns:repeat(6,1fr)}}
+.pusat{text-align:center;font-size:1.4rem;padding:30px 10px}
+#modal{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ronde 1: Memori urutan</h1>
+  <div id="timer"></div>
+  <div>
+    <span id="info"></span>
+    <button id="btnTukar" class="sembunyi">Tukar tampilan</button>
+    <button id="btnReset" class="sembunyi">Atur ulang</button>
+  </div>
+</header>
+
+<section id="setup" class="kotak form">
+  <h2>Pengaturan panitia</h2>
+  <p>Jam perangkat (WITA): <b id="jam"></b></p>
+  <label for="kode">Kode urutan (isi sama di semua perangkat)</label>
+  <input id="kode" autocomplete="off" placeholder="contoh: 1234">
+  <label for="mulai">Jam mulai (WITA)</label>
+  <input id="mulai" type="time">
+  <label for="durasi">Durasi (menit)</label>
+  <input id="durasi" type="number" min="1" max="60" value="10">
+  <label for="jumlah">Panjang urutan (10 sampai 100)</label>
+  <input id="jumlah" type="number" min="10" max="100" value="50">
+  <label for="nama">Nama dan angkatan peserta (perangkat input)</label>
+  <input id="nama" autocomplete="off">
+  <label>Tampilan perangkat ini</label>
+  <button id="keInput" class="utama">Input peserta</button>
+  <button id="keProyektor">Proyektor</button>
+</section>
+
+<section id="proyektor" class="sembunyi">
+  <div id="tunggu" class="pusat"></div>
+  <div id="grid"></div>
+</section>
+
+<section id="input" class="sembunyi">
+  <div id="skor">
+    <div class="kotak"><small>Percobaan ini</small><b id="kini">0</b><span id="dari"></span></div>
+    <div class="kotak"><small>Skor terbaik</small><b id="terbaik">0</b><span id="jamBaik"></span></div>
+  </div>
+  <div id="bar"><div id="isiBar"></div></div>
+  <div id="main" class="kotak">
+    <div id="pesan" aria-live="polite"></div>
+    <div id="jejak"></div>
+    <div id="area">
+      <div id="palet"></div>
+      <div id="gameover" class="sembunyi">
+        <div id="hitung"></div>
+        <button id="lagi" class="utama"></button>
+      </div>
+    </div>
+  </div>
+  <details class="kotak">
+    <summary>Riwayat percobaan</summary>
+    <table><thead><tr><th>Percobaan</th><th>Urutan benar</th><th>Jam tercapai (WITA)</th></tr></thead><tbody id="riwayat"></tbody></table>
+  </details>
+</section>
+
+<div id="modal" class="sembunyi">
+  <div class="kotak form">
+    <h2 id="judulModal">Khusus panitia</h2>
+    <label for="sandi">Ketik kata sandi</label>
+    <input id="sandi" type="password" autocomplete="off" autocapitalize="none">
+    <p id="salahSandi" style="margin:8px 0"></p>
+    <button id="ok" class="utama">Lanjut</button>
+    <button id="batal">Batal</button>
+  </div>
+</div>
+
+<script>
+const SANDI = "tukar";
+const JEDA = 3000; // jeda setelah game over (milidetik)
+const HEWAN = ["🐶","🐱","🐸","🐼"]; // ganti di sini jika ingin emoji lain
+const KUNCI = "ronde1-memori-v2";
+const $ = id => document.getElementById(id);
+let S = null, aksiSandi = null;
+
+function baca(){ try{ return JSON.parse(localStorage.getItem(KUNCI)); }catch(e){ return null; } }
+function simpan(){ try{ localStorage.setItem(KUNCI, JSON.stringify(S)); }catch(e){} }
+
+// Urutan acak yang selalu sama untuk kode sesi yang sama
+function urutan(kode, n){
+  let h = 2166136261;
+  for(const c of kode){ h ^= c.codePointAt(0); h = Math.imul(h, 16777619); }
+  const acak = () => {
+    h = (h + 0x6D2B79F5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const a = [];
+  while(a.length < n){
+    const e = HEWAN[Math.floor(acak() * HEWAN.length)];
+    if(a.length >= 2 && a.at(-1) === e && a.at(-2) === e) continue;
+    a.push(e);
+  }
+  return a;
+}
+
+const fmtJam = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Makassar", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
+const jamWITA = ms => fmtJam.format(ms) + "." + String(ms % 1000).padStart(3, "0");
+
+// Ubah "HH:MM" WITA hari ini menjadi waktu absolut
+function waktuMulai(hm){
+  const tgl = new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Makassar"}).format(Date.now());
+  return Date.parse(tgl + "T" + hm + ":00+08:00");
+}
+
+const fase = () => Date.now() < S.mulai ? "tunggu" : Date.now() < S.selesai ? "main" : "usai";
+
+function mulaiSesi(mode){
+  const kode = $("kode").value.trim().toUpperCase();
+  const nama = $("nama").value.trim();
+  const hm = $("mulai").value;
+  const durasi = +$("durasi").value, n = Math.floor(+$("jumlah").value);
+  if(!kode || !hm || !(durasi > 0) || !(n >= 10 && n <= 100)) return alert("Lengkapi kode urutan, jam mulai, durasi, dan panjang urutan (10 sampai 100).");
+  if(mode === "input" && !nama) return alert("Isi nama peserta.");
+  const mulai = waktuMulai(hm);
+  if(mulai + durasi * 60000 <= Date.now()) return alert("Waktu sesi sudah lewat. Periksa jam mulai.");
+  S = {kode, nama, mode, mulai, selesai: mulai + durasi * 60000, n, isi: [], salah: false, riwayat: [], tercapai: 0};
+  simpan(); gambar();
+}
+
+function gambar(){
+  $("setup").classList.toggle("sembunyi", !!S);
+  $("btnTukar").classList.toggle("sembunyi", !S);
+  $("btnReset").classList.toggle("sembunyi", !S);
+  $("proyektor").classList.toggle("sembunyi", !S || S.mode !== "proyektor");
+  $("input").classList.toggle("sembunyi", !S || S.mode !== "input");
+  if(!S){ $("info").textContent = ""; $("timer").textContent = ""; return; }
+  const kunci = urutan(S.kode, S.n);
+  // Kode cek: harus sama di semua perangkat
+  const cek = [...kunci.join("")].reduce((h, c) => (Math.imul(h, 31) + c.codePointAt(0)) >>> 0, 7) % 10000;
+  $("info").textContent = "Kode " + S.kode + " · cek " + String(cek).padStart(4, "0") + (S.mode === "input" ? " · " + S.nama : "") + " ";
+  const f = fase();
+
+  if(S.mode === "proyektor"){
+    $("tunggu").classList.toggle("sembunyi", f === "main");
+    $("grid").classList.toggle("sembunyi", f !== "main");
+    $("tunggu").textContent = f === "tunggu" ? "Urutan muncul pada pukul " + jamWITA(S.mulai).slice(0, 8) + " WITA" : "Waktu habis";
+    $("grid").style.setProperty("--baris", Math.ceil(S.n / 10));
+    $("grid").innerHTML = f === "main" ? kunci.map((e, i) => `<div class="sel"><small>${i + 1}</small><span>${e}</span></div>`).join("") : "";
+    return;
+  }
+
+  const benar = S.isi.length;
+  const penuh = benar === S.n;
+  const kalah = S.salah && f === "main";
+  const skorKini = S.salah ? S.riwayat.at(-1).skor : benar;
+  $("pesan").textContent =
+    f === "tunggu" ? "Tunggu aba-aba mulai" :
+    f === "usai" ? "Waktu habis. Panggil panitia." :
+    S.salah ? "GAME OVER. Salah di urutan ke-" + (skorKini + 1) :
+    penuh ? "Sempurna! Semua urutan benar." :
+    "Pilih emoji urutan ke-" + (benar + 1);
+  $("kini").textContent = skorKini;
+  $("dari").textContent = "dari " + S.n;
+  $("isiBar").style.width = (skorKini / S.n * 100) + "%";
+  // kotak: isian terakhir, lalu posisi berikutnya
+  const isian = (f === "main" && !S.salah) ? S.isi : [];
+  const lebar = matchMedia("(max-width:520px)").matches ? 6 : 8;
+  const awal = Math.max(0, isian.length - (lebar - 1));
+  $("jejak").innerHTML = Array.from({length: lebar}, (_, k) => {
+    const i = awal + k;
+    return `<div><small>${i < S.n ? i + 1 : ""}</small>${isian[i] || "&nbsp;"}</div>`;
+  }).join("");
+  $("main").classList.toggle("kalah", kalah);
+  $("jejak").classList.toggle("sembunyi", kalah);
+  $("palet").classList.toggle("sembunyi", kalah);
+  $("gameover").classList.toggle("sembunyi", !kalah);
+  [...$("palet").children].forEach(b => b.disabled = f !== "main" || penuh || S.salah);
+  hitungMundur();
+
+  const semua = S.riwayat.slice();
+  if(!S.salah && benar) semua.push({skor: benar, waktu: S.tercapai});
+  const best = semua.reduce((m, r) => !m || r.skor > m.skor || (r.skor === m.skor && r.waktu < m.waktu) ? r : m, null);
+  $("terbaik").textContent = best ? best.skor : 0;
+  $("jamBaik").textContent = best && best.skor ? jamWITA(best.waktu) + " WITA" : "";
+  $("riwayat").innerHTML = semua.map((r, i) => `<tr><td>${i + 1}</td><td>${r.skor}</td><td>${r.skor ? jamWITA(r.waktu) : "-"}</td></tr>`).reverse().join("");
+}
+
+const sisaJeda = () => Math.max(0, Math.ceil(((S.bebas || 0) - Date.now()) / 1000));
+
+function hitungMundur(){
+  if(!S || !S.salah) return;
+  const d = sisaJeda();
+  $("hitung").textContent = d || "";
+  $("hitung").classList.toggle("sembunyi", !d);
+  $("lagi").disabled = d > 0;
+  $("lagi").textContent = d ? "Tunggu " + d + " detik" : "Coba lagi dari urutan 1";
+}
+
+function pilih(e){
+  if(!S || fase() !== "main" || S.salah || S.isi.length >= S.n) return;
+  if(e === urutan(S.kode, S.n)[S.isi.length]){
+    S.isi.push(e);
+    S.tercapai = Date.now();
+  }else{
+    S.riwayat.push({skor: S.isi.length, waktu: S.isi.length ? S.tercapai : 0});
+    S.isi = []; S.salah = true;
+    S.bebas = Date.now() + JEDA;
+  }
+  simpan(); gambar();
+}
+
+HEWAN.forEach(e => {
+  const b = document.createElement("button");
+  b.textContent = e;
+  b.onclick = () => pilih(e);
+  $("palet").appendChild(b);
+});
+
+function mintaSandi(judul, aksi){
+  aksiSandi = aksi;
+  $("judulModal").textContent = judul;
+  $("sandi").value = ""; $("salahSandi").textContent = "";
+  $("modal").classList.remove("sembunyi");
+  $("sandi").focus();
+}
+function cekSandi(){
+  if($("sandi").value.trim().toLowerCase() !== SANDI){ $("salahSandi").textContent = "Kata sandi salah."; return; }
+  $("modal").classList.add("sembunyi");
+  aksiSandi();
+}
+$("ok").onclick = cekSandi;
+$("sandi").onkeydown = e => { if(e.key === "Enter") cekSandi(); };
+$("batal").onclick = () => $("modal").classList.add("sembunyi");
+$("btnTukar").onclick = () => mintaSandi("Tukar tampilan", () => { S.mode = S.mode === "input" ? "proyektor" : "input"; simpan(); gambar(); });
+$("btnReset").onclick = () => mintaSandi("Atur ulang: semua riwayat di perangkat ini dihapus", () => {
+  S = null;
+  try{ localStorage.removeItem(KUNCI); }catch(e){}
+  $("nama").value = "";
+  gambar();
+});
+$("lagi").onclick = () => { if(sisaJeda()) return; S.salah = false; simpan(); gambar(); };
+$("keInput").onclick = () => mulaiSesi("input");
+$("keProyektor").onclick = () => mulaiSesi("proyektor");
+
+// Laptop: tombol angka 1 sampai 4
+document.addEventListener("keydown", e => {
+  if(e.repeat || !S || S.mode !== "input" || !$("modal").classList.contains("sembunyi")) return;
+  const i = ["1","2","3","4"].indexOf(e.key);
+  if(i >= 0) pilih(HEWAN[i]);
+});
+
+let faseLalu = "";
+setInterval(() => {
+  $("jam").textContent = jamWITA(Date.now()).slice(0, 8);
+  if(!S) return;
+  const f = fase();
+  hitungMundur();
+  const sisa = Math.max(0, Math.ceil(((f === "tunggu" ? S.mulai : S.selesai) - Date.now()) / 1000));
+  $("timer").textContent = (f === "tunggu" ? "Mulai dalam " : "Sisa ") + Math.floor(sisa / 60) + ":" + String(sisa % 60).padStart(2, "0");
+  $("timer").classList.toggle("genting", f === "main" && sisa <= 60);
+  if(f !== faseLalu){ faseLalu = f; gambar(); }
+}, 200);
+
+S = baca();
+gambar();
+</script>
+</body>
+</html>
