@@ -45,6 +45,7 @@ summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::before{content:"▶ "}
 details[open] summary::before{content:"▼ "}
+#mulaiMain{display:block;width:100%;margin-top:14px;padding:18px;font-size:1.4rem}
 </style>
 </head>
 <body>
@@ -57,11 +58,8 @@ details[open] summary::before{content:"▼ "}
 
 <section id="setup" class="kotak form">
   <h2>Pengaturan panitia</h2>
-  <p>Jam perangkat (WITA): <b id="jam"></b></p>
   <label for="kode">Kode permainan (sama di semua perangkat)</label>
   <input id="kode" autocomplete="off" placeholder="contoh: 1234">
-  <label for="mulai">Jam mulai (WITA)</label>
-  <input id="mulai" type="time">
   <label for="durasi">Durasi (menit)</label>
   <input id="durasi" type="number" min="1" max="60" value="10">
   <label for="nama">Nama dan angkatan peserta</label>
@@ -79,6 +77,7 @@ details[open] summary::before{content:"▼ "}
     <li>Kisi membesar tiap dua level: 3×3, 3×4, 4×4, 4×5, lalu 5×5 mulai level 9.</li>
     <li>Peringkat peserta ditentukan dari level yang diselesaikan, jumlah potongan teraliri, total putaran paling sedikit, lalu waktu.</li>
   </ul>
+  <button id="mulaiMain" class="utama">Mulai</button>
 </section>
 
 <section id="game" class="sembunyi">
@@ -86,7 +85,7 @@ details[open] summary::before{content:"▼ "}
     <div class="kotak"><span class="redup">Level selesai</span><b id="sLevel">0</b></div>
     <div class="kotak"><span class="redup">Teraliri</span><b id="sAliri">0</b></div>
     <div class="kotak"><span class="redup">Total putaran</span><b id="sPutar">0</b></div>
-    <div class="kotak"><span class="redup">Selesai terakhir (WITA)</span><b id="sJam">-</b></div>
+    <div class="kotak"><span class="redup">Waktu selesai terakhir</span><b id="sJam">-</b></div>
   </div>
   <div id="main" class="kotak">
     <div id="judul"><span id="level"></span><span id="ukur"></span></div>
@@ -115,7 +114,7 @@ const SANDI = "tukar";
 // Ditulis [baris, kolom]; dua level per ukuran, level 9 ke atas 5x5
 const UKURAN = [[3,3], [3,4], [4,4], [4,5], [5,5]];
 const ukuran = level => UKURAN[Math.min(Math.floor((level - 1) / 2), 4)];
-const KUNCI = "ronde3-pipa-v2";
+const KUNCI = "ronde3-pipa-v2-start";
 const $ = id => document.getElementById(id);
 // Arah sebagai bit: atas 1, kanan 2, bawah 4, kiri 8
 const ARAH = [{bit:1, dx:0, dy:-1, balik:4}, {bit:2, dx:1, dy:0, balik:8}, {bit:4, dx:0, dy:1, balik:1}, {bit:8, dx:-1, dy:0, balik:2}];
@@ -180,18 +179,15 @@ function buatSoal(kode, level){
   return {n, kunci, awal};
 }
 
-const fmtJam = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Makassar", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
-const jamWITA = ms => fmtJam.format(ms) + "." + String(ms % 1000).padStart(3, "0");
-const waktuMulai = hm => Date.parse(new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Makassar"}).format(Date.now()) + "T" + hm + ":00+08:00");
-const fase = () => Date.now() < S.mulai ? "tunggu" : Date.now() < S.selesai ? "main" : "usai";
+// Waktu dihitung sejak tombol Mulai ditekan, jadi jam antarperangkat tidak perlu sama
+const lama = ms => { const d = Math.floor((ms - S.mulai) / 100); return Math.floor(d / 600) + ":" + String(Math.floor(d / 10) % 60).padStart(2, "0") + "." + d % 10; };
+const fase = () => !S.mulai ? "tunggu" : Date.now() < S.selesai ? "main" : "usai";
 
 function siapkan(){
   const kode = $("kode").value.trim().toUpperCase(), nama = $("nama").value.trim();
-  const hm = $("mulai").value, durasi = +$("durasi").value;
-  if(!kode || !nama || !hm || !(durasi > 0)) return $("galat").textContent = "Lengkapi semua isian.";
-  const mulai = waktuMulai(hm);
-  if(mulai + durasi * 60000 <= Date.now()) return $("galat").textContent = "Waktu sesi sudah lewat. Periksa jam mulai.";
-  S = {kode, nama, mulai, selesai: mulai + durasi * 60000, level: 1, tuntas: 0, putaran: 0, jamTuntas: 0, ubin: buatSoal(kode, 1).awal, menang: false};
+  const durasi = +$("durasi").value;
+  if(!kode || !nama || !(durasi > 0)) return $("galat").textContent = "Lengkapi semua isian.";
+  S = {kode, nama, durasi, mulai: 0, selesai: 0, level: 1, tuntas: 0, putaran: 0, jamTuntas: 0, ubin: buatSoal(kode, 1).awal, menang: false};
   $("galat").textContent = "";
   simpan(); gambar();
 }
@@ -242,8 +238,7 @@ function gambar(){
   // level yang sudah tuntas tidak dihitung dua kali
   $("sAliri").textContent = S.menang ? 0 : basah.size;
   $("sPutar").textContent = S.putaran;
-  $("sJam").textContent = S.jamTuntas ? jamWITA(S.jamTuntas).slice(0, 10) : "-";
-  $("sJam").title = S.jamTuntas ? jamWITA(S.jamTuntas) : "";
+  $("sJam").textContent = S.jamTuntas ? lama(S.jamTuntas) : "-";
   $("level").textContent = "Level " + S.level;
   $("ukur").textContent = `Kisi ${n[0]}×${n[1]}`;
   $("pesan").textContent =
@@ -275,6 +270,12 @@ function gambar(){
 
 $("salinAturan").innerHTML = $("aturan").querySelector("ul").outerHTML;
 $("simpanSesi").onclick = siapkan;
+$("mulaiMain").onclick = () => {
+  if(!S || S.mulai) return;
+  S.mulai = Date.now();
+  S.selesai = S.mulai + S.durasi * 60000;
+  simpan(); gambar();
+};
 $("lanjut").onclick = lanjut;
 $("btnReset").onclick = () => { $("sandi").value = ""; $("salahSandi").textContent = ""; $("modal").classList.remove("sembunyi"); $("sandi").focus(); };
 function cekSandi(){
@@ -291,11 +292,10 @@ $("batal").onclick = () => $("modal").classList.add("sembunyi");
 
 let faseLalu = "";
 setInterval(() => {
-  $("jam").textContent = jamWITA(Date.now()).slice(0, 8);
   if(!S) return;
   const f = fase();
-  const sisa = Math.max(0, Math.ceil(((f === "tunggu" ? S.mulai : S.selesai) - Date.now()) / 1000));
-  $("timer").textContent = (f === "tunggu" ? "Mulai dalam " : "Sisa ") + Math.floor(sisa / 60) + ":" + String(sisa % 60).padStart(2, "0");
+  const sisa = Math.max(0, Math.ceil((S.selesai - Date.now()) / 1000));
+  $("timer").textContent = f === "tunggu" ? "Tunggu aba-aba" : "Sisa " + Math.floor(sisa / 60) + ":" + String(sisa % 60).padStart(2, "0");
   $("timer").classList.toggle("genting", f === "main" && sisa <= 60);
   if(f !== faseLalu){ faseLalu = f; gambar(); }
 }, 200);
