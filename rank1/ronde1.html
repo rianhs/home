@@ -19,12 +19,18 @@ input{background:#fff;color:#101828;width:100%}
 label{display:block;margin:10px 0 4px}
 .sembunyi{display:none!important}
 #timer{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
-#grid{display:grid;grid-template-columns:repeat(10,1fr);grid-auto-rows:1fr;gap:6px;height:calc(100vh - 90px)}
-.sel{background:#fff;color:#101828;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
-/* jarak di tengah baris agar urutan mudah dikelompokkan per 5 */
-.sel:nth-child(10n+6){margin-left:18px}
-.sel small{font-size:clamp(10px,1.6vh,18px);font-weight:700}
-.sel span{font-size:min(6vw,calc(55vh / var(--baris,5)));line-height:1.15}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);grid-auto-rows:clamp(58px,calc((100vh - 190px) / var(--baris,5)),130px);gap:6px;margin-bottom:10px}
+.sel{background:#fff;color:#101828;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;user-select:none}
+.sel small{font-size:.8rem;font-weight:700}
+.sel span{font-size:clamp(1.7rem,4vw,3.2rem);line-height:1.15}
+@media(min-width:701px){.sel:nth-child(10n+6){margin-left:16px}}
+@media(max-width:700px){#grid{grid-template-columns:repeat(5,1fr);grid-auto-rows:62px}}
+#keInput{width:100%}
+#hafal .utama{display:block;margin:0 auto;min-width:260px;padding:14px}
+#keHafal{display:block;width:100%;margin-bottom:10px}
+#angkaPindah{font-size:6rem;font-weight:800;line-height:1.2}
+#aturan{max-width:640px;margin:0 auto 10px;line-height:1.6}
+#aturan ul{padding-left:20px}
 #input{max-width:720px;margin:0 auto}
 #skor{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
 #skor .kotak{margin:0;text-align:center}
@@ -65,7 +71,6 @@ td,th{border-bottom:1px solid #344054;padding:6px}
   <div id="timer"></div>
   <div>
     <span id="info"></span>
-    <button id="btnTukar" class="sembunyi">Tukar tampilan</button>
     <button id="btnReset" class="sembunyi">Atur ulang</button>
   </div>
 </header>
@@ -81,19 +86,39 @@ td,th{border-bottom:1px solid #344054;padding:6px}
   <input id="durasi" type="number" min="1" max="60" value="10">
   <label for="jumlah">Panjang urutan (10 sampai 100)</label>
   <input id="jumlah" type="number" min="10" max="100" value="50">
-  <label for="nama">Nama dan angkatan peserta (perangkat input)</label>
+  <label for="nama">Nama dan angkatan peserta</label>
   <input id="nama" autocomplete="off">
-  <label>Tampilan perangkat ini</label>
-  <button id="keInput" class="utama">Input peserta</button>
-  <button id="keProyektor">Proyektor</button>
+  <p id="galat" style="margin:10px 0;color:#fda29b"></p>
+  <button id="simpanSesi" class="utama">Siapkan perangkat</button>
 </section>
 
-<section id="proyektor" class="sembunyi">
-  <div id="tunggu" class="pusat"></div>
+<section id="aturan" class="kotak sembunyi">
+  <div>
+    <ul>
+      <li>Hafalkan urutan emoji di perangkat masing-masing, lalu tekan <b>Mulai input</b>.</li>
+      <li>Isi urutan dari nomor 1. Sekali salah, percobaan berakhir.</li>
+      <li>Boleh melihat urutan lagi, tetapi percobaan berakhir dan input diulang dari nomor 1.</li>
+      <li>Ada jeda 3 detik saat berpindah tampilan dan setelah game over.</li>
+      <li>Skor adalah urutan benar terpanjang. Jika sama, yang lebih dulu mencapainya menang.</li>
+      <li>Dilarang mencatat, memotret, dan memakai ponsel.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="tunggu" class="kotak pusat sembunyi"></section>
+
+<section id="pindah" class="kotak pusat sembunyi">
+  <p id="ketPindah"></p>
+  <div id="angkaPindah"></div>
+</section>
+
+<section id="hafal" class="sembunyi">
   <div id="grid"></div>
+  <button id="keInput" class="utama">Mulai input</button>
 </section>
 
 <section id="input" class="sembunyi">
+  <button id="keHafal"></button>
   <div id="skor">
     <div class="kotak"><small>Percobaan ini</small><b id="kini">0</b><span id="dari"></span></div>
     <div class="kotak"><small>Skor terbaik</small><b id="terbaik">0</b><span id="jamBaik"></span></div>
@@ -131,7 +156,7 @@ td,th{border-bottom:1px solid #344054;padding:6px}
 const SANDI = "tukar";
 const JEDA = 3000; // jeda setelah game over (milidetik)
 const HEWAN = ["🐶","🐱","🐸","🐼"]; // ganti di sini jika ingin emoji lain
-const KUNCI = "ronde1-memori-v2";
+const KUNCI = "ronde1-memori-v4";
 const $ = id => document.getElementById(id);
 let S = null, aksiSandi = null;
 
@@ -168,41 +193,60 @@ function waktuMulai(hm){
 
 const fase = () => Date.now() < S.mulai ? "tunggu" : Date.now() < S.selesai ? "main" : "usai";
 
-function mulaiSesi(mode){
-  const kode = $("kode").value.trim().toUpperCase();
-  const nama = $("nama").value.trim();
-  const hm = $("mulai").value;
-  const durasi = +$("durasi").value, n = Math.floor(+$("jumlah").value);
-  if(!kode || !hm || !(durasi > 0) || !(n >= 10 && n <= 100)) return alert("Lengkapi kode urutan, jam mulai, durasi, dan panjang urutan (10 sampai 100).");
-  if(mode === "input" && !nama) return alert("Isi nama peserta.");
+function mulaiSesi(){
+  const kode = $("kode").value.trim().toUpperCase(), nama = $("nama").value.trim();
+  const hm = $("mulai").value, durasi = +$("durasi").value, n = Math.floor(+$("jumlah").value);
+  const salah = t => $("galat").textContent = t;
+  if(!kode || !hm || !(durasi > 0) || !(n >= 10 && n <= 100)) return salah("Lengkapi kode urutan, jam mulai, durasi, dan panjang urutan (10 sampai 100).");
+  if(!nama) return salah("Isi nama peserta.");
   const mulai = waktuMulai(hm);
-  if(mulai + durasi * 60000 <= Date.now()) return alert("Waktu sesi sudah lewat. Periksa jam mulai.");
-  S = {kode, nama, mode, mulai, selesai: mulai + durasi * 60000, n, isi: [], salah: false, riwayat: [], tercapai: 0};
+  if(mulai + durasi * 60000 <= Date.now()) return salah("Waktu sesi sudah lewat. Periksa jam mulai.");
+  S = {kode, nama, mulai, selesai: mulai + durasi * 60000, n, mode: "hafal", isi: [], salah: false, riwayat: [], tercapai: 0, bebas: 0, transisi: 0};
+  salah("");
+  simpan(); gambar();
+}
+
+const sedangPindah = () => Date.now() < S.transisi;
+
+// Pindah tampilan. Melihat urutan lagi mengakhiri percobaan yang berjalan.
+function pindahKe(mode){
+  if(!S || fase() !== "main" || sedangPindah() || S.mode === mode || (S.salah && sisaJeda())) return;
+  if(mode === "hafal"){
+    if(!S.salah && S.isi.length) S.riwayat.push({skor: S.isi.length, waktu: S.tercapai});
+    S.isi = []; S.salah = false;
+  }
+  S.mode = mode;
+  S.transisi = Date.now() + JEDA;
   simpan(); gambar();
 }
 
 function gambar(){
   $("setup").classList.toggle("sembunyi", !!S);
-  $("btnTukar").classList.toggle("sembunyi", !S);
   $("btnReset").classList.toggle("sembunyi", !S);
-  $("proyektor").classList.toggle("sembunyi", !S || S.mode !== "proyektor");
-  $("input").classList.toggle("sembunyi", !S || S.mode !== "input");
+  const f = S ? fase() : "";
+  const pindah = f === "main" && sedangPindah();
+  $("aturan").classList.toggle("sembunyi", f !== "tunggu");
+  $("tunggu").classList.toggle("sembunyi", f !== "tunggu");
+  $("pindah").classList.toggle("sembunyi", !pindah);
+  const hafal = f === "main" && !pindah && S.mode === "hafal";
+  $("hafal").classList.toggle("sembunyi", !hafal);
+  // saat waktu habis, tampilan skor ikut ditampilkan
+  $("input").classList.toggle("sembunyi", !(f === "usai" || (f === "main" && !pindah && S.mode === "input")));
   if(!S){ $("info").textContent = ""; $("timer").textContent = ""; return; }
+
   const kunci = urutan(S.kode, S.n);
   // Kode cek: harus sama di semua perangkat
   const cek = [...kunci.join("")].reduce((h, c) => (Math.imul(h, 31) + c.codePointAt(0)) >>> 0, 7) % 10000;
-  $("info").textContent = "Kode " + S.kode + " · cek " + String(cek).padStart(4, "0") + (S.mode === "input" ? " · " + S.nama : "") + " ";
-  const f = fase();
-
-  if(S.mode === "proyektor"){
-    $("tunggu").classList.toggle("sembunyi", f === "main");
-    $("grid").classList.toggle("sembunyi", f !== "main");
-    $("tunggu").textContent = f === "tunggu" ? "Urutan muncul pada pukul " + jamWITA(S.mulai).slice(0, 8) + " WITA" : "Waktu habis";
-    $("grid").style.setProperty("--baris", Math.ceil(S.n / 10));
-    $("grid").innerHTML = f === "main" ? kunci.map((e, i) => `<div class="sel"><small>${i + 1}</small><span>${e}</span></div>`).join("") : "";
-    return;
+  $("info").textContent = "Kode " + S.kode + " · cek " + String(cek).padStart(4, "0") + " · " + S.nama + " ";
+  $("tunggu").textContent = "Permainan dimulai pukul " + jamWITA(S.mulai).slice(0, 8) + " WITA";
+  // urutan hanya ada di halaman selama tampilan hafalan
+  $("grid").style.setProperty("--baris", Math.ceil(S.n / 10));
+  $("grid").innerHTML = hafal ? kunci.map((e, i) => `<div class="sel"><small>${i + 1}</small><span>${e}</span></div>`).join("") : "";
+  if(pindah){
+    $("ketPindah").textContent = S.mode === "input" ? "Bersiap mengisi urutan" : "Bersiap melihat urutan";
+    hitungPindah();
   }
-
+  $("keHafal").classList.toggle("sembunyi", f !== "main");
   const benar = S.isi.length;
   const penuh = benar === S.n;
   const kalah = S.salah && f === "main";
@@ -239,11 +283,18 @@ function gambar(){
   $("riwayat").innerHTML = semua.map((r, i) => `<tr><td>${i + 1}</td><td>${r.skor}</td><td>${r.skor ? jamWITA(r.waktu) : "-"}</td></tr>`).reverse().join("");
 }
 
+function hitungPindah(){
+  $("angkaPindah").textContent = Math.max(1, Math.ceil((S.transisi - Date.now()) / 1000));
+}
+
 const sisaJeda = () => Math.max(0, Math.ceil(((S.bebas || 0) - Date.now()) / 1000));
 
 function hitungMundur(){
-  if(!S || !S.salah) return;
-  const d = sisaJeda();
+  if(!S) return;
+  const d = S.salah ? sisaJeda() : 0;
+  $("keHafal").disabled = d > 0;
+  $("keHafal").textContent = !S.salah && S.isi.length ? "Lihat urutan lagi (percobaan berakhir)" : "Lihat urutan lagi";
+  if(!S.salah) return;
   $("hitung").textContent = d || "";
   $("hitung").classList.toggle("sembunyi", !d);
   $("lagi").disabled = d > 0;
@@ -251,7 +302,7 @@ function hitungMundur(){
 }
 
 function pilih(e){
-  if(!S || fase() !== "main" || S.salah || S.isi.length >= S.n) return;
+  if(!S || S.mode !== "input" || sedangPindah() || fase() !== "main" || S.salah || S.isi.length >= S.n) return;
   if(e === urutan(S.kode, S.n)[S.isi.length]){
     S.isi.push(e);
     S.tercapai = Date.now();
@@ -285,7 +336,6 @@ function cekSandi(){
 $("ok").onclick = cekSandi;
 $("sandi").onkeydown = e => { if(e.key === "Enter") cekSandi(); };
 $("batal").onclick = () => $("modal").classList.add("sembunyi");
-$("btnTukar").onclick = () => mintaSandi("Tukar tampilan", () => { S.mode = S.mode === "input" ? "proyektor" : "input"; simpan(); gambar(); });
 $("btnReset").onclick = () => mintaSandi("Atur ulang: semua riwayat di perangkat ini dihapus", () => {
   S = null;
   try{ localStorage.removeItem(KUNCI); }catch(e){}
@@ -293,17 +343,18 @@ $("btnReset").onclick = () => mintaSandi("Atur ulang: semua riwayat di perangkat
   gambar();
 });
 $("lagi").onclick = () => { if(sisaJeda()) return; S.salah = false; simpan(); gambar(); };
-$("keInput").onclick = () => mulaiSesi("input");
-$("keProyektor").onclick = () => mulaiSesi("proyektor");
+$("simpanSesi").onclick = mulaiSesi;
+$("keInput").onclick = () => pindahKe("input");
+$("keHafal").onclick = () => pindahKe("hafal");
 
 // Laptop: tombol angka 1 sampai 4
 document.addEventListener("keydown", e => {
-  if(e.repeat || !S || S.mode !== "input" || !$("modal").classList.contains("sembunyi")) return;
+  if(e.repeat || !S || !$("modal").classList.contains("sembunyi")) return;
   const i = ["1","2","3","4"].indexOf(e.key);
   if(i >= 0) pilih(HEWAN[i]);
 });
 
-let faseLalu = "";
+let faseLalu = "", pindahLalu = false;
 setInterval(() => {
   $("jam").textContent = jamWITA(Date.now()).slice(0, 8);
   if(!S) return;
@@ -312,7 +363,9 @@ setInterval(() => {
   const sisa = Math.max(0, Math.ceil(((f === "tunggu" ? S.mulai : S.selesai) - Date.now()) / 1000));
   $("timer").textContent = (f === "tunggu" ? "Mulai dalam " : "Sisa ") + Math.floor(sisa / 60) + ":" + String(sisa % 60).padStart(2, "0");
   $("timer").classList.toggle("genting", f === "main" && sisa <= 60);
-  if(f !== faseLalu){ faseLalu = f; gambar(); }
+  const p = sedangPindah();
+  if(p) hitungPindah();
+  if(f !== faseLalu || p !== pindahLalu){ faseLalu = f; pindahLalu = p; gambar(); }
 }, 200);
 
 S = baca();
