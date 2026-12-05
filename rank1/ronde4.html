@@ -47,6 +47,7 @@ summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::before{content:"▶ "}
 details[open] summary::before{content:"▼ "}
+#mulaiMain{display:block;width:100%;margin-top:14px;padding:18px;font-size:1.4rem}
 </style>
 </head>
 <body>
@@ -59,11 +60,8 @@ details[open] summary::before{content:"▼ "}
 
 <section id="setup" class="kotak form">
   <h2>Pengaturan panitia</h2>
-  <p>Jam perangkat (WITA): <b id="jam"></b></p>
   <label for="kode">Kode permainan (sama di semua perangkat)</label>
   <input id="kode" autocomplete="off" placeholder="contoh: 1234">
-  <label for="mulai">Jam mulai (WITA)</label>
-  <input id="mulai" type="time">
   <label for="durasi">Durasi (menit)</label>
   <input id="durasi" type="number" min="1" max="60" value="3">
   <label for="nama">Nama dan angkatan peserta</label>
@@ -83,6 +81,7 @@ details[open] summary::before{content:"▼ "}
     <li>Benar +1. Salah -1 dan tombol terkunci 1 detik.</li>
     <li>Peringkat peserta ditentukan dari skor, akurasi, lalu rata-rata waktu jawab.</li>
   </ul>
+  <button id="mulaiMain" class="utama">Mulai</button>
 </section>
 
 <section id="game" class="sembunyi">
@@ -117,7 +116,7 @@ details[open] summary::before{content:"▼ "}
 
 <script>
 const SANDI = "tukar";
-const KUNCI = "ronde4-fokus";
+const KUNCI = "ronde4-fokus-start";
 const JEDA = 1000; // tombol terkunci setelah salah (milidetik)
 const $ = id => document.getElementById(id);
 const BENTUK = [
@@ -158,19 +157,16 @@ function buatSoal(kode, nomor){
 }
 const benarkah = (q, j) => q.perintah === 0 ? j === q.gambar : q.perintah === 1 ? j === q.kata : j !== q.gambar && j !== q.kata;
 
-const fmtJam = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Makassar", hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
-const jamWITA = ms => fmtJam.format(ms) + "." + String(ms % 1000).padStart(3, "0");
-const waktuMulai = hm => Date.parse(new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Makassar"}).format(Date.now()) + "T" + hm + ":00+08:00");
-const fase = () => Date.now() < S.mulai ? "tunggu" : Date.now() < S.selesai ? "main" : "usai";
+// Waktu dihitung sejak tombol Mulai ditekan, jadi jam antarperangkat tidak perlu sama
+const lama = ms => { const d = Math.floor((ms - S.mulai) / 100); return Math.floor(d / 600) + ":" + String(Math.floor(d / 10) % 60).padStart(2, "0") + "." + d % 10; };
+const fase = () => !S.mulai ? "tunggu" : Date.now() < S.selesai ? "main" : "usai";
 const terkunci = () => Date.now() < S.bebas;
 
 function siapkan(){
   const kode = $("kode").value.trim().toUpperCase(), nama = $("nama").value.trim();
-  const hm = $("mulai").value, durasi = +$("durasi").value;
-  if(!kode || !nama || !hm || !(durasi > 0)) return $("galat").textContent = "Lengkapi semua isian.";
-  const mulai = waktuMulai(hm);
-  if(mulai + durasi * 60000 <= Date.now()) return $("galat").textContent = "Waktu sesi sudah lewat. Periksa jam mulai.";
-  S = {kode, nama, mulai, selesai: mulai + durasi * 60000, nomor: 1, benar: 0, jawab: 0, totalWaktu: 0, tampil: 0, bebas: 0, akhir: ""};
+  const durasi = +$("durasi").value;
+  if(!kode || !nama || !(durasi > 0)) return $("galat").textContent = "Lengkapi semua isian.";
+  S = {kode, nama, durasi, mulai: 0, selesai: 0, nomor: 1, benar: 0, jawab: 0, totalWaktu: 0, tampil: 0, bebas: 0, akhir: ""};
   $("galat").textContent = "";
   simpan(); gambar();
 }
@@ -218,7 +214,7 @@ function gambar(){
   }
   const q = buatSoal(S.kode, S.nomor);
   // waktu jawab dihitung sejak soal tampil
-  if(!S.tampil){ S.tampil = Date.now(); simpan(); }
+  if(f === "main" && !S.tampil){ S.tampil = Date.now(); simpan(); }
   $("nomor").textContent = "Soal " + S.nomor;
   $("perintah").textContent = PERINTAH[q.perintah].nama;
   $("petunjuk").textContent = PERINTAH[q.perintah].arti;
@@ -234,6 +230,12 @@ BENTUK.forEach((x, i) => {
 });
 $("salinAturan").innerHTML = $("aturan").querySelector("ul").outerHTML;
 $("simpanSesi").onclick = siapkan;
+$("mulaiMain").onclick = () => {
+  if(!S || S.mulai) return;
+  S.mulai = Date.now();
+  S.selesai = S.mulai + S.durasi * 60000;
+  simpan(); gambar();
+};
 
 // Laptop: tombol angka 1 sampai 4
 document.addEventListener("keydown", e => {
@@ -256,11 +258,10 @@ $("batal").onclick = () => $("modal").classList.add("sembunyi");
 
 let faseLalu = "", kunciLalu = false;
 setInterval(() => {
-  $("jam").textContent = jamWITA(Date.now()).slice(0, 8);
   if(!S) return;
   const f = fase();
-  const sisa = Math.max(0, Math.ceil(((f === "tunggu" ? S.mulai : S.selesai) - Date.now()) / 1000));
-  $("timer").textContent = (f === "tunggu" ? "Mulai dalam " : "Sisa ") + Math.floor(sisa / 60) + ":" + String(sisa % 60).padStart(2, "0");
+  const sisa = Math.max(0, Math.ceil((S.selesai - Date.now()) / 1000));
+  $("timer").textContent = f === "tunggu" ? "Tunggu aba-aba" : "Sisa " + Math.floor(sisa / 60) + ":" + String(sisa % 60).padStart(2, "0");
   $("timer").classList.toggle("genting", f === "main" && sisa <= 60);
   const k = f === "main" && terkunci();
   if(f !== faseLalu || k !== kunciLalu){ faseLalu = f; kunciLalu = k; gambar(); }
