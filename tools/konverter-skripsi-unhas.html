@@ -336,6 +336,7 @@ textarea.mono{font:13px/1.5 ui-monospace,Consolas,monospace}
 .page p{margin:0;text-align:justify;text-indent:.5cm;overflow-wrap:break-word}
 .page p.noind,.page li p{text-indent:0}
 .page p.cont{text-indent:0}
+.page p.ack{margin-bottom:6pt}
 .page p.split{text-align-last:justify}
 .page .chap{text-align:center;font-size:11pt;font-weight:bold;text-transform:uppercase;line-height:1.4;margin:0 0 2.3em}
 .page .chap i,.page .chap em{text-transform:none}
@@ -1452,8 +1453,8 @@ function figureNode(f,images,doc){
 }
 
 /* ====== Isi satu bagian ====== */
-function flowSection(pg,sec,doc,images){
-  let runin=null, afterHead=false, afterEq=false;
+function flowSection(pg,sec,doc,images,opt={}){
+  let runin=null, afterHead=false, afterEq=false, firstP=true;
   for(const b of sec.blocks){
     if(b.k==='runin'){ runin=b; afterHead=false; continue; }
     if(b.k==='el'){
@@ -1461,6 +1462,8 @@ function flowSection(pg,sec,doc,images){
       /* paragraf penjelas simbol (diawali huruf kecil, misalnya "dengan P adalah ...") melanjutkan kalimat persamaan, jadi tidak menjorok */
       if(n.tagName==='P' && afterEq && /^\s*\p{Ll}/u.test(n.textContent)) n.classList.add('noind');
       afterEq=n.classList.contains('eq');
+      /* ucapan terima kasih: paragraf pertama tidak menjorok, antarparagraf diberi sedikit jarak */
+      if(opt.ack && n.tagName==='P'){ n.classList.add('ack'); if(firstP) n.classList.add('noind'); firstP=false; }
       if(n.tagName==='P'){ if(afterHead) n.classList.add('noind'); if(runin){ n.classList.remove('noind'); n.classList.add('ri'); n.insertAdjacentHTML('afterbegin',`<span class="runin${runin.lv===5?' r5':''}">${inl(runin.text)}.</span> `); runin=null; } }
       if(b.head){ n._item=b.item; const probe=el('p',null,'x<br>x'); pg.page.flow.append(n,probe); const ok=pg.fits(); n.remove(); probe.remove(); if(!ok && !pg.empty()) pg.next(); pg.page.flow.append(n); b.item.page=pg.page; }
       else pg.add(n);
@@ -1575,7 +1578,7 @@ function build(host,state){
     const s=pick(type)[0]; if(!s) { if(fallback) W(doc.warn,'e','Struktur',`Bagian "# ${fallback}" belum ada.`,{ref:'4.1'}); return; }
     const p=front.newPage({front:true,sec:s}); const tc=el('div','title-c',s.title); tc.dataset.ln=s.ln; p.flow.append(tc);
     const wrapFrom=front.pages.length-1;
-    if(type==='ucapan'){ flowSection(front,s,doc,images); if(front.pages.length-wrapFrom>1) W(doc.warn,'e','Ucapan terima kasih','Ucapan terima kasih melebihi satu halaman. Untuk skripsi, batasnya satu halaman.',{ln:s.ln,ref:'4.1.6'}); }
+    if(type==='ucapan'){ flowSection(front,s,doc,images,{ack:true}); if(front.pages.length-wrapFrom>1) W(doc.warn,'e','Ucapan terima kasih','Ucapan terima kasih melebihi satu halaman. Untuk skripsi, batasnya satu halaman.',{ln:s.ln,ref:'4.1.6'}); }
     else if(type==='singkatan') flowSection(front,s,doc,images);
     else {
       const meta=el('p','noind', `${esc((d.nama||'NAMA MAHASISWA').toUpperCase())}. <b>${esc(type==='abstract'?(d.judulEn||'Title of thesis'):(d.judul||'Judul skripsi'))}</b> (${type==='abstract'?'supervised by':'dibimbing oleh'} ${esc(d.pemb1tg||(type==='abstract'?"supervisor's name":'nama pembimbing tanpa gelar'))})`);
