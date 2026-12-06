@@ -338,11 +338,11 @@ textarea.mono{font:13px/1.5 ui-monospace,Consolas,monospace}
 .page p.cont{text-indent:0}
 .page p.ack{margin-bottom:6pt}
 .page p.split{text-align-last:justify}
-.page .chap{text-align:center;font-size:11pt;font-weight:bold;text-transform:uppercase;line-height:1.4;margin:0 0 2.3em}
+.page .chap{text-align:center;font-size:11pt;font-weight:bold;text-transform:uppercase;line-height:1.25;margin:0 0 18.5pt}
+.page .chap .t{display:block;margin-top:6pt}
 .page .chap i,.page .chap em{text-transform:none}
 .page h2,.page h3{font-size:10pt;font-weight:bold;margin:1.32em 0 .66em;line-height:1.32;display:flex;gap:.5em;text-align:left}
 .page .flow>h2:first-child,.page .flow>h3:first-child{margin-top:0}
-.page h3{margin-bottom:.9em}
 .page .runin{font-weight:bold}
 .page .runin.r5{font-weight:normal;font-style:italic}
 .page p.ri{text-indent:.5cm}
@@ -358,7 +358,7 @@ textarea.mono{font:13px/1.5 ui-monospace,Consolas,monospace}
 .page figure .missing{border:1px dashed #a00;color:#a00;padding:12mm 4mm}
 .page .cap{display:flex;gap:.35em;text-align:justify;line-height:1.15;margin:.4em 0 0}
 .page .cap b{white-space:nowrap}
-.page .tblwrap{display:flow-root;padding:.55em 0 .8em}
+.page .tblwrap{display:flow-root;padding:.66em 0}
 .page .tblwrap .cap{margin:0 0 .35em;text-align:left}
 .page table{border-collapse:collapse;width:100%;margin:0 auto;line-height:1.15;border-top:1pt solid #000;border-bottom:1pt solid #000}
 .page th,.page td{padding:1.2pt 4pt;vertical-align:top;text-align:left;overflow-wrap:normal}
@@ -1035,15 +1035,15 @@ Saran bersumber dari temuan dan keterbatasan penelitian, misalnya topik peneliti
 
 # DAFTAR PUSTAKA
 
-Halim, R., Saputra, D., 2020. Judul Buku Rekaan untuk Contoh Format. Edisi ke-2. Penerbit Rekaan, Makassar. hlm. 45–52.
+Halim, R., Saputra, D., 2020. Judul Buku Rekaan untuk Contoh Format, 2nd ed. Penerbit Rekaan, Makassar.
 
-Kurniawan, S., Lestari, M., Pratama, Y., 2022. Judul artikel rekaan dengan tiga penulis atau lebih. J. Contoh. 3 (1): 15–24. https://doi.org/xxxx
+Kurniawan, S., Lestari, M., Pratama, Y., 2022. Judul artikel rekaan dengan tiga penulis atau lebih. J. Contoh 3, 15–24. https://doi.org/xxxx
 
-Nugroho, T., 2019. Judul bab rekaan dalam buku suntingan. Dalam: Wijaya, H. (Ed.), Judul Buku Suntingan Rekaan. Penerbit Rekaan, Makassar. hlm. 112–130.
+Nugroho, T., 2019. Judul bab rekaan dalam buku suntingan, dalam: Wijaya, H. (Ed.), Judul Buku Suntingan Rekaan. Penerbit Rekaan, Makassar, hlm. 112–130.
 
 Pemerintah Republik Indonesia, 2012. Peraturan Pemerintah Nomor 95 Tahun 2012 tentang Kesehatan Masyarakat Veteriner dan Kesejahteraan Hewan. Lembaran Negara Republik Indonesia Tahun 2012 Nomor 214, Tambahan Lembaran Negara Republik Indonesia Nomor 5356. Sekretariat Negara, Jakarta.
 
-Penulis, A., 2024. Judul artikel rekaan untuk contoh format. J. Contoh. 1 (2): 1–10. https://doi.org/xxxx
+Penulis, A., 2024. Judul artikel rekaan untuk contoh format. J. Contoh 1, 1–10. https://doi.org/xxxx
 
 # LAMPIRAN
 
@@ -1663,7 +1663,7 @@ function build(host,state){
   const main=new Pager(host);
   for(const s of body){
     const p=main.newPage({sec:s,opener:true});
-    const title = s.type==='bab' ? (s.num?`BAB ${ROMAN[s.num]||s.num}<br>${inl(s.title)}`:'') : s.title;
+    const title = s.type==='bab' ? (s.num?`BAB ${ROMAN[s.num]||s.num}<span class="t">${inl(s.title)}</span>`:'') : s.title;
     if(title){ const c=el('div','chap',title); c.dataset.ln=s.ln; p.flow.append(c); }
     s.page=p; flowSection(main,s,doc,images); prune(main);
   }
@@ -2927,13 +2927,13 @@ $$ {#pers-wilson}</pre>
 <p>Pilih <b>Latar merah</b> bila sampul dicetak di kertas putih. Pilih <b>Latar putih</b> bila sampul dicetak langsung di kertas yang sudah berwarna merah. Agar tajam, setiap gambar sebaiknya berukuran minimal 450 × 390 piksel.</p>
 </div></details>
 <details><summary>Sitasi dan daftar pustaka</summary><div>
-<p>Daftar pustaka memakai gaya Harvard. Setiap entri ditulis dalam satu paragraf, diurutkan menurut abjad, dan nama jurnalnya disingkat.</p>
+<p>Daftar pustaka disusun dengan manajer referensi (Mendeley, Zotero, atau EndNote), sesuai kewajiban dalam pedoman. Pilih gaya <b>Elsevier - Harvard (with titles)</b> dan bahasa Indonesia, lalu salin daftar pustakanya ke bawah <code># DAFTAR PUSTAKA</code>. Setiap entri ditulis dalam satu paragraf dan diurutkan menurut abjad. Nama jurnal disingkat dan tidak ditulis miring. Antarnama penulis dipisah koma, tanpa kata "dan".</p>
 <p>Artikel jurnal:</p>
-<pre class="ex">Nama, A.B., Lain, C., 2024. Judul artikel. J. Singkat. 12 (3): 1-9. https://doi.org/...</pre>
-<p>Buku, disertai halaman yang dirujuk:</p>
-<pre class="ex">Nama, A.B., Lain, C., 2020. Judul Buku. Edisi ke-2. Nama Penerbit, Kota. hlm. 45-52.</pre>
+<pre class="ex">Nama, A.B., Lain, C., 2024. Judul artikel. J. Singkat 12, 1–9. https://doi.org/...</pre>
+<p>Buku:</p>
+<pre class="ex">Nama, A.B., Lain, C., 2020. Judul Buku, 2nd ed. Nama Penerbit, Kota.</pre>
 <p>Bab dalam buku suntingan:</p>
-<pre class="ex">Nama, A.B., 2019. Judul bab. Dalam: Penyunting, C. (Ed.), Judul Buku. Nama Penerbit, Kota. hlm. 112-130.</pre>
+<pre class="ex">Nama, A.B., 2019. Judul bab, dalam: Penyunting, C. (Ed.), Judul Buku. Nama Penerbit, Kota, hlm. 112–130.</pre>
 <p>Produk hukum, dengan lembaga penerbit sebagai penulis:</p>
 <pre class="ex">Pemerintah Republik Indonesia, 2012. Peraturan Pemerintah Nomor 95 Tahun 2012 tentang Kesehatan Masyarakat Veteriner dan Kesejahteraan Hewan. Lembaran Negara Republik Indonesia Tahun 2012 Nomor 214, Tambahan Lembaran Negara Republik Indonesia Nomor 5356. Sekretariat Negara, Jakarta.</pre>
 <p>Sitasi dalam teks: (Nama, 2024), (Nama dan Lain, 2024), (Nama et al., 2024), dan (Pemerintah Republik Indonesia, 2012). Kutipan langsung disertai nomor halaman, misalnya (Nama dan Lain, 2020: 47). Tombol <b>Sitasi</b> mengambil nama penulis dan tahun langsung dari daftar pustakamu. Tab Pemeriksaan akan memberi tahu bila ada sitasi yang tidak tercantum di daftar pustaka, atau sebaliknya.</p>
