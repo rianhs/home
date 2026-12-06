@@ -390,7 +390,8 @@ textarea.mono{font:13px/1.5 ui-monospace,Consolas,monospace}
 .page .front div.z{position:relative;z-index:1}
 /* harus sesudah div.z: teks halaman depan berkelas "abs-top z" tetap absolut */
 .page .front div.abs-top{position:absolute}
-.page .jdl{font-size:11pt;font-weight:bold;text-transform:uppercase}
+.page .jdl{font-size:11pt;font-weight:bold;text-transform:uppercase;text-wrap:balance}
+.page .jdl.manual{text-wrap:wrap}
 .page .b{font-weight:bold}.page .u{text-decoration:underline}
 .page .abs-top{position:absolute;left:0;right:0}
 .page .wm{position:absolute;width:70mm;height:90mm;object-fit:contain;left:30.5mm;top:52mm;z-index:0}
@@ -1615,19 +1616,22 @@ function coverChecks(doc,d,images){
 
 /* ====== Halaman depan ====== */
 function frontPages(pg,d,images){
-  const J=esc(d.judul||'JUDUL SKRIPSI'), N=esc(d.nama||'NAMA MAHASISWA'), NIM=esc(d.nim||'NIM'), Y=esc(d.tahun||'202x');
+  /* Enter di kolom judul menjadi pindah baris manual di halaman depan; tanpa Enter, baris judul diseimbangkan otomatis */
+  const jl=(d.judul||'').split('\n').map(x=>x.trim()).filter(Boolean), man=jl.length>1;
+  const JB=jl.length?jl.map(esc).join('<br>'):'JUDUL SKRIPSI', JC='jdl'+(man?' manual':'');
+  const J=esc(flat(d.judul)||'JUDUL SKRIPSI'), N=esc(d.nama||'NAMA MAHASISWA'), NIM=esc(d.nim||'NIM'), Y=esc(d.tahun||'202x');
   const inst=`${esc(d.prodi).toUpperCase()}<br>${esc(d.fakultas).toUpperCase()}<br>UNIVERSITAS HASANUDDIN<br>${esc(d.kota).toUpperCase()}<br>${Y}`;
   const at=(mm,html,cls='')=>`<div class="abs-top z ${cls}" style="top:${mm}mm">${html}</div>`;
   const logo=(mm,w,h)=>`<img src="${LOGO}" alt="Logo Unhas" style="position:absolute;top:${mm}mm;left:${(131-w)/2}mm;width:${w}mm;height:${h}mm;object-fit:contain">`;
   const make=(html,meta={},cls)=>{ const p=pg.newPage({front:true,...meta}); if(cls)p.p.classList.add(cls); p.flow.innerHTML=`<div class="front">${html}</div>`; return p; };
   const F={};
-  F.sampul=make(at(0,J,'jdl')+coverHexes(d,images)+at(143,`${N}<br>${NIM}`,'b')+
+  F.sampul=make(at(0,JB,JC)+coverHexes(d,images)+at(143,`${N}<br>${NIM}`,'b')+
     `<div style="position:absolute;left:0;right:0;top:172mm;display:flex;align-items:center;gap:6mm"><img src="${LOGO}" alt="Logo Unhas" style="width:25mm;height:32mm;object-fit:contain"><div class="b" style="flex:1">${inst}</div></div>`,{nonum:true},'cover');
   if(d.latar==='putih') F.sampul.p.classList.add('white');
-  F.judul=make(at(0,J,'jdl')+at(37.7,`${N}<br>${NIM}`,'b')+logo(70,30,36)+at(168,inst,'b'),{hide:true});
-  F.pengajuan=make(`<img class="wm" src="${WM}" alt="">`+at(0,J,'jdl')+at(37.7,`${N}<br>${NIM}`)+at(84.4,'Skripsi')+at(99.8,'sebagai salah satu syarat untuk mencapai gelar sarjana')+at(125.4,'pada')+at(166.3,inst,'b'),{hide:true});
+  F.judul=make(at(0,JB,JC)+at(37.7,`${N}<br>${NIM}`,'b')+logo(70,30,36)+at(168,inst,'b'),{hide:true});
+  F.pengajuan=make(`<img class="wm" src="${WM}" alt="">`+at(0,JB,JC)+at(37.7,`${N}<br>${NIM}`)+at(84.4,'Skripsi')+at(99.8,'sebagai salah satu syarat untuk mencapai gelar sarjana')+at(125.4,'pada')+at(166.3,inst,'b'),{hide:true});
   const dosen=(a,b)=>`<div class="sp"></div>${esc(a)}<br>NIP ${esc(b)}`;
-  F.pengesahan=make(`<img class="wm" src="${WM}" alt="">`+at(0,'SKRIPSI','jdl')+at(15.5,J,'jdl')+at(36,`<span class="u">${N}</span><br>${NIM}`,'b')+at(56.4,'Skripsi,')+
+  F.pengesahan=make(`<img class="wm" src="${WM}" alt="">`+at(0,'SKRIPSI','jdl')+at(15.5,JB,JC)+at(36,`<span class="u">${N}</span><br>${NIM}`,'b')+at(56.4,'Skripsi,')+
     at(66.6,`telah dipertahankan di depan Panitia Ujian Sarjana ${esc(d.gelar)} pada tanggal ${esc(d.tglujian||'..................')} dan dinyatakan telah memenuhi syarat kelulusan`)+at(92,'pada')+
     at(107.5,`${esc(d.prodi)}<br>${esc(d.fakultas)}<br>Universitas Hasanuddin<br>${esc(d.kota)}`)+
     at(148.5,`<div>Mengesahkan:<br>Pembimbing tugas akhir,${dosen(d.pemb1||'Nama dosen pembimbing',d.nip1)}</div><div>Mengetahui:<br>Ketua Program Studi,${dosen(d.kaprodi||'Nama ketua program studi',d.nipk)}</div>`,'sig'),{hide:true});
@@ -1675,7 +1679,7 @@ function build(host,state){
     if(type==='ucapan'){ flowSection(front,s,doc,images,{ack:true}); if(front.pages.length-wrapFrom>1) W(doc.warn,'e','Ucapan terima kasih','Ucapan terima kasih melebihi satu halaman. Untuk skripsi, batasnya satu halaman.',{ln:s.ln,ref:'4.1.6'}); }
     else if(type==='singkatan') flowSection(front,s,doc,images);
     else {
-      const meta=el('p','noind', `${esc((d.nama||'NAMA MAHASISWA').toUpperCase())}. <b>${esc(type==='abstract'?(d.judulEn||'Title of thesis'):(d.judul||'Judul skripsi'))}</b> (${type==='abstract'?'supervised by':'dibimbing oleh'} ${esc(d.pemb1tg||(type==='abstract'?"supervisor's name":'nama pembimbing tanpa gelar'))})`);
+      const meta=el('p','noind', `${esc((d.nama||'NAMA MAHASISWA').toUpperCase())}. <b>${esc(type==='abstract'?(flat(d.judulEn)||'Title of thesis'):(flat(d.judul)||'Judul skripsi'))}</b> (${type==='abstract'?'supervised by':'dibimbing oleh'} ${esc(d.pemb1tg||(type==='abstract'?"supervisor's name":'nama pembimbing tanpa gelar'))})`);
       const box=el('div','single'); front.page.flow.append(box);
       box.append(meta);
       for(const b of s.blocks) if(b.k==='el'){ const n=b.el.cloneNode(true); crossref(n,doc); box.append(n); }
@@ -1732,11 +1736,14 @@ function build(host,state){
 
 /* ====== Pemeriksaan isi ====== */
 const STOP=new Set('dan atau di ke dari pada dalam untuk bagi dengan oleh terhadap tentang yang sebagai antara akan kepada atas tanpa serta the and or of in on at to for by with from a an'.split(' '));
+const flat=s=>(s||'').replace(/\s*\n\s*/g,' ').trim();
 const words=s=>(s||'').toLowerCase().replace(/<[^>]+>/g,' ').match(/[\p{L}\p{N}]+/gu)||[];
 function checks(doc,d){
   const w=(lv,c,m,o)=>W(doc.warn,lv,c,m,o);
   /* identitas dan judul */
   if(words(d.judul).length>15) w('s','Judul',`Judul berisi ${words(d.judul).length} kata. Idealnya tidak lebih dari 15 kata.`,{f:'judul',ref:'4.1.2'});
+  const jn=(d.judul||'').split('\n').filter(x=>x.trim()).length;
+  if(jn>3) w('s','Judul',`Judul dipecah menjadi ${jn} baris. Di halaman pengesahan, judul lebih dari 3 baris bisa menabrak nama mahasiswa. Kurangi pindah baris dengan Enter.`,{f:'judul'});
   const st=(d.judul||'').trim().match(/^(pengaruh|studi|kajian|hubungan)\b/i);
   if(st) w('s','Judul',`Judul diawali kata "${st[1]}". Pedoman menyarankan judul tidak diawali kata seperti Pengaruh, Studi, Kajian, atau Hubungan.`,{f:'judul',ref:'4.1.2'});
   const miss=[['judul','judul'],['nama','nama'],['nim','NIM'],['pemb1','pembimbing'],['kaprodi','ketua program studi']].filter(([k])=>!(d[k]||'').trim()).map(x=>x[1]);
@@ -1804,7 +1811,7 @@ const stripGelar=s=>{ let n=(s||'').split(',')[0].trim(); while(/^\S+\.\s/.test(
 /* Kolom identitas: [kunci, label, wajib, contoh, muncul di, jenis] */
 const FIELDS=[
  ['Naskah',[
-  ['judul','Judul skripsi',1,'Contoh: Prevalensi Toxocara cati pada Kucing Jalanan di Kota Makassar','Sampul, halaman judul, pengajuan, pengesahan, pernyataan keaslian, dan abstrak. Idealnya tidak lebih dari 15 kata.','area'],
+  ['judul','Judul skripsi',1,'Contoh: Prevalensi Toxocara cati pada Kucing Jalanan di Kota Makassar','Sampul, halaman judul, pengajuan, pengesahan, pernyataan keaslian, dan abstrak. Idealnya tidak lebih dari 15 kata. Panjang baris judul diseimbangkan otomatis. Untuk menentukan sendiri letak pindah baris, tekan Enter di kolom ini.','area'],
   ['judulEn','Judul dalam bahasa Inggris',1,'Contoh: Prevalence of Toxocara cati in Stray Cats in Makassar City','Bagian awal halaman abstract.','area'],
   ['nama','Nama mahasiswa',1,'Nama lengkap tanpa singkatan dan tanpa gelar','Sampul, halaman depan, abstrak, dan pernyataan keaslian.'],
   ['nim','NIM',1,'Nomor induk mahasiswa','Sampul, halaman depan, dan pernyataan keaslian.'],
@@ -1837,7 +1844,7 @@ const db=()=>dbp||=new Promise((ok,no)=>{ const r=indexedDB.open('konverter-skri
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 async function idbGet(k){ try{ const d=await db(); return await new Promise(ok=>{ const r=d.transaction('s').objectStore('s').get(k); r.onsuccess=()=>ok(r.result); r.onerror=()=>ok(null); }); }catch(e){ return null; } }
 async function idbWrite(fn){ try{ const d=await db(); return await new Promise(ok=>{ const t=d.transaction('s','readwrite'); fn(t.objectStore('s')); t.oncomplete=()=>ok(true); t.onerror=t.onabort=()=>ok(false); }); }catch(e){ return null; } }
-const projName=(d,contoh)=>{ if(contoh) return 'Naskah contoh'; const n=(d.nama||'').trim(), j=(d.judul||'').trim();
+const projName=(d,contoh)=>{ if(contoh) return 'Naskah contoh'; const n=(d.nama||'').trim(), j=flat(d.judul);
   return n?(d.nim?`${n} (${d.nim})`:n):j?(j.length>60?j.slice(0,60)+'…':j):'Naskah tanpa nama'; };
 const ago=t=>{ const min=Math.round((Date.now()-t)/60000); return min<1?'baru saja':min<60?`${min} menit lalu`:min<1440?`${Math.round(min/60)} jam lalu`:`${Math.round(min/1440)} hari lalu`; };
 async function save(){
@@ -2916,6 +2923,7 @@ $$ {#pers-wilson}</pre>
 <details><summary>Sampul</summary><div>
 <p>Sampul memuat enam gambar berbentuk segienam di bawah judul. Pilih gambar yang menggambarkan tema atau temuan utama penelitianmu, misalnya foto lapangan, foto mikroskopis, atau grafik hasil.</p>
 <ol><li>Buka tab <b>Identitas</b>, bagian <b>Sampul dan tanda air</b>.</li><li>Klik satu segienam, lalu pilih atau unggah gambarnya. Untuk mengisi beberapa posisi sekaligus, klik <b>Isi beberapa sekaligus</b>.</li><li>Bila objek utama terpotong, atur bagian gambar yang ditampilkan di jendela yang sama.</li><li>Seret satu segienam ke segienam lain untuk menukar posisinya.</li></ol>
+<p>Judul di sampul dan halaman depan dibagi ke beberapa baris dengan panjang yang seimbang, sehingga tidak ada satu kata yang tertinggal sendirian di baris terakhir. Bila ingin menentukan sendiri letak pindah baris, misalnya agar "Pisang Ambon" tidak terpisah, tekan <b>Enter</b> di kolom <b>Judul skripsi</b> pada tab Identitas. Setiap Enter menjadi awal baris baru di sampul, halaman judul, halaman pengajuan, dan halaman pengesahan. Di pernyataan keaslian dan abstrak, judul tetap ditulis dalam satu kalimat.</p>
 <p>Pilih <b>Latar merah</b> bila sampul dicetak di kertas putih. Pilih <b>Latar putih</b> bila sampul dicetak langsung di kertas yang sudah berwarna merah. Agar tajam, setiap gambar sebaiknya berukuran minimal 450 × 390 piksel.</p>
 </div></details>
 <details><summary>Sitasi dan daftar pustaka</summary><div>
