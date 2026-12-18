@@ -59,6 +59,7 @@
   }
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
   .brand{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:-.01em;background:none;border:0;padding:0;cursor:pointer}
+  .brand,.steps{white-space:nowrap}
   .steps{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
   .bars{display:flex;gap:4px}
   .bars span{width:22px;height:4px;border-radius:2px;background:var(--line)}
@@ -158,9 +159,12 @@
     background:var(--paper);border-top:1px solid var(--line);
     padding-bottom:env(safe-area-inset-bottom)
   }
-  .dock .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px}
-  .status{font-size:14px;color:var(--muted);line-height:1.35;min-width:0}
-  .status strong{display:block;color:var(--ink);font-weight:600;font-size:15px}
+  .dock .wrap{display:grid;gap:10px;padding-top:12px;padding-bottom:12px}
+  .status{font-size:14px;color:var(--muted);line-height:1.35;display:flex;justify-content:space-between;gap:12px}
+  .status strong{color:var(--ink);font-weight:600}
+  .nav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+  .nav .btn{width:100%;padding:0 14px}
+  main{padding-bottom:180px}
 
   /* Dialog */
   dialog{
@@ -204,7 +208,10 @@
 <div class="dock" id="dock">
   <div class="wrap">
     <div class="status" id="status"></div>
-    <button class="btn btn-primary" type="button" id="nextBtn"></button>
+    <div class="nav">
+      <button class="btn btn-ghost" type="button" id="prevBtn"></button>
+      <button class="btn btn-primary" type="button" id="nextBtn"></button>
+    </div>
   </div>
 </div>
 
@@ -281,6 +288,7 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch
 const view = document.getElementById("view");
 const statusEl = document.getElementById("status");
 const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
 const dock = document.getElementById("dock");
 const stepLabel = document.getElementById("stepLabel");
 const bars = document.querySelectorAll(".bars span");
@@ -305,7 +313,7 @@ function setTop(route){
     else if (i === idx) b.classList.add("on");
     else if (i < idx) b.classList.add("done");
   });
-  stepLabel.textContent = route === "intro" ? "Pembuka" : route === "ringkasan" ? "Ringkasan" : `Skenario ${idx+1} dari 3`;
+  stepLabel.textContent = route === "intro" ? "Pembuka" : route === "ringkasan" ? "Ringkasan" : `Skenario ${idx+1}/3`;
 }
 
 function renderIntro(){
@@ -338,7 +346,6 @@ function renderScene(i){
   const backTarget = i === 0 ? "intro" : `s${i}`;
   const backLabel = i === 0 ? "Pembuka" : `Skenario ${i}`;
   view.innerHTML = `
-    <button class="back" type="button" data-go="${backTarget}"><span aria-hidden="true">←</span> ${backLabel}</button>
     <header class="scene-head">
       <p class="kicker">Skenario ${i+1}</p>
       <h1 class="scene-title">${esc(s.title)}</h1>
@@ -358,10 +365,20 @@ function renderScene(i){
 function updateDock(i){
   const p = picks[i];
   statusEl.innerHTML = p === null
-    ? `<strong>Belum memilih</strong>Skenario ${i+1}`
-    : `<strong>Pilihan Anda: Opsi ${LETTERS[p]}</strong>Skenario ${i+1}`;
+    ? `<strong>Belum memilih</strong><span>Skenario ${i+1} dari 3</span>`
+    : `<strong>Pilihan Anda: Opsi ${LETTERS[p]}</strong><span>Skenario ${i+1} dari 3</span>`;
   nextBtn.textContent = i < 2 ? `Skenario ${i+2} →` : "Ringkasan →";
   nextBtn.onclick = () => askNext(i);
+  prevBtn.textContent = i === 0 ? "← Pembuka" : `← Skenario ${i}`;
+  prevBtn.onclick = () => askPrev(i);
+}
+
+function askPrev(i){
+  if (i === 0){
+    confirmBox("Apakah Anda ingin kembali ke halaman pembuka?", "Pilihan Anda tetap tersimpan.", () => go("intro"));
+    return;
+  }
+  confirmBox(`Apakah Anda ingin kembali ke skenario ${i}?`, "Pilihan Anda tetap tersimpan dan bisa diubah.", () => go(`s${i}`));
 }
 
 function askNext(i){
@@ -399,7 +416,6 @@ function renderSummary(){
     <p class="kicker">Ringkasan</p>
     <h1 class="scene-title" style="margin-bottom:24px">Pilihan Anda</h1>
     <ul class="summary">${items}</ul>
-    <div class="reflect"><span>Bahan diskusi</span>Dari ketiga pilihan tadi, keputusan mana yang paling berat? Nilai apa yang Anda pertahankan, dan apa yang Anda korbankan?</div>
     <button class="btn btn-ghost" type="button" id="resetBtn">Ulangi dari awal</button>`;
   document.getElementById("resetBtn").onclick = () =>
     confirmBox("Apakah Anda ingin mengulang dari awal?", "Semua pilihan akan dihapus.", () => {
