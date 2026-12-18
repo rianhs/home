@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Etika Mahasiswa · Tiga Skenario</title>
+<meta name="description" content="Tiga skenario dilema etika mahasiswa untuk diskusi kelas.">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16140F" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --surface:#FFFDF8;
+    --ink:#1E1B16;
+    --muted:#6B6458;
+    --line:#DDD6C8;
+    --accent:#9C3D22;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#F3E4DB;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --radius:14px;
+    --wrap:680px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#16140F;
+      --surface:#1E1B15;
+      --ink:#EDE8DD;
+      --muted:#A39B8C;
+      --line:#35312A;
+      --accent:#E2896A;
+      --accent-ink:#1A0E08;
+      --accent-soft:#3A261D;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+  /* Bilah atas */
+  .topbar{
+    position:sticky;top:0;z-index:10;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+  .brand{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:-.01em;background:none;border:0;padding:0;cursor:pointer}
+  .steps{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+  .bars{display:flex;gap:4px}
+  .bars span{width:22px;height:4px;border-radius:2px;background:var(--line)}
+  .bars span.on{background:var(--ink)}
+  .bars span.done{background:var(--accent)}
+
+  main{padding:28px 0 140px}
+  [hidden]{display:none !important}
+  h1[tabindex]:focus{outline:none}
+
+  /* Pembuka */
+  .intro{padding-top:8vh}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  .display{font-family:var(--serif);font-weight:700;font-size:clamp(44px,12vw,72px);line-height:1.02;letter-spacing:-.025em;margin:0 0 22px}
+  .lede{font-size:18px;color:var(--muted);max-width:34ch;margin:0 0 32px}
+  .howto{list-style:none;padding:0;margin:0 0 36px;display:grid;gap:10px}
+  .howto li{display:flex;gap:14px;align-items:flex-start;font-size:15px}
+  .howto b{
+    flex:0 0 28px;height:28px;border-radius:50%;
+    border:1px solid var(--line);display:grid;place-items:center;
+    font-weight:600;font-size:13px;color:var(--muted);background:var(--surface)
+  }
+
+  /* Skenario */
+  .back{
+    display:inline-flex;align-items:center;gap:6px;
+    background:none;border:0;padding:8px 0;margin:-8px 0 12px;
+    color:var(--muted);font-size:14px;cursor:pointer
+  }
+  .back:hover{color:var(--ink)}
+  .scene-head{margin-bottom:24px}
+  .scene-title{font-family:var(--serif);font-weight:700;font-size:clamp(30px,8vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
+  .story{font-family:var(--serif);font-size:18px;line-height:1.7}
+  .story p{margin:0 0 1.1em}
+  .rules{list-style:none;padding:0;margin:0 0 1.3em;display:grid;gap:10px;font-family:var(--sans);font-size:15.5px;line-height:1.55}
+  .rules li{
+    display:flex;gap:14px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px
+  }
+  .rules .n{flex:0 0 auto;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+
+  .divider{height:1px;background:var(--line);margin:32px 0}
+  .q{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+  .q-sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+
+  .options{display:grid;gap:12px;border:0;padding:0;margin:0}
+  .opt{position:relative;display:block;cursor:pointer}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .opt .card{
+    display:flex;gap:14px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;min-height:64px;
+    transition:border-color .15s, background-color .15s, box-shadow .15s
+  }
+  .opt .letter{
+    flex:0 0 32px;height:32px;border-radius:50%;
+    border:1.5px solid var(--line);display:grid;place-items:center;
+    font-weight:600;font-size:14px;color:var(--muted);
+    transition:all .15s
+  }
+  .opt .text{font-size:16px;line-height:1.5;padding-top:4px}
+  .opt:hover .card{border-color:var(--muted)}
+  .opt input:focus-visible + .card{outline:3px solid var(--accent);outline-offset:2px}
+  .opt input:checked + .card{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
+  .opt input:checked + .card .letter{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+  /* Ringkasan */
+  .summary{display:grid;gap:12px;margin:0 0 28px;padding:0;list-style:none}
+  .summary li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .summary .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .summary .pick{font-weight:600;color:var(--accent)}
+  .summary .pick.none{color:var(--muted);font-weight:500}
+  .summary p{margin:0;font-size:15.5px}
+  .summary .edit{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;cursor:pointer}
+  .reflect{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;font-family:var(--serif);font-size:18px;line-height:1.55;margin:0 0 28px
+  }
+  .reflect span{display:block;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+  /* Tombol */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:0 22px;border-radius:999px;
+    font-weight:600;font-size:16px;cursor:pointer;
+    border:1px solid transparent;transition:transform .08s, opacity .15s
+  }
+  .btn:active{transform:scale(.98)}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+
+  /* Bilah bawah */
+  .dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    background:var(--paper);border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom)
+  }
+  .dock .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px}
+  .status{font-size:14px;color:var(--muted);line-height:1.35;min-width:0}
+  .status strong{display:block;color:var(--ink);font-weight:600;font-size:15px}
+
+  /* Dialog */
+  dialog{
+    border:1px solid var(--line);border-radius:20px;padding:0;
+    background:var(--surface);color:var(--ink);
+    width:min(400px, calc(100vw - 32px));
+    box-shadow:0 24px 60px rgba(0,0,0,.25)
+  }
+  dialog::backdrop{background:rgba(20,17,12,.55)}
+  .dlg{padding:26px 24px 20px}
+  .dlg h2{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+  .dlg p{margin:0 0 22px;color:var(--muted);font-size:15px}
+  .dlg .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dlg .btn{width:100%}
+
+  @media (min-width:720px){
+    main{padding-top:48px}
+    .story{font-size:19px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <button class="brand" type="button" data-go="intro">Etika Mahasiswa</button>
+    <div class="steps" aria-live="polite">
+      <span id="stepLabel">Pembuka</span>
+      <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="view"></div>
+</main>
+
+<div class="dock" id="dock">
+  <div class="wrap">
+    <div class="status" id="status"></div>
+    <button class="btn btn-primary" type="button" id="nextBtn"></button>
+  </div>
+</div>
+
+<dialog id="confirm" aria-labelledby="dlgTitle" aria-describedby="dlgNote">
+  <form method="dialog" class="dlg">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgNote"></p>
+    <div class="actions">
+      <button class="btn btn-ghost" value="no">Tidak</button>
+      <button class="btn btn-primary" value="yes" autofocus>Ya</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const SCENES = [
+  {
+    title: "Lembar presensi",
+    story: [
+      `Bima bekerja paruh waktu sebagai penjaga warkop hingga larut malam demi membiayai kuliahnya. Malam sebelumnya, karena kelelahan dan kurang fokus, ia mengirim pesan WhatsApp ke dosen pukul 23.15 tanpa salam dan tanpa menyebut nama: "Pak besok sy mungkin telat."`,
+      `Saat membuka kelas pagi ini, dosen tampak kesal dan menyinggung pesan itu. Ia lalu menegaskan dua aturan dari kontrak kuliah. Pertama, izin tidak hadir hanya diterima jika disertai surat dokter atau surat tugas resmi dari kampus. Kedua, mahasiswa yang memalsukan tanda tangan presensi dan yang menitipkannya sama-sama tidak lulus mata kuliah ini.`,
+      `Karena sistem presensi QR sedang terganggu, hari ini dosen mengedarkan lembar presensi kertas sebagai gantinya. Lima belas menit berlalu dan Bima belum tiba. Lembar presensi berhenti di meja Dina, sahabat yang bulan lalu dibantu Bima saat kewalahan mengerjakan tugas kuliah yang berat. Ponsel Dina bergetar. Bima memohon agar kolom namanya ditandatangani karena ia masih tertahan di warkop menunggu pengganti shift pagi. Jatah ketidakhadirannya pun sudah habis sehingga ia tidak bisa ikut UAS jika hari ini alpa.`,
+      `Teman di sebelah kanan berbisik agar Dina mengisi kolom Bima saja. Menurutnya, dosen jarang menghitung jumlah mahasiswa di kelas, meski sesekali mengecek secara acak. Sebaliknya, teman di sebelah kiri yang tetap memaksakan diri masuk meski sedang demam menatap Dina dengan kesal karena merasa tidak adil. Lembar presensi harus segera diserahkan ke depan.`
+    ],
+    question: "Jika Anda Dina, apa yang Anda lakukan?",
+    options: [
+      "Menandatangani kolom presensi Bima.",
+      "Mengosongkan kolom presensi Bima."
+    ]
+  },
+  {
+    title: "Makalah kelompok",
+    story: [
+      `Dua minggu setelah kejadian presensi (apa pun keputusan Dina waktu itu), Bima, Dina, dan Sari berada dalam satu kelompok untuk tugas makalah yang bobotnya 30% dari nilai akhir. Tugas harus dikumpulkan besok pukul 08.00 tanpa perpanjangan waktu. Kelas berisi 140 mahasiswa yang terbagi menjadi sekitar 46 kelompok. Dosen menetapkan tiga aturan tertulis:`,
+      { rules: [
+        `Setiap kelompok wajib menandatangani lembar pernyataan orisinalitas dan kontribusi individu saat mengunggah tugas.`,
+        `Jika ada bagian tugas yang belum selesai dan kelompok melaporkannya dengan jujur, mereka bebas dari sanksi kecurangan. Namun, nilai tugas tetap dipotong dan belum tentu diberi waktu susulan.`,
+        `Keaslian referensi dicek secara acak pada beberapa kelompok. Jika ditemukan referensi fiktif, seluruh anggota kelompok akan diberi nilai E.`
+      ]},
+      `Karena warkop sedang ramai, Bima baru mengirim bagiannya pukul 22.30. Setelah itu ponselnya tidak aktif hingga shift selesai pukul 06.00 pagi. Saat diperiksa pukul 23.00, tulisan Bima terasa kaku seperti buatan AI dan dua dari empat referensinya tidak ditemukan. Sementara itu, besok pukul 08.00 mereka bertiga juga harus mengikuti kuis mata kuliah lain, dan Sari butuh nilai yang aman supaya beasiswanya tidak dicabut. Malam ini pukul 23.00, Dina dan Sari harus mengambil keputusan.`
+    ],
+    question: "Jika Anda Dina atau Sari, apa yang Anda lakukan?",
+    options: [
+      "Merapikan bahasa tulisan Bima seadanya, membiarkan referensi fiktif tetap tercantum, lalu menandatangani pernyataan orisinalitas atas nama bertiga.",
+      "Menghapus bagian Bima dan membiarkannya kosong, lalu mengumpulkan tugas apa adanya dengan laporan yang jujur bahwa bagian ketiga belum selesai. Pernyataan orisinalitas ditandatangani sebatas dua bagian yang sudah siap.",
+      "Menghapus draf Bima, lalu mengorbankan sekitar 1–1,5 jam waktu tidur malam ini untuk menulis ringkasan pengganti singkat dari sumber yang benar-benar ada. Lembar kontribusi mencatat dengan jujur bahwa bagian ketiga dikerjakan ulang Dina dan Sari karena draf awal belum terverifikasi.",
+      "Menghapus draf Bima sementara dan mengirim pesan peringatan agar ia langsung siap pukul 06.00. Besok pukul 06.00–08.00 (saat shift Bima selesai), Dina dan Sari mendampinginya mengganti sumber yang benar sebelum tenggat waktu. Bila tidak terkejar, tugas dikumpulkan apa adanya dengan laporan jujur."
+    ]
+  },
+  {
+    title: "Tautan di grup angkatan",
+    story: [
+      `Menjelang UAS semester 1, sebanyak 140 mahasiswa angkatan 2026 bersiap menghadapi ujian salah satu mata kuliah. Selama beberapa tahun terakhir, tingkat kelulusannya tergolong rendah. Dosen pengampu sudah menetapkan aturan tertulis yang melarang mahasiswa memotret, menyimpan, atau menyebarkan naskah soal karena sebagian bank soalnya dipakai ulang tiap tahun. Mahasiswa yang melanggar aturan ini akan diberi nilai E.`,
+      `Tiga hari sebelum ujian, koordinator angkatan membagikan tautan berjudul "Paket Belajar dan Prediksi Soal" di Grup WA Angkatan 2026. Isinya adalah foto-foto naskah soal UAS tahun lalu yang diambil diam-diam oleh kakak kelas. Beberapa mahasiswa menganggapnya sebagai "tradisi lintas angkatan" supaya mereka bisa lulus bersama tanpa ada yang mengulang.`,
+      `Malam itu, seorang mahasiswa bernama Reza mengirim pesan pribadi (japri) ke koordinator angkatan. Dengan bahasa yang sopan, ia meminta tautan itu ditarik karena melanggar aturan ujian. Keesokan paginya, tangkapan layar pesan pribadi Reza beredar tanpa izinnya di beberapa grup WA pertemanan (circle), lengkap dengan nama dan foto profil Reza. Salah satu grup itu beranggotakan Bima, Dina, dan Sari. Reza pun menjadi bahan sindiran dan dicap "sok suci" serta "tidak kompak". Dosen sama sekali tidak mengetahui kejadian ini. Karena ingin lulus mata kuliah ini dan menjaga beasiswa Sari agar tetap aman, mereka bertiga harus menentukan sikap.`
+    ],
+    question: "Jika Anda bagian dari kelompok itu, sikap apa yang Anda ambil?",
+    options: [
+      "Ikut membuka tautan di Grup WA Angkatan untuk dipelajari sendiri, tanpa meneruskan tautan atau menyebarkan tangkapan layar pesan pribadi Reza.",
+      "Tidak membuka tautan, lalu memilih diam di Grup WA Angkatan maupun di grup circle (tidak menegur penyebar tangkapan layar, tidak membela Reza, dan tidak melapor ke dosen).",
+      "Tidak membuka tautan, menegur penyebaran tangkapan layar di grup circle, mengajak koordinator lewat pesan pribadi agar menarik tautan, atau melapor ke dosen lewat jalur resmi jika cara halus gagal."
+    ]
+  }
+];
+
+const LETTERS = ["A","B","C","D"];
+const KEY = "etika-mahasiswa-v1";
+const ROUTES = ["intro","s1","s2","s3","ringkasan"];
+
+let picks = [null,null,null];
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s) && s.length === 3) picks = s; } catch(e){}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch(e){} }
+
+const view = document.getElementById("view");
+const statusEl = document.getElementById("status");
+const nextBtn = document.getElementById("nextBtn");
+const dock = document.getElementById("dock");
+const stepLabel = document.getElementById("stepLabel");
+const bars = document.querySelectorAll(".bars span");
+const dlg = document.getElementById("confirm");
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function currentRoute(){
+  const h = location.hash.replace("#","");
+  return ROUTES.includes(h) ? h : "intro";
+}
+function go(route){
+  if (location.hash.replace("#","") === route) render();
+  else location.hash = route;
+}
+
+function setTop(route){
+  const idx = route.startsWith("s") ? Number(route[1]) - 1 : -1;
+  bars.forEach((b,i) => {
+    b.className = "";
+    if (route === "ringkasan") b.classList.add("done");
+    else if (i === idx) b.classList.add("on");
+    else if (i < idx) b.classList.add("done");
+  });
+  stepLabel.textContent = route === "intro" ? "Pembuka" : route === "ringkasan" ? "Ringkasan" : `Skenario ${idx+1} dari 3`;
+}
+
+function renderIntro(){
+  view.innerHTML = `
+    <section class="intro">
+      <p class="kicker">Etika Mahasiswa</p>
+      <h1 class="display">Apa itu etika?</h1>
+      <p class="lede">Tiga situasi sehari-hari di kampus. Tiap situasi menyimpan pilihan yang tidak mudah.</p>
+      <ol class="howto">
+        <li><b>1</b><span>Baca skenario sambil menyimak penjelasan di kelas.</span></li>
+        <li><b>2</b><span>Pilih satu opsi yang paling dekat dengan keputusan Anda.</span></li>
+        <li><b>3</b><span>Siapkan alasan Anda untuk didiskusikan bersama.</span></li>
+      </ol>
+      <button class="btn btn-primary" type="button" data-go="s1">Mulai skenario 1</button>
+    </section>`;
+  dock.hidden = true;
+}
+
+function renderScene(i){
+  const s = SCENES[i];
+  const story = s.story.map(p => typeof p === "string"
+    ? `<p>${esc(p)}</p>`
+    : `<ol class="rules">${p.rules.map((r,k) => `<li><span class="n">${k+1}</span><span>${esc(r)}</span></li>`).join("")}</ol>`
+  ).join("");
+  const opts = s.options.map((o,k) => `
+    <label class="opt">
+      <input type="radio" name="opt" value="${k}" ${picks[i] === k ? "checked" : ""}>
+      <span class="card"><span class="letter">${LETTERS[k]}</span><span class="text">${esc(o)}</span></span>
+    </label>`).join("");
+  const backTarget = i === 0 ? "intro" : `s${i}`;
+  const backLabel = i === 0 ? "Pembuka" : `Skenario ${i}`;
+  view.innerHTML = `
+    <button class="back" type="button" data-go="${backTarget}"><span aria-hidden="true">←</span> ${backLabel}</button>
+    <header class="scene-head">
+      <p class="kicker">Skenario ${i+1}</p>
+      <h1 class="scene-title">${esc(s.title)}</h1>
+    </header>
+    <article class="story">${story}</article>
+    <div class="divider"></div>
+    <h2 class="q" id="q${i}">${esc(s.question)}</h2>
+    <p class="q-sub">Pilih satu opsi. Pilihan bisa diubah kapan saja.</p>
+    <fieldset class="options" aria-labelledby="q${i}">${opts}</fieldset>`;
+  view.querySelectorAll('input[name="opt"]').forEach(inp => {
+    inp.addEventListener("change", () => { picks[i] = Number(inp.value); save(); updateDock(i); });
+  });
+  dock.hidden = false;
+  updateDock(i);
+}
+
+function updateDock(i){
+  const p = picks[i];
+  statusEl.innerHTML = p === null
+    ? `<strong>Belum memilih</strong>Skenario ${i+1}`
+    : `<strong>Pilihan Anda: Opsi ${LETTERS[p]}</strong>Skenario ${i+1}`;
+  nextBtn.textContent = i < 2 ? `Skenario ${i+2} →` : "Ringkasan →";
+  nextBtn.onclick = () => askNext(i);
+}
+
+function askNext(i){
+  const title = i < 2 ? `Apakah Anda ingin berpindah ke skenario ${i+2}?` : "Apakah Anda ingin melihat ringkasan pilihan?";
+  const note = picks[i] === null
+    ? `Anda belum memilih opsi di skenario ${i+1}. Anda tetap bisa kembali untuk memilih nanti.`
+    : `Pilihan Anda di skenario ${i+1}: Opsi ${LETTERS[picks[i]]}.`;
+  const target = i < 2 ? `s${i+2}` : "ringkasan";
+  confirmBox(title, note, () => go(target));
+}
+
+function confirmBox(title, note, onYes){
+  if (typeof dlg.showModal !== "function"){
+    if (window.confirm(title)) onYes();
+    return;
+  }
+  document.getElementById("dlgTitle").textContent = title;
+  document.getElementById("dlgNote").textContent = note;
+  dlg.returnValue = "";
+  dlg.onclose = () => { if (dlg.returnValue === "yes") onYes(); };
+  dlg.showModal();
+}
+
+function renderSummary(){
+  const items = SCENES.map((s,i) => {
+    const p = picks[i];
+    return `<li>
+      <div class="meta"><span>Skenario ${i+1} · ${esc(s.title)}</span>
+        <span class="pick ${p === null ? "none" : ""}">${p === null ? "Tidak memilih" : "Opsi " + LETTERS[p]}</span></div>
+      ${p === null ? "" : `<p>${esc(s.options[p])}</p>`}
+      <div style="margin-top:10px"><button class="edit" type="button" data-go="s${i+1}">Lihat skenario</button></div>
+    </li>`;
+  }).join("");
+  view.innerHTML = `
+    <p class="kicker">Ringkasan</p>
+    <h1 class="scene-title" style="margin-bottom:24px">Pilihan Anda</h1>
+    <ul class="summary">${items}</ul>
+    <div class="reflect"><span>Bahan diskusi</span>Dari ketiga pilihan tadi, keputusan mana yang paling berat? Nilai apa yang Anda pertahankan, dan apa yang Anda korbankan?</div>
+    <button class="btn btn-ghost" type="button" id="resetBtn">Ulangi dari awal</button>`;
+  document.getElementById("resetBtn").onclick = () =>
+    confirmBox("Apakah Anda ingin mengulang dari awal?", "Semua pilihan akan dihapus.", () => {
+      picks = [null,null,null]; save(); go("intro");
+    });
+  dock.hidden = true;
+}
+
+function render(){
+  const r = currentRoute();
+  setTop(r);
+  if (r === "intro") renderIntro();
+  else if (r === "ringkasan") renderSummary();
+  else renderScene(Number(r[1]) - 1);
+  window.scrollTo(0,0);
+  const h = view.querySelector("h1");
+  if (h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go]");
+  if (t) go(t.dataset.go);
+});
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
