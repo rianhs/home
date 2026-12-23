@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=overlays-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bentang">
+<meta name="apple-mobile-web-app-title" content="Kanvas">
 <meta name="description" content="Kanvas luas untuk corat-coret di kelas dan menyusun catatan.">
-<title>Bentang</title>
+<title>Kanvas</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b7a55'/%3E%3Cpath d='M6 20c4-10 7-10 8-4s4 5 6-1 4-5 6-3' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -238,9 +238,9 @@ function lum(c){const n=parseInt(c.slice(1),16);return(.299*(n>>16)+.587*(n>>8&2
 function col(c,fill){if(c==='none')return'none';if(!INKS[c])return c;let d=theme().d;if(fill&&fill!=='none')d=lum(col(fill))<.5?1:0;return INKS[c][d]}
 
 /* ===== Keadaan ===== */
-const PK='bentang.prefs';
+const PK='kanvas.prefs',OLD='bentang'; // OLD: nama lama aplikasi, dipakai untuk membawa data dan membuka berkas lama
 let P={mode:null,dock:'bawah',palm:1,pen:{c:'auto',w:4},hl:{c:'yellow',w:24},er:{w:32,part:false},map:false,zlock:false,last:null,rows:3,cols:3,shape:'rect',route:'straight',hs:12};
-try{Object.assign(P,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
+try{Object.assign(P,JSON.parse(localStorage.getItem(PK)||localStorage.getItem(OLD+'.prefs')||'{}'))}catch(e){}
 const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
 const blank=()=>({v:1,bg:{theme:'putih',pattern:'titik'},objs:[],ink:[],marks:[],assets:{}});
 let D=blank(),M={id:uid(),name:'Kanvas tanpa judul',rev:0,exp:0,born:Date.now(),view:null};
@@ -511,8 +511,17 @@ function redo(){if(edit){document.execCommand('redo');return}if(act)return;const
 
 /* ===== Penyimpanan ===== */
 let db=null,saveT=0,isDirty=false,busy=null;
-const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('bentang',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))});
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('kanvas',1);r.onupgradeneeded=()=>{r.result.createObjectStore('docs',{keyPath:'id'});r.result.createObjectStore('meta')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))});
 const rq=(m,f)=>new Promise((ok,no)=>{const t=db.transaction('docs',m),r=f(t.objectStore('docs'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)});
+// Salin sekali kanvas dari basis data lama. Basis data lama tidak dihapus.
+const openOld=()=>new Promise(ok=>{const r=indexedDB.open(OLD);r.onupgradeneeded=()=>r.transaction.abort();r.onsuccess=()=>ok(r.result);r.onerror=e=>{e.preventDefault();ok(null)};r.onblocked=()=>ok(null)});
+async function migrate(){
+  const done=await new Promise((ok,no)=>{const r=db.transaction('meta').objectStore('meta').get('migrated');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+  if(done)return;
+  const old=await openOld();let list=[];
+  if(old)try{if(old.objectStoreNames.contains('docs'))list=await new Promise((ok,no)=>{const r=old.transaction('docs').objectStore('docs').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}finally{old.close()}
+  await new Promise((ok,no)=>{const t=db.transaction(['docs','meta'],'readwrite'),d=t.objectStore('docs');for(const x of list){const g=d.getKey(x.id);g.onsuccess=()=>{if(g.result===undefined)d.put(x)}}t.objectStore('meta').put(1,'migrated');t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
+}
 function setStatus(t){const s=$('#save');if(s)s.textContent=t}
 function dirty(){isDirty=true;setStatus('Menyimpan…');clearTimeout(saveT);saveT=setTimeout(save,700)}
 let vT=0;function viewDirty(){clearTimeout(vT);vT=setTimeout(()=>{if(db&&!isDirty&&M.rev)save()},1500)}
@@ -526,14 +535,14 @@ async function save(){
     await new Promise((ok,no)=>{const t=db.transaction('docs','readwrite'),s=t.objectStore('docs'),g=s.get(M.id);g.onsuccess=()=>{try{if(g.result&&g.result.rev!==M.rev){if(!was)return;clash=true;M.id=uid();M.name+=' (salinan)';M.rev=0}M.rev++;const d=data();M.upd=d.upd;s.put(d)}catch(e){no(e);t.abort()}};t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
     P.last=M.id;savePrefs();if(!isDirty)setStatus('Tersimpan');
     if(clash){$('#name').value=M.name;toast('Kanvas ini berubah di tab lain, jadi versi di sini disimpan sebagai salinan.')}
-  }catch(e){isDirty=true;setStatus('Gagal menyimpan');toast('Penyimpanan peramban gagal atau penuh. Ekspor berkas Bentang agar pekerjaan aman.',{t:'Ekspor',f:()=>exportDlg('json')})}})();
+  }catch(e){isDirty=true;setStatus('Gagal menyimpan');toast('Penyimpanan peramban gagal atau penuh. Ekspor berkas Kanvas agar pekerjaan aman.',{t:'Ekspor',f:()=>exportDlg('json')})}})();
   await busy;busy=null;
 }
 function pruneAssets(){const u=new Set(D.objs.filter(o=>o.t==='img').map(o=>o.a));for(const e of[...past,...future])for(const d of e.d)for(const s of[d[1],d[2]])if(s&&s.includes('"t":"img"'))u.add(JSON.parse(s).a);for(const k in D.assets)if(!u.has(k))delete D.assets[k]}
 function load(rec){
   if(edit)endEdit();D=normDoc(rec.doc);M={id:rec.id,name:rec.name||'Kanvas tanpa judul',rev:rec.rev||0,exp:rec.exp||0,born:rec.born||Date.now(),upd:rec.upd};
   sel.clear();past=[];future=[];nodes.forEach(n=>{RO.unobserve(n);n.remove()});nodes.clear();dims.clear();
-  renderAll();sync();applyTheme();$('#name').value=M.name;document.title=M.name+' | Bentang';
+  renderAll();sync();applyTheme();$('#name').value=M.name;document.title=M.name+' | Kanvas';
   if(rec.view&&isFinite(rec.view.z))setView(W/2-rec.view.cx*rec.view.z,H/2-rec.view.cy*rec.view.z,rec.view.z);else if(bounds()){fit()}else setView(W/2,H/2,1);
   histUI();panel();P.last=M.id;savePrefs();setStatus(M.rev?'Tersimpan':'');
 }
@@ -777,14 +786,14 @@ document.addEventListener('paste',e=>{
   if(edit){e.preventDefault();const o=O(edit.id);if(o.t==='table'&&t.includes('\t')){const g=tsv(t),{r,c}=edit;syncEdit();g.forEach((row,i)=>{if(!o.cells[r+i]){o.cells.push(Array(o.cols.length).fill('<p><br></p>'));o.rows.push(0)}row.forEach((v,j)=>{while(c+j>=o.cols.length&&o.cols.length<60){o.cols.push(o.cols[o.cols.length-1]);o.cells.forEach(k=>k.push('<p><br></p>'))}if(c+j<o.cols.length)o.cells[r+i][c+j]=t2h(v)})});o.w=o.cols.reduce((a,b)=>a+b,0);edit.el.innerHTML=o.cells[r][c];const id=o.id;endEdit();render(O(id));req();return}
     document.execCommand('insertHTML',false,ht?clean(ht,true):t.includes('\n')?t2h(t):esc(t));return}
   e.preventDefault();const c=toW(W/2,H/2);
-  const own=cd.getData('application/x-bentang')||(clip&&clip.text===t?clip.json:'');
+  const own=cd.getData('application/x-kanvas')||(clip&&clip.text===t?clip.json:'');
   if(own){try{pasteObjs(JSON.parse(own));return}catch(_){}}
   const im=[...cd.files].filter(f=>f.type.startsWith('image/'));if(im.length&&!htmlTable(ht)){im.forEach(f=>addImage(f,c.x,c.y));return}
   const tb=t.includes('\t')?tsv(t):htmlTable(ht);if(tb){tableFrom(tb,c.x,c.y);return}
   if(t.trim()){setMode('susun');setTool('select');const o=addBox('text',c.x-150*unit(),c.y-40*unit());o.html=ht?clean(ht,true):clean(t2h(t));render(o);setSel([o.id]);commit()}
 });
 let clip=null;
-function copySel(e){const ids=new Set(sel),objs=D.objs.filter(o=>ids.has(o.id));if(!objs.length)return;const as={};objs.forEach(o=>{if(o.t==='img')as[o.a]=D.assets[o.a]});const text=objs.map(o=>o.t==='box'?plain(o.html):o.t==='table'?o.cells.map(r=>r.map(plain).join('\t')).join('\n'):o.label||'').filter(Boolean).join('\n')||'Objek Bentang';const json=JSON.stringify({objs,assets:as});clip={text,json};e.clipboardData.setData('text/plain',text);try{e.clipboardData.setData('application/x-bentang',json)}catch(_){}e.preventDefault()}
+function copySel(e){const ids=new Set(sel),objs=D.objs.filter(o=>ids.has(o.id));if(!objs.length)return;const as={};objs.forEach(o=>{if(o.t==='img')as[o.a]=D.assets[o.a]});const text=objs.map(o=>o.t==='box'?plain(o.html):o.t==='table'?o.cells.map(r=>r.map(plain).join('\t')).join('\n'):o.label||'').filter(Boolean).join('\n')||'Objek Kanvas';const json=JSON.stringify({objs,assets:as});clip={text,json};e.clipboardData.setData('text/plain',text);try{e.clipboardData.setData('application/x-kanvas',json)}catch(_){}e.preventDefault()}
 document.addEventListener('copy',e=>{if(!edit&&mode==='susun'&&sel.size&&!/^(INPUT|SELECT)$/.test(document.activeElement.tagName))copySel(e)});
 document.addEventListener('cut',e=>{if(!edit&&mode==='susun'&&sel.size&&!/^(INPUT|SELECT)$/.test(document.activeElement.tagName)){copySel(e);delSel()}});
 function cloneInto(list,dx,dy){const m=new Map(list.map(o=>[o.id,uid()])),gm=new Map(),out=[];for(const o of list){const c=JSON.parse(JSON.stringify(o));c.id=m.get(o.id);if(c.g){if(!gm.has(c.g))gm.set(c.g,uid());c.g=gm.get(c.g)}if(c.t==='conn'){for(const k of['a','b']){const e=c[k];if(e.id){if(m.has(e.id))e.id=m.get(e.id);else{const q=byId.has(o.id)?connGeo(o)[k==='a'?'p':'q']:null;c[k]=q?{x:r2(q.x+dx),y:r2(q.y+dy)}:null}}else{e.x+=dx;e.y+=dy}}if(!c.a||!c.b)continue}else{c.x+=dx;c.y+=dy}out.push(c)}return out}
@@ -845,7 +854,7 @@ function topbar(){
   histUI();
 }
 function histUI(){const a=$('#hist');if(!a.children.length)a.append(btn('undo','Urungkan',undo,{key:'Ctrl+Z'}),btn('redo','Ulangi',redo,{key:'Ctrl+Shift+Z'}));a.children[0].disabled=!past.length&&!edit;a.children[1].disabled=!future.length&&!edit}
-function rename(n){n=n.trim()||'Kanvas tanpa judul';M.name=n;$('#name').value=n;document.title=n+' | Bentang';dirty()}
+function rename(n){n=n.trim()||'Kanvas tanpa judul';M.name=n;$('#name').value=n;document.title=n+' | Kanvas';dirty()}
 function fullscreen(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}
 function applyTheme(){document.body.classList.toggle('dark',!!theme().d);for(const o of D.objs)if(nodes.has(o.id))render(o);dock();req()}
 
@@ -862,11 +871,11 @@ async function menuUI(el,re){
   const old=D.objs.length+D.ink.length>0&&Date.now()-(M.exp||M.born)>7*864e5;
   el.replaceChildren(...[
     W<=760&&h('input',{cls:'in',style:'margin:4px 0 8px;font-weight:600',value:M.name,'aria-label':'Nama kanvas',maxlength:80,on:{change:e=>{rename(e.target.value);re()}}}),
-    mi('plus','Kanvas baru',newDoc),mi('open','Buka berkas Bentang',()=>$('#fopen').click()),mi('exp','Ekspor…',()=>exportDlg()),
-    old&&h('p',{},M.exp?'Cadangan terakhir '+ago(M.exp)+'. Ekspor berkas Bentang agar aman bila data peramban terhapus.':'Kanvas ini belum punya cadangan. Ekspor berkas Bentang agar aman bila data peramban terhapus.'),
+    mi('plus','Kanvas baru',newDoc),mi('open','Buka berkas Kanvas',()=>$('#fopen').click()),mi('exp','Ekspor…',()=>exportDlg()),
+    old&&h('p',{},M.exp?'Cadangan terakhir '+ago(M.exp)+'. Ekspor berkas Kanvas agar aman bila data peramban terhapus.':'Kanvas ini belum punya cadangan. Ekspor berkas Kanvas agar aman bila data peramban terhapus.'),
     h('hr'),h('h3',{},'Kanvas saya'),
     ...docs.map(d=>{const r=h('div',{cls:'row'},h('button',{type:'button',cls:'mi'+(d.id===M.id?' cur':''),on:{click:()=>{closePops();if(d.id!==M.id)openDoc(d.id)}}},h('span',{},d.name),h('small',{},ago(d.upd))),btn('dup','Gandakan '+d.name,async()=>{await flush();const x=await rq('readonly',s=>s.get(d.id));if(!x)return;x.id=uid();x.name+=' (salinan)';x.upd=x.born=Date.now();x.exp=0;await rq('readwrite',s=>s.put(x));re()}),btn('trash','Hapus '+d.name,()=>ask('Hapus “'+d.name+'”?','Kanvas ini akan hilang dari peramban dan tidak bisa dikembalikan.','Hapus kanvas',async()=>{if(d.id===M.id){clearTimeout(saveT);isDirty=false;if(busy)await busy}await rq('readwrite',s=>s.delete(d.id));if(d.id===M.id){const n=docs.find(x=>x.id!==d.id);if(n)load(await rq('readonly',s=>s.get(n.id)));else load({id:uid(),doc:blank(),name:'Kanvas tanpa judul'})}toast('Kanvas dihapus.')})));return r}),
-    !docs.length&&h('p',{},db?'Kanvas akan muncul di sini setelah ada isinya.':'Peramban ini memblokir penyimpanan. Ekspor berkas Bentang sebelum menutup halaman.'),
+    !docs.length&&h('p',{},db?'Kanvas akan muncul di sini setelah ada isinya.':'Peramban ini memblokir penyimpanan. Ekspor berkas Kanvas sebelum menutup halaman.'),
     h('hr'),h('h3',{},'Warna kanvas'),seg(Object.fromEntries(Object.entries(THEMES).map(([k,v])=>[k,v.n.replace('Papan h','H')])),D.bg.theme,k=>{D.bg.theme=k;applyTheme();commit();panel();re()}),
     h('h3',{},'Pola latar'),seg(PATS,D.bg.pattern,k=>{D.bg.pattern=k;commit();req();re()}),
     h('h3',{},'Letak bilah alat'),seg({kiri:'Kiri',bawah:'Bawah',kanan:'Kanan'},P.dock,k=>{P.dock=k;savePrefs();document.body.dataset.dock=k;dock();re()}),
@@ -889,7 +898,7 @@ function exportDlg(fmt,rng){
   if(edit)endEdit();if(fmt)EX.fmt=fmt;const ids=new Set(sel);EX.rng=rng||(EX.rng==='sel'&&!ids.size||EX.rng==='area'&&!areaBox?'all':EX.rng);
   const body=h('div');const d=dlg(h('h2',{},'Ekspor kanvas'),body);
   const ui=()=>{const j=EX.fmt==='json',R={all:'Semua isi',...(ids.size?{sel:'Terpilih'}:{}),view:'Yang tampil',area:'Tandai area'};
-    body.replaceChildren(...[seg({pdf:'PDF',png:'Gambar PNG',json:'Berkas Bentang'},EX.fmt,k=>{EX.fmt=k;ui()}),
+    body.replaceChildren(...[seg({pdf:'PDF',png:'Gambar PNG',json:'Berkas Kanvas'},EX.fmt,k=>{EX.fmt=k;ui()}),
       j&&h('p',{},'Berkas ini memuat seluruh kanvas dan bisa dibuka lagi untuk disunting di perangkat lain. Gunakan juga sebagai cadangan.'),
       !j&&h('h3',{},'Bagian'),!j&&seg(R,EX.rng,k=>{if(k==='area'){d.close();areaBox=null;EX.rng='area';setTool('area');toast('Seret di kanvas untuk menandai area ekspor.');return}EX.rng=k;ui()}),
       !j&&EX.fmt==='png'&&h('h3',{},'Ketajaman'),!j&&EX.fmt==='png'&&seg({1:'Standar',2:'Tajam',4:'Sangat tajam'},EX.k,k=>{EX.k=+k;ui()}),
@@ -947,7 +956,7 @@ function tstyle(p,v){
     if(p==='align'){document.execCommand('styleWithCSS',false,true);document.execCommand({left:'justifyLeft',center:'justifyCenter',right:'justifyRight'}[v]);return}
     if(range&&(p==='font'||p==='size'||p==='color')){
       if(p==='color'){document.execCommand('styleWithCSS',false,true);document.execCommand('foreColor',false,v==='auto'?'#010203':col(v));if(v==='auto')edit.el.querySelectorAll('[style]').forEach(e=>{if(e.style.color.replace(/\s/g,'')==='rgb(1,2,3)')e.style.color=''})}
-      else{document.execCommand('styleWithCSS',false,false);document.execCommand(p==='font'?'fontName':'fontSize',false,p==='font'?'bentangfont':'7');const L=[...edit.el.querySelectorAll(p==='font'?'font[face]':'font[size="7"]')].filter(f=>p==='size'||f.getAttribute('face')==='bentangfont').map(f=>{const s=document.createElement('span');s.style.setProperty(CSSP[p],p==='font'?FONTS[v]:v+'px');if(f.color)s.style.color=f.color;s.append(...f.childNodes);s.querySelectorAll('[style]').forEach(e=>e.style.removeProperty(CSSP[p]));f.replaceWith(s);return s});if(L.length){const r=document.createRange();r.setStartBefore(L[0].firstChild||L[0]);r.setEndAfter(L[L.length-1].lastChild||L[L.length-1]);const s=getSelection();s.removeAllRanges();s.addRange(r);saved=r.cloneRange()}}
+      else{document.execCommand('styleWithCSS',false,false);document.execCommand(p==='font'?'fontName':'fontSize',false,p==='font'?'kanvasfont':'7');const L=[...edit.el.querySelectorAll(p==='font'?'font[face]':'font[size="7"]')].filter(f=>p==='size'||f.getAttribute('face')==='kanvasfont').map(f=>{const s=document.createElement('span');s.style.setProperty(CSSP[p],p==='font'?FONTS[v]:v+'px');if(f.color)s.style.color=f.color;s.append(...f.childNodes);s.querySelectorAll('[style]').forEach(e=>e.style.removeProperty(CSSP[p]));f.replaceWith(s);return s});if(L.length){const r=document.createRange();r.setStartBefore(L[0].firstChild||L[0]);r.setEndAfter(L[L.length-1].lastChild||L[L.length-1]);const s=getSelection();s.removeAllRanges();s.addRange(r);saved=r.cloneRange()}}
       reflect();return}
     const o=O(edit.id);strip(edit.el,p);o.s[p]=v;if(o.t==='table')o.cells=o.cells.map(r=>r.map(c=>CSSP[p]?stripH(c,p):c));else o.html=clean(edit.el);render(o);linked(o.id);panel();req();dirty();return}
   const L=[...sel].map(O).filter(o=>o&&o.s);if('biu'.includes(p))v=L.every(o=>o.s[p])?0:1;
@@ -958,7 +967,7 @@ function listCmd(c){if(edit){restore();document.execCommand(c);return}const ids=
 function save2(blob,name){const a=h('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 const fname=()=>(M.name.replace(/[^\p{L}\p{N} ._-]+/gu,'').trim()||'kanvas').slice(0,80);
 async function runExport(ids){
-  if(EX.fmt==='json'){pruneAssets();save2(new Blob([JSON.stringify({app:'bentang',v:1,name:M.name,doc:D})],{type:'application/json'}),fname()+'.bentang.json');M.exp=Date.now();dirty();toast('Berkas Bentang diekspor.');return}
+  if(EX.fmt==='json'){pruneAssets();save2(new Blob([JSON.stringify({app:'kanvas',v:1,name:M.name,doc:D})],{type:'application/json'}),fname()+'.kanvas.json');M.exp=Date.now();dirty();toast('Berkas Kanvas diekspor.');return}
   const only=EX.rng==='sel'?ids:null,ink=EX.ink&&!only;let b;
   if(EX.rng==='view'){const a=toW(0,0);b={x:a.x,y:a.y,w:W/V.z,h:H/V.z}}else if(EX.rng==='area')b=areaBox;else{b=bounds(only,ink);if(b){const m=clamp(Math.max(b.w,b.h)*.03,16,60);b={x:b.x-m,y:b.y-m,w:b.w+m*2,h:b.h+m*2}}}
   if(!b){toast('Kanvas masih kosong, belum ada yang bisa diekspor.');return false}
@@ -1035,13 +1044,13 @@ class PdfP{
     for(let i=0;i<this.im.length;i++){const m=this.im[i];let s='';if(m.m)s='/SMask '+await obj(`<</Type/XObject/Subtype/Image/Width ${m.m.w}/Height ${m.m.h}/ColorSpace/DeviceGray/BitsPerComponent 8>>END`,m.m.a)+' 0 R';xr.push(`/I${i+1} ${await obj(`<</Type/XObject/Subtype/Image/Width ${m.w}/Height ${m.h}/ColorSpace/DeviceRGB/BitsPerComponent 8${s}${m.jpg?'/Filter/DCTDecode':''}>>END`,m.jpg||m.rgb,!!m.jpg)} 0 R`)}
     const ct=await obj('<<>>END',en.encode(`${F(k)} 0 0 ${F(-k)} ${F(-b.x*k)} ${F((b.y+b.h)*k)} cm\n`+this.o.join('\n')));
     const pg=id+1,ps=id+2,cat=id+3,inf=id+4;await obj(`<</Type/Page/Parent ${ps} 0 R/MediaBox[0 0 ${F(b.w*k)} ${F(b.h*k)}]/Contents ${ct} 0 R/Resources<</Font<<${fr.join('')}>>/XObject<<${xr.join('')}>>/ExtGState<<${Object.entries(this.gs).map(([n,a])=>`/${n}<</ca ${a}/CA ${a}>>`).join('')}>>>>>>`);
-    await obj(`<</Type/Pages/Kids[${pg} 0 R]/Count 1>>`);await obj(`<</Type/Catalog/Pages ${ps} 0 R>>`);await obj(`<</Title<FEFF${[...Array(title.length).keys()].map(i=>title.charCodeAt(i).toString(16).padStart(4,'0')).join('')}>/Producer(Bentang)>>`);
+    await obj(`<</Type/Pages/Kids[${pg} 0 R]/Count 1>>`);await obj(`<</Type/Catalog/Pages ${ps} 0 R>>`);await obj(`<</Title<FEFF${[...Array(title.length).keys()].map(i=>title.charCodeAt(i).toString(16).padStart(4,'0')).join('')}>/Producer(Kanvas)>>`);
     const xo=len;add(`xref\n0 ${id+1}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${id+1}/Root ${cat} 0 R/Info ${inf} 0 R>>\nstartxref\n${xo}\n%%EOF`);
     return new Blob(parts,{type:'application/pdf'})}
 }
 
 /* ===== Berkas masuk ===== */
-async function importFile(f){try{const j=JSON.parse(await f.text());if(j.app!=='bentang'||!j.doc)throw 0;await flush();load({id:uid(),name:String(j.name||f.name).slice(0,80),doc:j.doc});dirty();toast('Berkas dibuka sebagai kanvas baru.')}catch(e){toast('Berkas ini bukan berkas Bentang yang utuh. Pilih berkas berakhiran .bentang.json.')}}
+async function importFile(f){try{const j=JSON.parse(await f.text());if(!['kanvas',OLD].includes(j.app)||!j.doc)throw 0;await flush();load({id:uid(),name:String(j.name||f.name).slice(0,80),doc:j.doc});dirty();toast('Berkas dibuka sebagai kanvas baru.')}catch(e){toast('Berkas ini bukan berkas Kanvas yang utuh. Pilih berkas berakhiran .kanvas.json atau .bentang.json.')}}
 $('#fopen').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)});
 $('#fimg').addEventListener('change',e=>{const c=toW(W/2,H/2);[...e.target.files].forEach((f,i)=>addImage(f,c.x+i*30,c.y+i*30));e.target.value=''});
 document.addEventListener('dragover',e=>e.preventDefault());
@@ -1079,7 +1088,7 @@ $('#panel').addEventListener('pointerdown',e=>{if(!e.target.closest('button,inpu
 (async()=>{
   P.dock=['kiri','bawah','kanan'].includes(P.dock)?P.dock:'bawah';document.body.dataset.dock=P.dock;mode=P.mode||(coarse?'coret':'susun');tool=mode==='coret'?'pen':'select';document.body.dataset.mode=mode;
   resize();topbar();mapC.hidden=!P.map;
-  let rec=null;try{db=await openDB();rec=P.last&&await rq('readonly',s=>s.get(P.last));if(!rec){const a=await rq('readonly',s=>s.getAll());rec=a.sort((x,y)=>(y.upd||0)-(x.upd||0))[0]}if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+  let rec=null;try{db=await openDB();try{await migrate()}catch(e){console.error(e);toast('Kanvas dari versi lama belum berhasil dipindahkan. Muat ulang halaman.')}rec=P.last&&await rq('readonly',s=>s.get(P.last));if(!rec){const a=await rq('readonly',s=>s.getAll());rec=a.sort((x,y)=>(y.upd||0)-(x.upd||0))[0]}if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
   load(rec||{id:uid(),doc:blank(),name:'Kanvas tanpa judul'});if(!db)setStatus('Tidak tersimpan di peramban');wake();
 })();
 </script>
