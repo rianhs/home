@@ -238,9 +238,9 @@ function lum(c){const n=parseInt(c.slice(1),16);return(.299*(n>>16)+.587*(n>>8&2
 function col(c,fill){if(c==='none')return'none';if(!INKS[c])return c;let d=theme().d;if(fill&&fill!=='none')d=lum(col(fill))<.5?1:0;return INKS[c][d]}
 
 /* ===== Keadaan ===== */
-const PK='kanvas.prefs',OLD='bentang'; // OLD: nama lama aplikasi, dipakai untuk membawa data dan membuka berkas lama
+const PK='kanvas.prefs';
 let P={mode:null,dock:'bawah',palm:1,pen:{c:'auto',w:4},hl:{c:'yellow',w:24},er:{w:32,part:false},map:false,zlock:false,last:null,rows:3,cols:3,shape:'rect',route:'straight',hs:12};
-try{Object.assign(P,JSON.parse(localStorage.getItem(PK)||localStorage.getItem(OLD+'.prefs')||'{}'))}catch(e){}
+try{Object.assign(P,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
 const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
 const blank=()=>({v:1,bg:{theme:'putih',pattern:'titik'},objs:[],ink:[],marks:[],assets:{}});
 let D=blank(),M={id:uid(),name:'Kanvas tanpa judul',rev:0,exp:0,born:Date.now(),view:null};
@@ -511,17 +511,8 @@ function redo(){if(edit){document.execCommand('redo');return}if(act)return;const
 
 /* ===== Penyimpanan ===== */
 let db=null,saveT=0,isDirty=false,busy=null;
-const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('kanvas',1);r.onupgradeneeded=()=>{r.result.createObjectStore('docs',{keyPath:'id'});r.result.createObjectStore('meta')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))});
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('kanvas',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(new Error('blocked'))});
 const rq=(m,f)=>new Promise((ok,no)=>{const t=db.transaction('docs',m),r=f(t.objectStore('docs'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)});
-// Salin sekali kanvas dari basis data lama. Basis data lama tidak dihapus.
-const openOld=()=>new Promise(ok=>{const r=indexedDB.open(OLD);r.onupgradeneeded=()=>r.transaction.abort();r.onsuccess=()=>ok(r.result);r.onerror=e=>{e.preventDefault();ok(null)};r.onblocked=()=>ok(null)});
-async function migrate(){
-  const done=await new Promise((ok,no)=>{const r=db.transaction('meta').objectStore('meta').get('migrated');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-  if(done)return;
-  const old=await openOld();let list=[];
-  if(old)try{if(old.objectStoreNames.contains('docs'))list=await new Promise((ok,no)=>{const r=old.transaction('docs').objectStore('docs').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}finally{old.close()}
-  await new Promise((ok,no)=>{const t=db.transaction(['docs','meta'],'readwrite'),d=t.objectStore('docs');for(const x of list){const g=d.getKey(x.id);g.onsuccess=()=>{if(g.result===undefined)d.put(x)}}t.objectStore('meta').put(1,'migrated');t.oncomplete=ok;t.onerror=t.onabort=()=>no(t.error)});
-}
 function setStatus(t){const s=$('#save');if(s)s.textContent=t}
 function dirty(){isDirty=true;setStatus('Menyimpan…');clearTimeout(saveT);saveT=setTimeout(save,700)}
 let vT=0;function viewDirty(){clearTimeout(vT);vT=setTimeout(()=>{if(db&&!isDirty&&M.rev)save()},1500)}
@@ -1050,7 +1041,7 @@ class PdfP{
 }
 
 /* ===== Berkas masuk ===== */
-async function importFile(f){try{const j=JSON.parse(await f.text());if(!['kanvas',OLD].includes(j.app)||!j.doc)throw 0;await flush();load({id:uid(),name:String(j.name||f.name).slice(0,80),doc:j.doc});dirty();toast('Berkas dibuka sebagai kanvas baru.')}catch(e){toast('Berkas ini bukan berkas Kanvas yang utuh. Pilih berkas berakhiran .kanvas.json atau .bentang.json.')}}
+async function importFile(f){try{const j=JSON.parse(await f.text());if(j.app!=='kanvas'||!j.doc)throw 0;await flush();load({id:uid(),name:String(j.name||f.name).slice(0,80),doc:j.doc});dirty();toast('Berkas dibuka sebagai kanvas baru.')}catch(e){toast('Berkas ini bukan berkas Kanvas yang utuh. Pilih berkas berakhiran .kanvas.json.')}}
 $('#fopen').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importFile(f)});
 $('#fimg').addEventListener('change',e=>{const c=toW(W/2,H/2);[...e.target.files].forEach((f,i)=>addImage(f,c.x+i*30,c.y+i*30));e.target.value=''});
 document.addEventListener('dragover',e=>e.preventDefault());
@@ -1088,7 +1079,7 @@ $('#panel').addEventListener('pointerdown',e=>{if(!e.target.closest('button,inpu
 (async()=>{
   P.dock=['kiri','bawah','kanan'].includes(P.dock)?P.dock:'bawah';document.body.dataset.dock=P.dock;mode=P.mode||(coarse?'coret':'susun');tool=mode==='coret'?'pen':'select';document.body.dataset.mode=mode;
   resize();topbar();mapC.hidden=!P.map;
-  let rec=null;try{db=await openDB();try{await migrate()}catch(e){console.error(e);toast('Kanvas dari versi lama belum berhasil dipindahkan. Muat ulang halaman.')}rec=P.last&&await rq('readonly',s=>s.get(P.last));if(!rec){const a=await rq('readonly',s=>s.getAll());rec=a.sort((x,y)=>(y.upd||0)-(x.upd||0))[0]}if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+  let rec=null;try{db=await openDB();rec=P.last&&await rq('readonly',s=>s.get(P.last));if(!rec){const a=await rq('readonly',s=>s.getAll());rec=a.sort((x,y)=>(y.upd||0)-(x.upd||0))[0]}if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
   load(rec||{id:uid(),doc:blank(),name:'Kanvas tanpa judul'});if(!db)setStatus('Tidak tersimpan di peramban');wake();
 })();
 </script>
