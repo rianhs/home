@@ -116,12 +116,9 @@ svg.c{width:14px;height:14px;stroke-width:2.2;color:var(--mut)}
 #pos{color:var(--mut);font-size:13px;padding:0 4px 0 12px;white-space:nowrap}
 #pos .s{display:none}
 #wc{padding:0 14px;font-weight:600;white-space:nowrap}
-.mini{display:inline-block;width:46px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.mini i{display:block;height:100%;background:var(--acc)}
-.mini.over i,.prog.over i{background:var(--warn)}
 /* bilah format */
 #tools{position:absolute;z-index:21;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--sb));gap:1px;max-width:calc(100% - 28px)}
-#tools .om,#tools .ov{display:none}
+#tools .ov{display:none}
 #tools b,#bubble b{font-size:17px;font-weight:700}#tools i.it,#bubble i.it{font:italic 18px Georgia,serif}
 .aa{font-size:17px;font-weight:600;letter-spacing:-.01em}
 #paraLab{min-width:62px;text-align:left}
@@ -139,8 +136,8 @@ body[data-tbshow="0"] #tools{display:none}
 #bubble .b{min-width:38px;height:38px}
 #bubble svg.i{width:20px;height:20px}
 /* bilah memudar selama mengetik */
-body.typing #top .bar,body.typing #hist,body.typing #tools,body.typing #remind,body.typing:not(.target) #count,body.typing #unfocus{opacity:0;pointer-events:none}
-body.focus #top,body.focus #hist,body.focus #tools,body.focus #count,body.focus #outline,body.focus #statsPanel,body.focus #cheatp,body.focus #remind{display:none!important}
+body.typing #top .bar,body.typing #hist,body.typing #tools,body.typing #remind,body.typing #count,body.typing #unfocus{opacity:0;pointer-events:none}
+body.focus #top,body.focus #hist,body.focus #tools,body.focus #count,body.focus #outline,body.focus #statsPanel,body.focus #remind{display:none!important}
 #unfocus{position:absolute;right:calc(var(--e) + var(--sr));top:calc(12px + var(--st));z-index:23;opacity:.55}
 #unfocus:hover,#unfocus:focus-within{opacity:1}
 
@@ -230,8 +227,6 @@ input[type=number],input[type=text],input[type=search],select{height:36px;border
 input[type=number]{width:78px}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);margin:0;flex:none}
 .md input[type=checkbox]{width:auto;height:auto}
-.prog{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin:4px 0 8px}
-.prog i{display:block;height:100%;background:var(--acc)}
 .note{color:var(--mut);font-size:13px;margin:6px 0 0}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:3px}
 .list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -278,10 +273,16 @@ body.stats #findbar{right:calc(var(--e) + var(--sr) + var(--dr) + 284px)}
 .pop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 .pop h3{font-size:13px;color:var(--mut);font-weight:600;margin:8px 10px 4px}
 .pop p{margin:4px 10px 8px;color:var(--mut);font-size:14px}
-.row{display:flex;align-items:center}.row .mi{flex:1;min-width:0}
+.row{display:flex;align-items:center;flex-wrap:wrap}.row .mi{flex:1;min-width:0}
+.ra{display:flex}.row .rm{display:none}.ra .b span{display:none}
+.row .sec{margin-right:6px}.row .nm{flex:1;min-width:0;padding:0 10px;min-height:44px;display:flex;align-items:center;gap:12px}.row .nm span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .nm small{color:var(--mut);font-size:13px;white-space:nowrap}
+#menuPop hr.om{display:none}.pgh{font-weight:600}.pga{margin:8px 10px 8px}.pg p:empty{display:none}
+h4.sub{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .row .b{min-width:38px;color:var(--mut)}.row .b svg{width:19px;height:19px}
 @media(hover:hover){.row:not(:hover):not(:focus-within) .b{display:none}}
-#notes{max-height:min(228px,34vh);overflow:auto;scrollbar-width:thin}
+/* layar sentuh: Gandakan dan Hapus muncul setelah titik tiga ditekan */
+@media(hover:none){.row .rm{display:inline-flex}.row .ra{display:none}.row.open .ra{display:flex;flex-basis:100%;gap:8px;padding:0 10px 8px}.row.open .ra .b{flex:1;border:1px solid var(--line);color:var(--ink);font-size:14px}.ra .b span{display:inline}}
+#notes,#trash{max-height:clamp(196px,calc(100dvh - 620px),484px);overflow:auto;scrollbar-width:thin}
 #nq{width:calc(100% - 20px);margin:2px 10px 6px}
 #dispPop .fr{padding:0 10px}
 #dispPop select{width:156px}
@@ -312,9 +313,11 @@ body.stats #findbar{right:calc(var(--e) + var(--sr) + var(--dr) + 284px)}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);padding:20px;width:400px;max-width:calc(100vw - 24px)}
 dialog::backdrop{background:rgba(0,0,0,.4)}
 dialog h2{font-size:19px;margin:0 0 10px}dialog p{margin:0;color:var(--mut)}
-#cheatp{right:calc(var(--e) + var(--sr));width:min(520px,calc(100% - 28px));z-index:30}
-#cheatBody{overflow:auto;padding:0 14px 14px;scrollbar-width:thin}
-#cheatp h3{font-size:14px;margin:18px 0 4px}
+#cheatp{width:min(1020px,calc(100vw - 32px));max-height:min(760px,calc(100dvh - 32px));padding:0;overflow:hidden}#cheatp[open]{display:flex;flex-direction:column}
+#cheatp .ph{padding-left:20px}
+#cheatBody{overflow:auto;padding:0 20px 20px;scrollbar-width:thin;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 36px;align-items:start}
+.cheatx{grid-column:1/-1}
+#cheatp h3{font-size:15px;margin:14px 0 4px}table.cheat.k td:first-child{width:44%}
 table.cheat{width:100%;border-collapse:collapse;font-size:14px}
 table.cheat th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}
 table.cheat td{padding:8px 6px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -340,10 +343,12 @@ kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding
 body.v #pos{display:none}
 @media(max-width:1100px){#saved:not(.warn){display:none}#pos .l{display:none}#pos .s{display:inline}}
 @media(max-width:850px){
-  .om{display:flex}#tools .om{display:inline-flex}.od{display:none!important}
+  #menuPop hr.om{display:block}.om{display:flex}.od{display:none!important}
+  #tools .oh{display:none}#tools .ov{display:block}#tools .b{min-width:40px;padding:0}#tools .sep{margin:0 2px}
+  @media(max-width:380px){#tools .b{min-width:39px}#tools .sep{margin:0 1px}}
   #top{display:flex;justify-content:space-between;gap:6px;left:calc(8px + var(--sl));right:calc(8px + var(--sr));top:calc(8px + var(--st))}
   #tl #name,#tl #saved:not(.warn){display:none}
-  #viewSeg button{padding:0 11px;font-size:14px}
+  #viewSeg button{padding:0 clamp(7px,2.8vw,11px);font-size:14px}
   body{--wt:calc(66px + var(--st))}#work{padding-top:var(--wt)}
   #hist{display:none}
   body[data-mtab=editor] #rPane,body[data-mtab=view] #edPane{display:none}
@@ -359,10 +364,11 @@ body.v #pos{display:none}
   .side{top:calc(66px + var(--st));max-height:calc(100% - 78px - var(--st))}
   #outline{left:8px;right:8px;width:auto;z-index:24}
   #statsPanel{right:8px;left:8px;width:auto;z-index:24}
-  #cheatp{right:8px;left:8px;width:auto}
+  #cheatp{width:calc(100vw - 16px);max-width:none;max-height:calc(100dvh - 16px)}#cheatBody{display:block;padding:0 14px 14px}#cheatp .ph{padding-left:14px}
+  .cheatx{flex-direction:column;align-items:flex-start}table.cheat{table-layout:fixed}table.cheat:not(.k) td:first-child,table.cheat th:first-child{width:23%}table.cheat th:nth-child(2){width:40%}table.cheat .md ul,table.cheat .md ol{padding-left:1.3em}
   #findbar,body.stats #findbar{left:8px;right:8px;width:auto;top:calc(66px + var(--st))}
   input[type=number],input[type=text],input[type=search],select,#name{font-size:16px}
-  #menuPop>.mi small{display:none}
+  #menuPop [data-m] small{display:none}
   #toast{bottom:calc(110px + var(--sb))}
 }
 @media(max-width:380px){#viewSeg button{padding:0 7px}}
@@ -387,7 +393,7 @@ body.v #pos{display:none}
 <style id="printcss"></style>
 </head>
 <body data-view="preview" data-mtab="view" data-tb="bottom">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 4.5L4 9l4.500 4.500M4 9h10a5.500 5.500 0 010 11h-3"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M15.500 4.500L20 9l-4.500 4.500M20 9H10a5.500 5.500 0 000 11h3"/></symbol><symbol id="i-exp" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8L12 3.500 16.500 8M5 14v6h14v-6"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-ol" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 4.500l1.500-.7V9M4 14.500c2-1.500 3 .5 0 4.500h3"/></symbol><symbol id="i-ul" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M5.500 5h13a2 2 0 012 2v10a2 2 0 01-2 2h-13a2 2 0 01-2-2V7a2 2 0 012-2M9.500 5v14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4.500a6.500 6.500 0 110 13 6.500 6.500 0 010-13M20 20l-4.300-4.300"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><path d="M7 4h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM3.500 10h17M3.500 14.500h17M9.500 5v14"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 7h4v4c0 3-1.500 5-4 6M14 7h4v4c0 3-1.500 5-4 6"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/></symbol><symbol id="i-block" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM9.500 10l-2 2 2 2M14.500 10l2 2-2 2"/></symbol><symbol id="i-brk" viewBox="0 0 24 24"><path d="M6 3v5h12V3M6 21v-5h12v5M3 12h3M9.500 12h1.500M13.500 12h1.500M18 12h3"/></symbol><symbol id="i-strike" viewBox="0 0 24 24"><path d="M4 12h16M16.500 7.500C16 5.500 14 4.500 12 4.500c-2.500 0-4.500 1.300-4.500 3.500 0 1.500 1 2.500 2.500 3M7.500 16c.3 2.200 2.200 3.500 4.500 3.500 2.700 0 4.800-1.400 4.800-3.700 0-.6-.1-1.200-.4-1.800"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M3.500 19V5.500h6l2 2.500h9V19zM3.500 11.500h17"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></symbol><symbol id="i-view" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M12 3a9 9 0 110 18 9 9 0 010-18M9.500 9.500a2.500 2.500 0 114 2c-1 .7-1.500 1.200-1.500 2.300M12 16.800v.01"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.500a2.500 2.500 0 110 5 2.500 2.500 0 010-5"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.500H6.500v17h11V7zM14 3.500V7h3.500M9.500 12h5M9.500 16h5"/></symbol><symbol id="i-pack" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/></symbol><symbol id="i-unpack" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zM12 17.500v-6M9.500 13.500l2.500-2.500 2.500 2.500"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-cr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-cd" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-dup" viewBox="0 0 24 24"><path d="M8.500 8.500h12v12h-12zM15.500 8.500v-5h-12v12h5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 14h10l1-14M10 10.500v6M14 10.500v6"/></symbol><symbol id="i-para" viewBox="0 0 24 24"><path d="M11 20V4M16 20V4M19 4H9.500a4.500 4.500 0 000 9H11"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.500h10V9M7 17H4V9h16v8h-3M7 14h10v6.500H7z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 4.5L4 9l4.500 4.500M4 9h10a5.500 5.500 0 010 11h-3"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M15.500 4.500L20 9l-4.500 4.500M20 9H10a5.500 5.500 0 000 11h3"/></symbol><symbol id="i-exp" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8L12 3.500 16.500 8M5 14v6h14v-6"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-ol" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 4.500l1.500-.7V9M4 14.500c2-1.500 3 .5 0 4.500h3"/></symbol><symbol id="i-ul" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M5.500 5h13a2 2 0 012 2v10a2 2 0 01-2 2h-13a2 2 0 01-2-2V7a2 2 0 012-2M9.500 5v14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4.500a6.500 6.500 0 110 13 6.500 6.500 0 010-13M20 20l-4.300-4.300"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><path d="M7 4h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM3.500 10h17M3.500 14.500h17M9.500 5v14"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 7h4v4c0 3-1.500 5-4 6M14 7h4v4c0 3-1.500 5-4 6"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/></symbol><symbol id="i-block" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM9.500 10l-2 2 2 2M14.500 10l2 2-2 2"/></symbol><symbol id="i-brk" viewBox="0 0 24 24"><path d="M6 3v5h12V3M6 21v-5h12v5M3 12h3M9.500 12h1.500M13.500 12h1.500M18 12h3"/></symbol><symbol id="i-strike" viewBox="0 0 24 24"><path d="M4 12h16M16.500 7.500C16 5.500 14 4.500 12 4.500c-2.500 0-4.500 1.300-4.500 3.500 0 1.500 1 2.500 2.500 3M7.500 16c.3 2.200 2.200 3.500 4.500 3.500 2.700 0 4.800-1.400 4.800-3.700 0-.6-.1-1.200-.4-1.800"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M3.500 19V5.500h6l2 2.500h9V19zM3.500 11.500h17"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></symbol><symbol id="i-view" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M12 3a9 9 0 110 18 9 9 0 010-18M9.500 9.500a2.500 2.500 0 114 2c-1 .7-1.500 1.200-1.500 2.300M12 16.800v.01"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.500a2.500 2.500 0 110 5 2.500 2.500 0 010-5"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.500H6.500v17h11V7zM14 3.500V7h3.500M9.500 12h5M9.500 16h5"/></symbol><symbol id="i-pack" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/></symbol><symbol id="i-unpack" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zM12 17.500v-6M9.500 13.500l2.500-2.500 2.500 2.500"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-cr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-cd" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-dup" viewBox="0 0 24 24"><path d="M8.500 8.500h12v12h-12zM15.500 8.500v-5h-12v12h5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 14h10l1-14M10 10.500v6M14 10.500v6"/></symbol><symbol id="i-para" viewBox="0 0 24 24"><path d="M11 20V4M16 20V4M19 4H9.500a4.500 4.500 0 000 9H11"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.500h10V9M7 17H4V9h16v8h-3M7 14h10v6.500H7z"/></symbol></svg>
 <main id="work">
   <div class="split" id="split">
     <section class="pane" id="edPane" aria-label="Mode Markdown"><div class="edwrap" id="edwrap">
@@ -401,15 +407,14 @@ body.v #pos{display:none}
 </main>
 
 <header id="top">
-  <div class="bar" id="tl"><button type="button" class="b" id="menuBtn" aria-expanded="false" aria-label="Menu" title="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button type="button" class="b" id="toggleOutline" aria-pressed="false" aria-label="Kerangka judul" title="Kerangka judul (Alt+K)"><svg class="i" aria-hidden="true"><use href="#i-panel"/></svg></button><input id="name" maxlength="80" spellcheck="false" autocomplete="off" placeholder="Catatan tanpa judul" aria-label="Nama catatan"><span id="saved" role="status"></span></div>
+  <div class="bar" id="tl"><button type="button" class="b" id="menuBtn" aria-expanded="false" aria-label="Menu" title="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button type="button" class="b od" id="toggleOutline" aria-pressed="false" aria-label="Kerangka judul" title="Kerangka judul (Alt+K)"><svg class="i" aria-hidden="true"><use href="#i-panel"/></svg></button><input id="name" maxlength="80" spellcheck="false" autocomplete="off" placeholder="Catatan tanpa judul" aria-label="Nama catatan"><span id="saved" role="status"></span></div>
   <div class="bar" id="viewSeg" role="group" aria-label="Mode mengetik"><button type="button" data-view="preview" title="Mengetik langsung di hasil jadi (Alt+M)">Dokumen</button><button type="button" data-view="edit" title="Mengetik dengan sintaks Markdown (Alt+M)">Markdown</button></div>
-  <div class="bar" id="tr"><button type="button" class="b" id="findBtn" aria-pressed="false" aria-label="Cari dan ganti" title="Cari dan ganti (Ctrl+F)"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button" class="b od" id="dispBtn" aria-expanded="false" aria-label="Tampilan" title="Tampilan (Alt+T)"><span class="aa" aria-hidden="true">Aa</span></button><button type="button" class="b od" id="expBtn" aria-expanded="false" aria-label="Ekspor" title="Ekspor"><svg class="i" aria-hidden="true"><use href="#i-exp"/></svg></button><button type="button" class="b od" id="fullBtn" aria-pressed="false" aria-label="Layar penuh" title="Layar penuh"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg></button></div>
+  <div class="bar" id="tr"><button type="button" class="b om" data-act="undo" aria-label="Urungkan" title="Urungkan"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button><button type="button" class="b om" data-act="redo" aria-label="Ulangi" title="Ulangi"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg></button><button type="button" class="b od" id="findBtn" aria-pressed="false" aria-label="Cari dan ganti" title="Cari (Ctrl+F), ganti (Ctrl+H)"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button" class="b od" id="dispBtn" aria-expanded="false" aria-label="Tampilan" title="Tampilan (Alt+T)"><span class="aa" aria-hidden="true">Aa</span></button><button type="button" class="b od" id="expBtn" aria-expanded="false" aria-label="Ekspor" title="Ekspor"><svg class="i" aria-hidden="true"><use href="#i-exp"/></svg></button><button type="button" class="b od" id="fullBtn" aria-pressed="false" aria-label="Layar penuh" title="Layar penuh"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg></button></div>
 </header>
 <div class="bar" id="hist"><button type="button" class="b" data-act="undo" aria-label="Urungkan" title="Urungkan (Ctrl+Z)"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button><button type="button" class="b" data-act="redo" aria-label="Ulangi" title="Ulangi (Ctrl+Y)"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg></button></div>
-<div class="bar" id="count"><span id="pos"></span><button type="button" class="b" id="wc" aria-pressed="false"><span id="wcT"></span><span class="mini" id="tgMini" hidden><i></i></span></button></div>
+<div class="bar" id="count"><span id="pos"></span><button type="button" class="b" id="wc" aria-pressed="false"><span id="wcT"></span></button></div>
 
 <div class="bar" id="tools" role="toolbar" aria-label="Alat format">
-  <button type="button" class="b om" data-act="undo" aria-label="Urungkan" title="Urungkan"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button><button type="button" class="b om" data-act="redo" aria-label="Ulangi" title="Ulangi"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg></button><span class="sep om"></span>
   <button type="button" class="b w" id="paraBtn" aria-expanded="false" aria-label="Gaya teks" title="Gaya teks"><span class="ov"><svg class="i" aria-hidden="true"><use href="#i-para"/></svg></span><span class="oh" id="paraLab">Paragraf</span><span class="oh"><svg class="i c" aria-hidden="true"><use href="#i-cd"/></svg></span></button><span class="sep"></span>
   <button type="button" class="b" data-act="bold" aria-label="Tebal" title="Tebal (Ctrl+B)"><b>B</b></button><button type="button" class="b" data-act="italic" aria-label="Miring" title="Miring (Ctrl+I)"><i class="it">I</i></button><button type="button" class="b" data-act="link" aria-label="Tautan" title="Tautan (Ctrl+K)"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></button><span class="sep"></span>
   <button type="button" class="b" data-act="ul" aria-label="Daftar berbutir" title="Daftar berbutir"><svg class="i" aria-hidden="true"><use href="#i-ul"/></svg></button><button type="button" class="b" data-act="ol" aria-label="Daftar bernomor" title="Daftar bernomor"><svg class="i" aria-hidden="true"><use href="#i-ol"/></svg></button><button type="button" class="b" data-act="task" aria-label="Daftar tugas" title="Daftar tugas"><svg class="i" aria-hidden="true"><use href="#i-task"/></svg></button><span class="sep"></span>
@@ -424,9 +429,7 @@ body.v #pos{display:none}
     <div class="hero"><b id="sWords">0</b><span>kata</span></div>
     <div class="selbanner" id="selBanner" hidden><span id="selBannerT"></span><button type="button" id="selClear">Analisis seluruh catatan</button></div>
     <details id="dCount"><summary><span class="t">Hitungan</span><span class="cnt" id="cSum"></span><svg class="i c" aria-hidden="true"><use href="#i-cr"/></svg></summary><div><div class="kv"><span>Karakter</span><b id="sChars">0</b></div><div class="kv"><span>Karakter tanpa spasi</span><b id="sCharsNs">0</b></div><div class="kv"><span>Kalimat</span><b id="sSent">0</b></div><div class="kv"><span>Paragraf</span><b id="sPara">0</b></div><div class="kv"><span>Kata unik</span><b id="sUniq">0</b></div><div class="fr"><label class="lab" for="srcSel">Hitung dari<span class="info" tabindex="0" role="button" aria-label="Keterangan sumber hitungan" data-tip="Teks tampilan: hasil jadi tanpa simbol Markdown, sehingga tanda # atau ** tidak dihitung. Teks sumber: isi Markdown apa adanya. Pilihan ini juga dipakai untuk jumlah kata di sudut layar.">i</span></label><select id="srcSel"><option value="view">Tampilan</option><option value="source">Sumber</option></select></div></div></details>
-    <details id="dTarget"><summary><span class="t">Target kata</span><span class="cnt" id="tgSum"></span><svg class="i c" aria-hidden="true"><use href="#i-cr"/></svg></summary><div><div class="fr"><label class="lab" for="target">Jumlah kata<span class="info" tabindex="0" role="button" aria-label="Keterangan target kata" data-tip="Isi batas jumlah kata, misalnya 250 untuk abstrak. Kosongkan atau isi 0 untuk mematikan.">i</span></label><input type="number" id="target" min="0" max="1000000" step="10" placeholder="0"></div><div class="prog" id="tgProg" hidden><i></i></div><p class="note" id="tgTxt"></p></div></details>
-    <details id="dRead"><summary><span class="t">Keterbacaan<span class="info" tabindex="0" role="button" aria-label="Keterangan keterbacaan" data-tip="Indeks seperti Flesch dikembangkan untuk bahasa Inggris dan belum tervalidasi baik untuk bahasa Indonesia. Karena itu, bagian ini memakai indikator langsung: panjang kalimat dan panjang kata.">i</span></span><span class="cnt" id="rSum"></span><svg class="i c" aria-hidden="true"><use href="#i-cr"/></svg></summary><div><div class="kv"><span>Waktu baca</span><b id="sRead">0</b></div><div class="kv"><span>Waktu bicara</span><b id="sSpeak">0</b></div><div class="kv"><span>Rata-rata kalimat</span><b id="sAvgS">0</b></div><div class="kv"><span>Rata-rata kata</span><b id="sAvgW">0</b></div><div class="kv"><span>Kalimat panjang</span><b id="sPctS">0</b></div><p class="note" id="sPctSs" style="margin:0 0 4px"></p><div class="kv"><span>Kata panjang<span class="info" tabindex="0" role="button" aria-label="Keterangan kata panjang" data-tip="Kata dengan 12 huruf atau lebih, misalnya kata berimbuhan ganda. Proporsi yang tinggi membuat teks terasa berat.">i</span></span><b id="sPctW">0</b></div><div class="kv"><span>Kata terpanjang</span><b id="sLong">0</b></div><div class="fr"><label class="lab" for="wpm">Kata per menit<span class="info" tabindex="0" role="button" aria-label="Keterangan kecepatan baca" data-tip="Kecepatan baca. Nilai bawaan 238 adalah perkiraan umum untuk membaca senyap teks nonfiksi. Waktu bicara memakai 150 kata per menit.">i</span></label><input type="number" id="wpm" min="50" max="1000" step="1" value="238"></div></div></details>
-    <details id="dLong"><summary><span class="t">Kalimat panjang</span><span class="cnt" id="longSum"></span><svg class="i c" aria-hidden="true"><use href="#i-cr"/></svg></summary><div><div class="fr"><label class="lab" for="longT">Batas kata<span class="info" tabindex="0" role="button" aria-label="Keterangan pemisahan kalimat" data-tip="Klik kalimat untuk menuju posisinya di naskah. Kalimat dipisah pada tanda titik, tanya, dan seru. Singkatan umum seperti drh., dll., et al., dan gelar seperti M.Sc. tidak dianggap akhir kalimat. Pemisahan ini berbasis aturan, jadi sesekali bisa meleset.">i</span></label><input type="number" id="longT" min="5" max="200" step="1"></div><label class="fr"><span class="lab">Sorot di naskah</span><input type="checkbox" id="longHL"></label><ul class="list" id="longList"></ul></div></details>
+    <details id="dRead"><summary><span class="t">Keterbacaan<span class="info" tabindex="0" role="button" aria-label="Keterangan keterbacaan" data-tip="Indeks seperti Flesch dikembangkan untuk bahasa Inggris dan belum tervalidasi baik untuk bahasa Indonesia. Karena itu, bagian ini memakai indikator langsung: panjang kalimat dan panjang kata.">i</span></span><span class="cnt" id="rSum"></span><svg class="i c" aria-hidden="true"><use href="#i-cr"/></svg></summary><div><div class="kv"><span>Waktu baca</span><b id="sRead">0</b></div><div class="kv"><span>Waktu bicara</span><b id="sSpeak">0</b></div><div class="kv"><span>Rata-rata kalimat</span><b id="sAvgS">0</b></div><div class="kv"><span>Rata-rata kata</span><b id="sAvgW">0</b></div><div class="kv"><span>Kata panjang<span class="info" tabindex="0" role="button" aria-label="Keterangan kata panjang" data-tip="Kata dengan 12 huruf atau lebih, misalnya kata berimbuhan ganda. Proporsi yang tinggi membuat teks terasa berat.">i</span></span><b id="sPctW">0</b></div><div class="kv"><span>Kata terpanjang</span><b id="sLong">0</b></div><div class="fr"><label class="lab" for="wpm">Kata per menit<span class="info" tabindex="0" role="button" aria-label="Keterangan kecepatan baca" data-tip="Kecepatan baca. Nilai bawaan 238 adalah perkiraan umum untuk membaca senyap teks nonfiksi. Waktu bicara memakai 150 kata per menit.">i</span></label><input type="number" id="wpm" min="50" max="1000" step="1" value="238"></div><h4 class="sub">Kalimat panjang<b id="sPctS"></b></h4><div class="fr"><label class="lab" for="longT">Batas kata<span class="info" tabindex="0" role="button" aria-label="Keterangan pemisahan kalimat" data-tip="Klik kalimat untuk menuju posisinya di naskah. Kalimat dipisah pada tanda titik, tanya, dan seru. Singkatan umum seperti drh., dll., et al., dan gelar seperti M.Sc. tidak dianggap akhir kalimat. Pemisahan ini berbasis aturan, jadi sesekali bisa meleset.">i</span></label><input type="number" id="longT" min="5" max="200" step="1"></div><label class="fr"><span class="lab">Sorot di naskah</span><input type="checkbox" id="longHL"></label><ul class="list" id="longList"></ul></div></details>
     <details id="dSec"><summary><span class="t">Per bagian<span class="info" tabindex="0" role="button" aria-label="Keterangan per bagian" data-tip="Berdasarkan judul 1 dan judul 2. Klik untuk menuju bagian itu.">i</span></span><span class="cnt" id="secSum"></span><svg class="i c" aria-hidden="true"><use href="#i-cr"/></svg></summary><div><ul class="list" id="secList"></ul></div></details>
     <details id="dFreq"><summary><span class="t">Kata tersering<span class="info" tabindex="0" role="button" aria-label="Keterangan kata tersering" data-tip="Klik kata untuk menyorot semua kemunculannya di naskah. Kata penghubung bahasa Indonesia dan Inggris seperti yang, dan, di, the, dan of dikeluarkan. Angka dan kata satu huruf juga dilewati.">i</span></span><span class="cnt" id="freqSum"></span><svg class="i c" aria-hidden="true"><use href="#i-cr"/></svg></summary><div><ul class="list" id="freq"></ul></div></details>
     <details id="dAdv"><summary><span class="t">Lanjutan</span><span class="cnt"></span><svg class="i c" aria-hidden="true"><use href="#i-cr"/></svg></summary><div><div class="kv"><span>Baris</span><b id="sLines">0</b></div><div class="kv"><span>Byte (UTF-8)</span><b id="sBytes">0</b></div></div></details>
@@ -440,11 +443,18 @@ body.v #pos{display:none}
 
 <div class="card pop" id="menuPop" role="dialog" aria-label="Menu" hidden>
     <input type="text" class="om" id="nameM" maxlength="80" placeholder="Catatan tanpa judul" aria-label="Nama catatan" style="width:100%;height:44px;margin:0 0 4px;font-weight:600">
+    <div class="pg" data-p="main">
     <button type="button" class="mi" data-m="new"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Catatan baru</span></button>
-    <hr><h3>Catatan saya<span class="info" tabindex="0" role="button" aria-label="Keterangan penyimpanan" data-tip="Semua catatan disimpan otomatis di peramban ini dan tidak ada teks yang diunggah. Catatan hilang bila data peramban dihapus, jadi buat cadangan secara berkala.">i</span></h3>
+    <hr><h3>Catatan saya<span class="info" tabindex="0" role="button" aria-label="Keterangan penyimpanan" data-tip="Semua catatan disimpan otomatis di peramban ini dan tidak ada teks yang diunggah. Catatan hilang bila data peramban dihapus, jadi atur folder cadangan atau unduh cadangan secara berkala lewat menu ini.">i</span></h3>
     <input type="search" id="nq" placeholder="Cari catatan" aria-label="Cari catatan" hidden><div id="notes"></div>
-    <hr><button type="button" class="mi" data-m="open"><svg class="i" aria-hidden="true"><use href="#i-open"/></svg><span>Buka berkas…</span></button><button type="button" class="mi" data-m="save" id="saveMi"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Simpan berkas</span><small>Ctrl+S</small></button><button type="button" class="mi om" data-m="exp"><svg class="i" aria-hidden="true"><use href="#i-exp"/></svg><span>Ekspor…</span></button><button type="button" class="mi" data-m="backup"><svg class="i" aria-hidden="true"><use href="#i-pack"/></svg><span>Cadangkan semua catatan</span></button><button type="button" class="mi" data-m="restore"><svg class="i" aria-hidden="true"><use href="#i-unpack"/></svg><span>Pulihkan cadangan…</span></button>
-    <hr><button type="button" class="mi om" data-m="disp"><svg class="i" aria-hidden="true"><use href="#i-view"/></svg><span>Tampilan</span></button><button type="button" class="mi om" data-m="full" id="fullMi"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg><span>Layar penuh</span></button><button type="button" class="mi" data-m="focus"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>Sembunyikan alat</span><small>Alt+A</small></button><button type="button" class="mi" data-m="cheat"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span>Contekan dan pintasan</span><small>Alt+/</small></button>
+    <button type="button" class="mi" data-pg="trash" id="trashMi"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span>Baru dihapus</span><small></small></button>
+    <hr class="om"><button type="button" class="mi om" data-m="find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Cari dan ganti</span></button><button type="button" class="mi om" data-m="outline"><svg class="i" aria-hidden="true"><use href="#i-panel"/></svg><span>Kerangka judul</span></button><button type="button" class="mi om" data-m="disp"><svg class="i" aria-hidden="true"><use href="#i-view"/></svg><span>Tampilan</span></button>
+    <hr><button type="button" class="mi" data-m="open"><svg class="i" aria-hidden="true"><use href="#i-open"/></svg><span>Buka berkas…</span></button><button type="button" class="mi" data-m="save" id="saveMi"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Simpan berkas</span><small>Ctrl+S</small></button><button type="button" class="mi om" data-m="exp"><svg class="i" aria-hidden="true"><use href="#i-exp"/></svg><span>Ekspor…</span></button>
+    <hr><button type="button" class="mi" data-pg="folder" id="folderMi"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span>Folder cadangan…</span><small></small></button><button type="button" class="mi" data-m="backup"><svg class="i" aria-hidden="true"><use href="#i-pack"/></svg><span>Unduh cadangan</span></button><button type="button" class="mi" data-m="restore"><svg class="i" aria-hidden="true"><use href="#i-unpack"/></svg><span>Pulihkan cadangan…</span></button>
+    <hr><button type="button" class="mi om" data-m="full" id="fullMi"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg><span>Layar penuh</span></button><button type="button" class="mi" data-m="focus"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>Sembunyikan alat</span><small>Alt+A</small></button><button type="button" class="mi" data-m="cheat"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span>Contekan dan pintasan</span><small>Alt+/</small></button>
+    </div>
+    <div class="pg" data-p="trash" hidden><button type="button" class="mi pgh" data-pg="main" aria-label="Kembali dari Baru dihapus"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span>Baru dihapus</span></button><hr><p>Catatan di sini dihapus permanen setelah 30 hari.</p><div id="trash"></div><div class="act pga"><button type="button" class="sec" id="trashAll">Hapus semua sekarang</button></div></div>
+    <div class="pg" data-p="folder" hidden><button type="button" class="mi pgh" data-pg="main" aria-label="Kembali dari Folder cadangan"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span>Folder cadangan</span></button><hr><p id="fdT"></p><p id="fdS" role="status"></p><div class="act pga"><button type="button" class="sec" id="fdOff">Lepas</button><button type="button" class="pri" id="fdPick">Pilih folder…</button></div></div>
 </div>
 <div class="card pop" id="dispPop" role="dialog" aria-label="Tampilan" hidden>
     <h3>Warna</h3><div class="seg" id="themeSeg" role="group" aria-label="Warna"><button type="button" data-v="putih"><i style="background:#fff"></i>Putih</button><button type="button" data-v="terang"><i style="background:#f3f3f3"></i>Terang</button><button type="button" data-v="gelap"><i style="background:#161616"></i>Gelap</button><button type="button" data-v="hitam"><i style="background:#000"></i>Hitam</button></div>
@@ -465,12 +475,12 @@ body.v #pos{display:none}
 
 <div class="card" id="conflict" role="alert" hidden><span>Catatan ini juga diubah di tab lain. Pilih versi yang dipakai.</span><div class="act"><button type="button" class="sec" id="cfLoad">Muat versi tab lain</button><button type="button" class="pri" id="cfKeep">Pakai versi ini</button></div></div>
 <div class="bar" id="unfocus" hidden><button type="button" class="b" id="unfocusBtn" aria-label="Tampilkan alat" title="Tampilkan alat (Alt+A atau Esc)"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
-<div class="card side" id="cheatp" hidden role="dialog" aria-label="Contekan dan pintasan"><div class="ph"><span>Contekan dan pintasan</span><button type="button" class="b" id="cheatClose" aria-label="Tutup contekan" title="Tutup contekan"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div id="cheatBody"></div></div>
+<dialog id="cheatp" aria-label="Contekan dan pintasan"><div class="ph"><span>Contekan dan pintasan</span><button type="button" class="b" id="cheatClose" aria-label="Tutup contekan" title="Tutup contekan"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div id="cheatBody"></div></dialog>
 <div id="tipbox" hidden role="tooltip"></div>
 <div id="toast" hidden role="status"><span id="toastm"></span><button type="button" id="toastu">Urungkan</button><button type="button" id="toastx" aria-label="Tutup pesan">✕</button></div>
 <div class="card" id="remind" role="status" hidden><p id="remindT"></p><div class="act"><button type="button" class="sec" id="remindNo">Nanti</button><button type="button" class="pri" id="remindOk">Cadangkan</button></div></div>
 <input type="file" id="fileB" accept=".json,application/json" hidden>
-<input type="file" id="file" accept=".md,.markdown,.txt,.json,text/plain,text/markdown,application/json" hidden>
+<input type="file" id="file" multiple accept=".md,.markdown,.txt,.json,text/plain,text/markdown,application/json" hidden>
 
 <script>
 (function(){
@@ -486,7 +496,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* ---------- Penyimpanan ----------
    Tiap catatan punya kunci sendiri di penyimpanan peramban; pengaturan disimpan terpisah.
    Sambungan ke berkas di komputer (Chrome dan Edge) disimpan di IndexedDB. */
-const defaults={theme:null,font:"inter",pt:12,pw:"860",pdf:{},view:"preview",stats:false,tb:"bottom",tbShow:true,mtab:"view",remote:false,srcMode:"view",wpm:238,outline:false,edpt:10,lnum:false,target:0,longT:25,longHL:false,det:{dCount:1},last:null};
+const defaults={theme:null,font:"inter",pt:12,pw:"860",pdf:{},view:"preview",stats:false,tb:"bottom",tbShow:true,mtab:"view",remote:false,srcMode:"view",wpm:238,outline:false,edpt:10,lnum:false,longT:25,longHL:false,det:{dCount:1},last:null};
 let S=Object.assign({},defaults);
 const lsGet=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 const jget=k=>{ try{ return JSON.parse(lsGet(k)); }catch(e){ return null; } };
@@ -506,14 +516,19 @@ function put(k,v){
 const save=()=>put(KEY,JSON.stringify(S));
 function setSaveState(t){
   const el=$("saved");
-  if(!saveOK){ el.textContent="Gagal menyimpan"; el.className="warn"; el.title="Penyimpanan peramban penuh atau dinonaktifkan, misalnya di mode privat. Unduh .md agar tulisan tidak hilang."; return; }
+  if(!saveOK){ el.textContent="Gagal menyimpan"; el.className="warn"; el.title="Penyimpanan peramban penuh atau dinonaktifkan, misalnya di mode privat. Kosongkan Baru dihapus bila penuh. Unduh .md agar tulisan tidak hilang."; return; }
   const at=savedAt?"Tersimpan di peramban pukul "+savedAt+".":"Tersimpan di peramban.", d=t||!M.stored?null:fileOld();
-  el.className=d?"stale":""; el.textContent=t||(!M.stored?"":d?"Berkas .md belum diperbarui":d===false?"Tersimpan di berkas .md":"Tersimpan di peramban");
+  el.className=d?"stale":""; el.textContent=t||(!M.stored?"":d?"Berkas .md belum diperbarui":d===false?"Tersimpan di berkas .md":inFolder()?"Tersimpan di peramban dan folder":"Tersimpan di peramban");
   el.title=!M.stored?"":d?at+" "+fh.h.name+" di komputer masih versi lama. Tekan Ctrl+S untuk memperbaruinya.":d===false?at+" "+fh.h.name+" di komputer juga sudah sama.":at+(fh?"":" Tekan Ctrl+S untuk menyimpan berkas .md di komputer.");
 }
 function readNote(id){ const r=jget(NKEY+id); return r&&typeof r.t==="string"?{id,name:String(r.n||"").slice(0,80),t:r.t,upd:+r.u||0,born:+r.b||0,title:String(r.h||"")}:null; }
 function allNotes(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith(NKEY)){ const n=readNote(k.slice(NKEY.length)); if(n) out.push(n); } } }catch(e){} return out.sort((a,b)=>b.upd-a.upd); }
-const writeNote=n=>put(NKEY+n.id,JSON.stringify({n:n.name,h:n.title,u:n.upd,b:n.born,t:n.t}));
+const writeNote=n=>{ const r=put(NKEY+n.id,JSON.stringify({n:n.name,h:n.title,u:n.upd,b:n.born,t:n.t})); if(r) folderSoon(); return r; };
+/* Catatan yang dihapus disimpan 30 hari di kunci terpisah */
+const XKEY="nulis.x.", KEEP=30*864e5;
+function trashed(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith(XKEY)){ const r=jget(k); if(r&&typeof r.t==="string") out.push({id:k.slice(XKEY.length),name:String(r.n||""),title:String(r.h||""),upd:+r.u||0,born:+r.b||0,t:r.t,del:+r.d||0}); } } }catch(e){} return out.sort((a,b)=>b.del-a.del); }
+function dropTrash(id){ try{ localStorage.removeItem(XKEY+id); }catch(e){} HM.delete(id); if(lsGet(NKEY+id)===null){ const p=jget(PKEY); if(p&&p[id]){ delete p[id]; put(PKEY,JSON.stringify(p)); } const f=folderMap(); if(f[id]){ delete f[id]; put(FKEY,JSON.stringify(f)); } } }
+function untrash(id){ const n=trashed().find(x=>x.id===id); if(!n) return null; const to=lsGet(NKEY+id)===null?id:uid(); try{ localStorage.removeItem(XKEY+id); }catch(e){} if(!writeNote(Object.assign({},n,{id:to}))){ put(XKEY+id,JSON.stringify({n:n.name,h:n.title,u:n.upd,b:n.born,t:n.t,d:n.del})); return null; } return to; }
 const autoTitle=()=>{ const t=docTitle(); if(t) return t; const b=parseDoc(src.value).B[0]; return b?info(b.c).text.split("\n")[0].slice(0,60):""; };
 const noteName=()=>M.name||autoTitle();
 function saveText(){
@@ -522,8 +537,8 @@ function saveText(){
   M.upd=Date.now(); if(writeNote({id:M.id,name:M.name,title:autoTitle(),upd:M.upd,born:M.born,t:T})){ M.stored=true; savedAt=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}); setSaveState(); if(S.last!==M.id){ S.last=M.id; save(); } }
 }
 function flush(){ if(T!==src.value) saveText(); }
-addEventListener("pagehide",flush);
-document.addEventListener("visibilitychange",()=>{ if(document.hidden) flush(); });
+addEventListener("pagehide",()=>{ flush(); savePos(); });
+document.addEventListener("visibilitychange",()=>{ if(document.hidden){ flush(); savePos(); folderSync(); } });
 let otherText=null, edited=false;
 addEventListener("storage",e=>{
   if(e.key!==NKEY+M.id||e.newValue===null) return; const n=readNote(M.id); if(!n) return;
@@ -538,12 +553,35 @@ function showName(){
 }
 /* Buka sebuah catatan di editor */
 function load(n){
-  flush(); clearTimeout(saveT); closeDlg(false);
+  flush(); clearTimeout(saveT); closeDlg(false); savePos(); keepHist();
   M={id:n.id,name:n.name||"",born:n.born||Date.now(),upd:n.upd||0,stored:!!n.stored}; src.value=T=n.t||""; savedAt=null;
-  Object.assign(hist,{cur:T,i:0,t:0,sel:null,kind:""}); hist.a.length=0; edited=false; otherText=null; $("conflict").hidden=true; lsFocus=null; selKey=""; picked=null; vi=-1; paint("kalimat-kini",[]);
+  const kh=HM.get(M.id), ok=kh&&kh.cur===T; Object.assign(hist,{cur:T,a:ok?kh.a:[],i:ok?kh.i:0,t:0,sel:null,kind:""}); edited=false; otherText=null; $("conflict").hidden=true; lsFocus=null; selKey=""; picked=null; vi=-1; paint("kalimat-kini",[]);
   fh=null; if(n.handle) bindFile(n.handle,n.mtime,src.value); else fhGet(M.id);
-  refreshEditor(); renderPreview(); updateStats(); src.setSelectionRange(0,0); src.scrollTop=0; scroller.scrollTop=0; showName(); setSaveState(); histUI(); updatePos();
+  refreshEditor(); renderPreview(); updateStats(); src.setSelectionRange(0,0); src.scrollTop=0; scroller.scrollTop=0; showName(); setSaveState(); histUI(); updatePos(); restorePos();
   if(M.stored){ try{ sessionStorage.setItem("nulis.id",M.id); }catch(e){} S.last=M.id; save(); }
+}
+/* Riwayat urungkan tiap catatan disimpan selama tab terbuka */
+const HM=new Map();
+function keepHist(){ HM.delete(M.id); if(hist.a.length) HM.set(M.id,{cur:hist.cur,a:hist.a,i:hist.i}); if(HM.size>30) HM.delete(HM.keys().next().value); }
+/* Posisi terakhir tiap catatan: baris teratas di layar dan letak kursor */
+const PKEY="nulis.pos"; let placeT=0, hold=false;
+function savePos(){
+  clearTimeout(placeT); if(!M.stored||hold) return; const v=isV(), all=jget(PKEY)||{}, old=all[M.id]||{}, p={m:v?"v":"m",l:1,d:0,k:old.k,c:old.m===(v?"v":"m")?old.c:null};
+  if(v){ if(!pvVisible()) return; const y=scroller.scrollTop; let b=null; for(const x of shown){ if(!x.el||!x.el.isConnected) continue; if(!b||elY(x.el)<=y) b=x; else break; } if(b){ p.l=b.line; p.d=Math.round(y-elY(b.el)); } const g=vGet(); if(g){ p.c=g.v[1]; p.k=vLine(); } }
+  else{ if(!edVisible()) return; const m=metrics(), y=src.scrollTop; let i=0; while(i+1<m.lines.length&&m.tops[i+1]<=y) i++; p.l=i+1; p.d=Math.round(y-m.tops[i]); p.c=src.selectionEnd; p.k=lineIdxOf(p.c)+1; }
+  all[M.id]=p; const j=JSON.stringify(all); if(j!==lsGet(PKEY)) put(PKEY,j);
+}
+function placeSoon(){ clearTimeout(placeT); placeT=setTimeout(savePos,500); }
+function restorePos(){
+  const p=(jget(PKEY)||{})[M.id]; if(!p||!src.value) return; const f=fine.matches, line=p.k||p.l;
+  if(isV()){
+    if(!pvVisible()) return; let b=null; for(const x of shown){ if(x.el&&x.line<=p.l) b=x; else if(b) break; }
+    if(f){ if(p.m==="v"&&p.c) vSet([p.c,p.c]); else caretToLine(line); }
+    if(b) setScroll(scroller,elY(b.el)+p.d);
+  }else{
+    if(!edVisible()) return; const m=metrics(), i=clamp(p.l-1,0,m.lines.length-1), c=p.m==="m"&&p.c!==null?Math.min(p.c,src.value.length):posOfLine(line-1);
+    src.setSelectionRange(c,c); if(f) src.focus({preventScroll:true}); setScroll(src,m.tops[i]+p.d);
+  }
 }
 const focusEd=()=>{ if(isV()) caretStart(pv.firstChild); else src.focus({preventScroll:true}); };
 function openNote(id){ const n=readNote(id); if(n) load(Object.assign(n,{stored:true})); }
@@ -551,9 +589,11 @@ function openNote(id){ const n=readNote(id); if(n) load(Object.assign(n,{stored:
 function addNote(o){ flush(); load(Object.assign({id:uid(),t:"",name:""},o)); if(src.value.trim()||M.name){ saveText(); try{ sessionStorage.setItem("nulis.id",M.id); }catch(e){} } }
 function delNote(id){
   const n=id===M.id?(flush(),readNote(id)):readNote(id); if(!n) return; const cur=id===M.id;
+  if(cur){ savePos(); keepHist(); }
   try{ localStorage.removeItem(NKEY+id); }catch(e){}
-  if(cur){ T=src.value; const x=allNotes()[0]; x?load(Object.assign(x,{stored:true})):load({id:uid(),t:""}); }
-  toast("“"+(n.name||n.title||"Catatan tanpa judul")+"” dihapus.",{label:"Urungkan",ms:10000,fn:()=>{ writeNote(n); if(cur) openNote(id); }});
+  if(!put(XKEY+id,JSON.stringify({n:n.name,h:n.title,u:n.upd,b:n.born,t:n.t,d:Date.now()}))){ writeNote(n); return; }
+  if(cur){ T=src.value; M={id:uid(),name:"",born:Date.now(),upd:0,stored:false}; const x=allNotes()[0]; x?load(Object.assign(x,{stored:true})):load({id:uid(),t:""}); }
+  toast("“"+(n.name||n.title||"Catatan tanpa judul")+"” dihapus. Tersimpan 30 hari di Baru dihapus.",{label:"Urungkan",ms:10000,fn:()=>{ const to=untrash(id); if(cur&&to) openNote(to); if(!$("menuPop").hidden) listNotes(); }});
 }
 function renameNote(v){ M.name=v.trim().slice(0,80); if(M.name===autoTitle()) M.name=""; saveText(); showName(); }
 for(const x of [$("name"),$("nameM")]){ x.addEventListener("change",()=>renameNote(x.value)); x.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); x.blur(); if(x.id==="name") focusEd(); else closePops(); } else if(e.key==="Escape"){ e.stopPropagation(); x.value=noteName(); x.blur(); if(x.id==="nameM") closePops(); } }); }
@@ -563,18 +603,83 @@ const BKEY="nulis.cadangan", DAY=864e5;
 const bkGet=()=>jget(BKEY)||{};
 function bkSet(o){ put(BKEY,JSON.stringify(Object.assign(bkGet(),o))); }
 function bkCheck(){
+  if(ask4!=="cadangan") return; if(fd&&fd.ok&&!fd.err){ $("remind").hidden=true; return; }
   const a=allNotes(), k=bkGet(); if(!a.length) return;
   const from=k.last||Math.min(...a.map(n=>n.born||n.upd||Date.now())), days=Math.floor((Date.now()-from)/DAY), n=a.filter(x=>x.upd>(k.last||0)).length;
   const due=n>0&&days>=14&&Date.now()-(k.no||0)>=3*DAY; $("remind").hidden=!due;
   if(due) $("remindT").textContent=(k.last?"Cadangan terakhir dibuat "+days+" hari lalu.":"Catatan belum pernah dicadangkan.")+" Ada "+n+" catatan yang "+(k.last?"berubah sejak itu.":"tersimpan di peramban ini saja.");
 }
-$("remindNo").onclick=()=>{ bkSet({no:Date.now()}); $("remind").hidden=true; };
-$("remindOk").onclick=()=>backup();
+let ask4="cadangan"; /* kotak pengingat dipakai untuk cadangan dan untuk izin folder */
+const remindEnd=()=>{ ask4="cadangan"; $("remindOk").textContent="Cadangkan"; $("remind").hidden=true; };
+$("remindNo").onclick=()=>{ if(ask4==="cadangan") bkSet({no:Date.now()}); remindEnd(); };
+$("remindOk").onclick=()=>{ if(ask4==="izin"){ remindEnd(); folderAllow(); } else backup(); };
+/* ---------- Folder cadangan ----------
+   Salinan searah: setiap catatan ditulis sebagai .md ke folder pilihan. Berkas yang diubah
+   aplikasi lain tidak ditimpa, dan menghapus catatan tidak menghapus berkasnya. */
+const FKEY="nulis.folder"; let fd=null, fdT=0, fdBusy=false, fdMore=false; /* fd: {h: pegangan folder, ok: izin menulis, err, at} */
+const folderMap=()=>jget(FKEY)||{};
+const inFolder=()=>{ const r=fd&&fd.ok&&!fd.err&&folderMap()[M.id]; return !!r&&r.s===mark(src.value); };
+async function fdPut(h){ const d=await fdbOpen(), o=d.transaction("berkas","readwrite").objectStore("berkas"); h?o.put(h,"#folder"):o.delete("#folder"); }
+async function folderInit(){
+  if(!window.showDirectoryPicker){ $("folderMi").hidden=true; return; }
+  try{ const d=await fdbOpen(), h=await new Promise((ok,no)=>{ const r=d.transaction("berkas").objectStore("berkas").get("#folder"); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }); if(!h||fd) return;
+    fd={h,ok:await h.queryPermission({mode:"readwrite"})==="granted"}; fd.ok?folderSync():folderAsk(); folderUI(); }catch(e){}
+}
+function folderAsk(){ ask4="izin"; $("remindT").textContent="Peramban meminta izin ulang agar salinan catatan di folder “"+fd.h.name+"” terus diperbarui."; $("remindOk").textContent="Izinkan"; $("remind").hidden=false; }
+async function folderAllow(){ if(!fd) return; try{ fd.ok=await fd.h.requestPermission({mode:"readwrite"})==="granted"; }catch(e){ fd.ok=false; } fd.err=""; folderUI(); if(fd.ok){ if(ask4==="izin") remindEnd(); folderSync(true); } else toast("Izin folder belum diberikan."); }
+async function folderPick(){
+  let h; try{ h=await showDirectoryPicker({id:"nulis",mode:"readwrite"}); }catch(e){ if(e.name!=="AbortError") toast("Folder ini tidak bisa dipakai. Pilih folder lain."); return; }
+  if(fd&&await fd.h.isSameEntry(h)){ fd.h=h; fd.ok=true; fd.err=""; put(FKEY,"{ }"); folderSync(true); return; } /* folder yang sama diperiksa ulang seluruhnya */
+  const old=fd; while(fdBusy) await new Promise(r=>setTimeout(r,50));
+  fd={h,ok:true}; try{ await fdPut(h); }catch(e){} put(FKEY,"{}"); if(ask4==="izin") remindEnd(); folderUI();
+  if(await folderSync()) toast(old?"Folder diganti ke “"+h.name+"”. Berkas di folder lama tetap ada.":"Catatan disalin ke folder “"+h.name+"”.",{label:"Tutup",ms:6000,fn:()=>{}});
+}
+async function folderOff(){ const n=fd&&fd.h.name; fd=null; clearTimeout(fdT); try{ await fdPut(null); }catch(e){} put(FKEY,"{}"); if(ask4==="izin") remindEnd(); folderUI(); setSaveState(); if(n) toast("Folder “"+n+"” dilepas. Berkas di dalamnya tetap ada."); }
+function folderSoon(){ if(!fd||!fd.ok) return; clearTimeout(fdT); fdT=setTimeout(folderSync,2000); }
+const fdRead=async(d,n)=>{ try{ return mark(await (await (await d.getFileHandle(n)).getFile()).text()); }catch(e){ if(e.name==="NotFoundError"||e.name==="TypeMismatchError") return e.name==="NotFoundError"?null:"x"; throw e; } };
+async function folderRun(){
+  const me=fd, d=me.h, map=folderMap(); let bad=0, dirty=false;
+  for await(const _ of d.keys()) break; /* gagal di sini bila foldernya sudah dipindah atau dihapus */
+  for(const n of allNotes()){
+    if(!n.t.trim()) continue; const s=mark(n.t), base=safeName(n.name||n.title), r=map[n.id]; if(r&&r.s===s&&r.b===base) continue;
+    try{
+      const used=new Set(Object.entries(map).filter(([k])=>k!==n.id).map(([,x])=>x.f.toLowerCase())), mine=x=>x===null||x===s||!!r&&x===r.s||n.id===M.id&&!!fh&&x===fh.s;
+      let f="", has=null; if(r&&r.b===base){ has=await fdRead(d,r.f); if(mine(has)) f=r.f; }
+      for(let i=1;!f;i++){ const c=base+(i>1?" "+i:"")+".md"; if(used.has(c.toLowerCase())) continue; has=await fdRead(d,c); if(has===null||has===s) f=c; }
+      if(has!==s){ const w=await (await d.getFileHandle(f,{create:true})).createWritable(); await w.write(n.t); await w.close(); }
+      if(r&&r.b!==base&&r.f.toLowerCase()!==f.toLowerCase()&&await fdRead(d,r.f)===r.s) await d.removeEntry(r.f); /* catatan berganti nama */
+      if(fd!==me) return false; map[n.id]={f,b:base,s}; dirty=true; put(FKEY,JSON.stringify(map));
+    }catch(e){ if(e.name==="NotAllowedError") throw e; console.warn(n.name||n.title,e); bad++; }
+  }
+  if(bad) throw new Error("sebagian"); return true;
+}
+async function folderSync(loud){
+  if(!fd||!fd.ok) return false; if(fdBusy){ fdMore=true; return false; } clearTimeout(fdT); flush(); fdBusy=true; const me=fd; let done=false;
+  try{
+    let lock=null; try{ lock=navigator.locks&&navigator.locks.query&&(await navigator.locks.query(),navigator.locks); }catch(e){ lock=null; }
+    done=lock?await lock.request("nulis-folder",folderRun):await folderRun(); if(done){ me.err=""; me.at=Date.now(); bkSet({last:me.at,no:0}); if(loud===true) toast("Salinan di folder “"+me.h.name+"” sudah diperbarui."); }
+  }catch(e){
+    const was=me.err; if(e.name==="NotAllowedError"){ me.ok=false; if(fd===me) folderAsk(); }
+    else{ me.err=e.name==="NotFoundError"?"Folder tidak ditemukan. Mungkin sudah dipindah atau dihapus.":"Sebagian catatan belum tersalin. Nulis mencobanya lagi saat catatan berubah."; if(me.err!==was&&fd===me) toast(me.err,{label:"Pilih folder",ms:12000,fn:folderPick}); }
+  }
+  fdBusy=false; folderUI(); setSaveState(); if(fdMore){ fdMore=false; folderSoon(); } return done;
+}
+function folderUI(){
+  $("folderMi").querySelector("small").textContent=!fd?"belum diatur":!fd.ok?"perlu izin":fd.err?"bermasalah":fd.h.name;
+  $("fdT").textContent=fd?"Setiap catatan disalin otomatis sebagai berkas .md ke folder “"+fd.h.name+"”.":"Pilih satu folder di komputer. Setiap catatan akan disalin otomatis ke sana sebagai berkas .md. Pilih folder Google Drive untuk desktop bila salinannya ingin ikut tersimpan di Google Drive.";
+  $("fdS").textContent=!fd?"":!fd.ok?"Peramban belum memberi izin menulis ke folder ini.":fd.err||(fd.at?"Terakhir diperbarui pukul "+new Date(fd.at).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+". Menghapus catatan tidak menghapus berkasnya.":"Sedang menyalin…");
+  $("fdOff").hidden=!fd; $("fdPick").textContent=!fd?"Pilih folder…":!fd.ok?"Izinkan":"Ganti folder…"; if(!$("menuPop").hidden) placePop(POPS[0]);
+}
+$("fdPick").onclick=()=>fd&&!fd.ok?folderAllow():folderPick(); $("fdOff").onclick=folderOff;
+/* folder diganti atau dilepas dari tab lain */
+addEventListener("storage",e=>{ if(e.key===FKEY&&e.newValue==="{}"){ fd=null; folderInit().then(()=>{ folderUI(); setSaveState(); }); } });
 $("fileB").onchange=async e=>{ const f=e.target.files[0]; e.target.value=""; if(f) try{ restore(await f.text()); }catch(x){ toast("Berkas ini tidak bisa dibaca."); } };
 function restore(t){
   let j; try{ j=JSON.parse(t); }catch(e){} if(!j||j.app!=="nulis"||!Array.isArray(j.notes)){ toast("Berkas ini bukan cadangan Nulis yang utuh."); return; }
-  flush(); const have=new Set(allNotes().map(n=>n.t)); let c=0;
-  for(const n of j.notes){ if(!n||typeof n.t!=="string"||have.has(n.t)) continue; const id=typeof n.id==="string"&&/^\w{1,40}$/.test(n.id)&&lsGet(NKEY+n.id)===null?n.id:uid(); if(!writeNote({id,name:String(n.name||"").slice(0,80),title:String(n.title||"").slice(0,200),t:n.t,upd:+n.upd||Date.now(),born:+n.born||Date.now()})) break; c++; }
+  flush(); const now=allNotes(), have=new Set(now.map(n=>n.t)), nm=n=>String(n.name||n.title||"Catatan tanpa judul"), names=new Set(now.map(nm)); let c=0;
+  for(const n of j.notes){ if(!n||typeof n.t!=="string"||have.has(n.t)) continue; /* nama yang sudah dipakai diberi keterangan tanggal versinya */
+    let name=String(n.name||"").slice(0,80); if(names.has(nm(n))) name=nm(n).slice(0,52)+" (cadangan "+new Date(+n.upd||Date.now()).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})+")";
+    const id=typeof n.id==="string"&&/^\w{1,40}$/.test(n.id)&&lsGet(NKEY+n.id)===null?n.id:uid(); if(!writeNote({id,name,title:String(n.title||"").slice(0,200),t:n.t,upd:+n.upd||Date.now(),born:+n.born||Date.now()})) break; names.add(name||nm(n)); have.add(n.t); c++; }
   if(c&&!have.size) bkSet({last:Date.now(),no:0}); /* semua isi sudah ada di berkas cadangan */
   toast(c?c+" catatan dipulihkan dari cadangan.":"Semua catatan di cadangan ini sudah ada.");
 }
@@ -595,7 +700,7 @@ async function saveFile(){
       if(await f.h.queryPermission({mode:"readwrite"})!=="granted"&&await f.h.requestPermission({mode:"readwrite"})!=="granted"){ toast("Izin menulis ke "+f.h.name+" belum diberikan."); return; }
       let cur=null; try{ cur=await f.h.getFile(); }catch(e){ f=null; }
       if(f&&f.m&&cur.lastModified>f.m){ const t=await cur.text();
-        if(t.replace(/\r\n?/g,"\n")!==text){ const c=await ask("Berkas di komputer sudah berubah",f.h.name+" diubah oleh aplikasi lain sejak terakhir disimpan dari sini.",[["Batal",0],["Buka versi komputer",1],["Timpa",2]]);
+        if(t.replace(/\r\n?/g,"\n")!==text&&mark(t)!==(folderMap()[id]||{}).s){ /* salinan otomatis Nulis sendiri tidak dianggap perubahan dari luar */ const c=await ask("Berkas di komputer sudah berubah",f.h.name+" diubah oleh aplikasi lain sejak terakhir disimpan dari sini.",[["Batal",0],["Buka versi komputer",1],["Timpa",2]]);
           if(!c||M.id!==id) return; if(c===1){ setText(t.replace(/\r\n?/g,"\n"),"Versi dari komputer dibuka"); bindFile(f.h,cur.lastModified,src.value); return; } } }
     }
     if(!f) f={h:await showSaveFilePicker({suggestedName:baseName()+".md",types:[{description:"Markdown",accept:{"text/markdown":[".md",".markdown"]}}]})};
@@ -624,6 +729,15 @@ Keduanya mengubah naskah yang sama. Tekan Alt+M untuk berpindah.
 - Alt+A menyembunyikan alat, Alt+/ membuka contekan dan daftar pintasan
 - Letak bilah alat, warna, dan huruf diatur di Tampilan (tombol Aa)
 - Pilih Sisipkan, Halaman baru untuk memulai halaman baru di PDF
+
+## Menyimpan dan mencadangkan
+
+Catatan tersimpan otomatis di peramban ini. Bila data peramban dihapus atau perangkat rusak, catatan ikut hilang. Karena itu, siapkan cadangan lewat tombol menu di kiri atas.
+
+- **Folder cadangan**: pilih satu folder di komputer, lalu setiap catatan disalin otomatis ke sana sebagai berkas .md. Fitur ini memerlukan Chrome atau Edge di komputer. Folder Google Drive untuk desktop juga bisa dipilih.
+- **Unduh cadangan**: semua catatan diunduh menjadi satu berkas. Simpan berkas itu di tempat lain, lalu buka lewat **Pulihkan cadangan** saat diperlukan.
+
+Folder cadangan bekerja satu arah: suntingan pada berkas di folder tidak masuk ke Nulis. Catatan yang dihapus masih bisa dipulihkan selama 30 hari lewat **Baru dihapus** di menu.
 
 ## Contoh format
 
@@ -2449,14 +2563,8 @@ function updateStats(){
   if(S.srcMode!=="source") for(const x of full.sents) if(x.b&&!x.b.el){ const k=lastDoc&&lastDoc.B.find(b=>b.a===x.b.a); if(k) x.b=k; }
   $("selBanner").hidden=!selMode;
   if(selMode) $("selBannerT").textContent="Menganalisis teks terpilih: "+nf.format(a.wc)+" kata.";
-  /* target (selalu seluruh dokumen) */
-  const tg=+S.target||0, wcF=full.wc;
-  const frac=tg?Math.min(1,wcF/tg):0, over=tg&&wcF>tg;
-  $("tgProg").hidden=!tg; $("tgProg").classList.toggle("over",!!over); $("tgProg").firstElementChild.style.width=(frac*100)+"%";
-  $("tgMini").hidden=!tg; $("tgMini").classList.toggle("over",!!over); $("tgMini").firstElementChild.style.width=(frac*100)+"%";
-  $("tgTxt").textContent=!tg?"Target belum diatur.":over?"Lebih "+nf.format(wcF-tg)+" kata dari target "+nf.format(tg)+".":wcF===tg?"Tepat sesuai target.":"Kurang "+nf.format(tg-wcF)+" kata menuju target "+nf.format(tg)+".";
-  $("tgSum").textContent=tg?nf.format(wcF)+" / "+nf.format(tg):"";
-  $("wcT").textContent=(selMode?nf.format(a.wc)+" dari ":"")+nf.format(wcF)+(tg&&!selMode?" / "+nf.format(tg):"")+" kata"; body.classList.toggle("target",!!tg);
+  const wcF=full.wc; /* selalu seluruh catatan */
+  $("wcT").textContent=(selMode?nf.format(a.wc)+" dari ":"")+nf.format(wcF)+" kata";
   $("wc").title="Statistik (Alt+S)"+(full.longS.length?" · "+full.longS.length+" kalimat panjang":"")+(S.srcMode==="source"?" · dihitung dari teks sumber":"");
 
   lsRanges=S.longHL?locateAll(full.longS,md,0,md.length):[];
@@ -2479,8 +2587,7 @@ function updateStats(){
   $("sSpeak").textContent=fmtTime(a.wc/150*60);
   $("sAvgS").textContent=nf1.format(a.avgS)+" kata";
   $("sAvgW").textContent=nf1.format(a.avgW)+" huruf";
-  $("sPctS").textContent=nf.format(Math.round(a.pctS))+"%";
-  $("sPctSs").textContent=nf.format(a.longS.length)+" dari "+nf.format(a.sentences)+" kalimat";
+  $("sPctS").textContent=nf.format(a.longS.length)+" dari "+nf.format(a.sentences);
   $("sPctW").textContent=nf.format(Math.round(a.pctW))+"%";
   $("sLong").textContent=a.longest||"-";
 
@@ -2488,7 +2595,6 @@ function updateStats(){
   const lim=Math.max(5,+S.longT||25);
   const ranges=v&&selMode?[]:locateAll(a.longS,md,base,end);
   const ul=$("longList"); ul.textContent="";
-  $("longSum").textContent=nf.format(a.longS.length);
   if(!a.longS.length) li(ul,"empty","Tidak ada kalimat di atas "+lim+" kata.");
   else a.longS.forEach((x,k)=>{
     const ws=x.s.split(/\s+/), ex=ws.length>14?ws.slice(0,14).join(" ")+" …":x.s;
@@ -2599,7 +2705,6 @@ $("wc").onclick=()=>setStats(!S.stats);
 mqMobile.addEventListener("change",()=>{closePops();applyView();updateStats();});
 $("srcSel").onchange=e=>{S.srcMode=e.target.value;save();updateStats();};
 $("wpm").oninput=e=>{const v=parseInt(e.target.value,10);S.wpm=v>0?v:238;save();scheduleStats();};
-$("target").oninput=e=>{const v=parseInt(e.target.value,10);S.target=v>0?v:0;save();scheduleStats(100);};
 $("longT").oninput=e=>{const v=parseInt(e.target.value,10);if(v>=5){S.longT=v;save();scheduleStats(150);}};
 $("longHL").onchange=e=>{S.longHL=e.target.checked;save();updateStats();renderHL();};
 
@@ -2623,7 +2728,7 @@ const CHEAT=[
 ];
 const KEYS=[
   ["Alt+M","Berpindah antara Dokumen dan Markdown"],["Alt+A","Sembunyikan atau tampilkan alat"],["Alt+T","Tampilan"],["Alt+S","Statistik"],["Alt+K","Kerangka judul"],["Alt+/","Contekan dan pintasan"],["Esc","Bertahap: tutup kotak yang terbuka, tampilkan alat, lalu keluar dari layar penuh"],
-  ["Ctrl+B / Ctrl+I","Tebal / miring"],["Ctrl+K","Sisipkan tautan"],["Ctrl+F","Cari dan ganti"],["F3 / Shift+F3","Hasil cari berikutnya / sebelumnya"],
+  ["Ctrl+B / Ctrl+I","Tebal / miring"],["Ctrl+K","Sisipkan tautan"],["Ctrl+F","Cari"],["Ctrl+H","Cari dan ganti"],["F3 / Shift+F3","Hasil cari berikutnya / sebelumnya"],
   ["Ctrl+P","Ekspor PDF"],["Ctrl+Z / Ctrl+Y","Urungkan / ulangi, berlaku di kedua mode"],["Ctrl+Alt+1 / Ctrl+Alt+0","Judul 1 (sampai 5) / paragraf"],["Ctrl+S","Simpan ke berkas .md di komputer"],["Ctrl+Shift+V","Tempel sebagai teks biasa"],["Ctrl+V di teks terpilih","Alamat web menjadi tautan"],["Enter","Lanjutkan daftar atau kutipan"],["Tab / Shift+Tab","Jorokkan butir daftar"],
   ["Alt+Klik di Dokumen","Menuju baris sumbernya di Markdown"],["Ctrl+Klik tautan","Membuka tautan di Dokumen"]
 ];
@@ -2631,19 +2736,20 @@ let cheatBuilt=false;
 function buildCheat(){
   if(cheatBuilt) return; cheatBuilt=true;
   const keep=allowRemote; allowRemote=false;
-  let h='<table class="cheat"><thead><tr><th>Elemen</th><th>Tulis</th><th>Hasil</th></tr></thead><tbody>';
+  let h='<section><h3>Sintaks</h3><table class="cheat"><thead><tr><th>Elemen</th><th>Tulis</th><th>Hasil</th></tr></thead><tbody>';
   for(const [n,ex] of CHEAT) h+="<tr><td>"+esc(n)+"</td><td><pre>"+esc(ex)+'</pre></td><td><div class="md">'+render(ex)+"</div></td></tr>";
-  h+='</tbody></table><h3>Pintasan</h3><p class="note">Di Mac, Ctrl adalah Cmd dan Alt adalah Option.</p><table class="cheat"><tbody>';
+  h+='</tbody></table></section><section><h3>Pintasan</h3><p class="note">Di Mac, Ctrl adalah Cmd dan Alt adalah Option.</p><table class="cheat k"><tbody>';
   for(const [k,d] of KEYS) h+="<tr><td>"+k.split(" / ").map(x=>/Klik|terpilih/.test(x)?esc(x):"<kbd>"+esc(x)+"</kbd>").join(" / ")+"</td><td>"+esc(d)+"</td></tr>";
-  $("cheatBody").innerHTML='<div class="cheatx"><p class="note">Sintaks ini berlaku di kedua mode. Di Dokumen, sintaks yang diketik langsung berubah menjadi format.</p><button type="button" class="sec" id="sampleBtn">Buka teks contoh</button></div>'+h+"</tbody></table>"; allowRemote=keep;
+  $("cheatBody").innerHTML='<div class="cheatx"><p class="note">Sintaks ini berlaku di kedua mode. Di Dokumen, sintaks yang diketik langsung berubah menjadi format.</p><button type="button" class="sec" id="sampleBtn">Buka Mengenal Nulis</button></div>'+h+"</tbody></table></section>"; allowRemote=keep;
   $("sampleBtn").onclick=()=>{ setCheat(false); addNote({t:SAMPLE}); };
 }
 function setCheat(o){
-  if(o) buildCheat();
-  $("cheatp").hidden=!o;
+  const d=$("cheatp"); if(o===d.open) return; if(o){ buildCheat(); d.showModal(); $("cheatBody").scrollTop=0; } else d.close();
 }
 
 $("cheatClose").onclick=()=>setCheat(false);
+$("cheatp").addEventListener("mousedown",e=>{ if(e.target===e.currentTarget) setCheat(false); }); /* klik di luar kotak */
+$("cheatp").addEventListener("keydown",e=>{ if(e.altKey&&e.code==="Slash"){ e.preventDefault(); e.stopPropagation(); setCheat(false); } });
 
 /* ---------- Tooltip ---------- */
 const tip=$("tipbox"); let tipEl=null;
@@ -2694,8 +2800,9 @@ function download(name,content,type){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function docTitle(){ const h=headingsOf(parseDoc(src.value)).find(h=>h.t); return h?h.t:""; }
-function baseName(){
-  const t=noteName().replace(/[\\/:*?"<>|#&'%{}$!@+=^;,\[\]()]/g," ").replace(/\s+/g," ").trim().slice(0,80).trim();
+const baseName=()=>safeName(noteName());
+function safeName(x){
+  const t=x.replace(/[\\/:*?"<>|#&'%{}$!@+=^;,\[\]()]/g," ").replace(/\s+/g," ").trim().slice(0,80).trim();
   return t||"catatan";
 }
 function dlMd(){ const n=baseName()+".md"; download(n,src.value,"text/markdown;charset=utf-8"); flush(); toast("Mengunduh "+n); }
@@ -2715,10 +2822,10 @@ async function openFile(f,h){
 }
 async function pickFile(){
   if(!window.showOpenFilePicker){ $("file").click(); return; }
-  try{ const [h]=await showOpenFilePicker({types:[{description:"Teks dan cadangan Nulis",accept:{"text/markdown":[".md",".markdown"],"text/plain":[".txt"],"application/json":[".json"]}}]}); openFile(await h.getFile(),/\.json$/i.test(h.name)?null:h); }
+  try{ const hs=await showOpenFilePicker({multiple:true,types:[{description:"Teks dan cadangan Nulis",accept:{"text/markdown":[".md",".markdown"],"text/plain":[".txt"],"application/json":[".json"]}}]}); for(const h of hs) await openFile(await h.getFile(),/\.json$/i.test(h.name)?null:h); if(hs.length>1) toast(hs.length+" berkas dibuka."); }
   catch(e){ if(e.name!=="AbortError") $("file").click(); }
 }
-$("file").onchange=e=>{ const f=e.target.files[0]; e.target.value=""; if(f) openFile(f); };
+$("file").onchange=async e=>{ const fs=[...e.target.files]; e.target.value=""; for(const f of fs) await openFile(f); if(fs.length>1) toast(fs.length+" berkas dibuka."); };
 const edPane=$("split"); let dragN=0;
 edPane.addEventListener("dragenter",e=>{if(!e.dataTransfer||![...e.dataTransfer.types].includes("Files")) return; e.preventDefault();dragN++;edPane.classList.add("over");});
 edPane.addEventListener("dragover",e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files")) e.preventDefault();});
@@ -2823,6 +2930,7 @@ function openPdf(kb){
 const MENU={
   new:()=>{ if(src.value.trim()||M.name) addNote({}); focusEd(); },
   open:pickFile, save:saveFile, backup, restore:()=>$("fileB").click(), full:goFull, focus:()=>setFocus(true), cheat:()=>setCheat(true),
+  find:()=>openFind(false), outline:()=>$("toggleOutline").click(),
   exp:()=>openPop(POPS[1]), disp:()=>openPop(POPS[4]),
   dlhtml:dlHtml,
   dlmd:dlMd,
@@ -2856,20 +2964,29 @@ for(const x of POPS){
   });
 }
 document.addEventListener("pointerdown",e=>{ if(!e.target.closest(".pop,"+OPENERS)) closePops(); },true);
-function fillMenu(){ flush(); $("nq").value=""; showName(); $("saveMi").title=fh?"Menyimpan ke "+fh.h.name:window.showSaveFilePicker?"Pilih tempat penyimpanan di komputer":"Mengunduh berkas .md"; $("saveMi").querySelector("span").textContent=fh?"Simpan ke "+fh.h.name:"Simpan berkas"; $("saveMi").querySelector("small").textContent=fileOld()?"belum diperbarui":"Ctrl+S"; listNotes(); }
+function fillMenu(){ flush(); $("nq").value=""; showName(); $("saveMi").title=fh?"Menyimpan ke "+fh.h.name:window.showSaveFilePicker?"Pilih tempat penyimpanan di komputer":"Mengunduh berkas .md"; $("saveMi").querySelector("span").textContent=fh?"Simpan ke "+fh.h.name:"Simpan berkas"; $("saveMi").querySelector("small").textContent=fileOld()?"belum diperbarui":"Ctrl+S"; showPage("main"); }
+function showPage(p,kb){ document.querySelectorAll("#menuPop .pg").forEach(x=>{ x.hidden=x.dataset.p!==p; }); $("nameM").hidden=p!=="main"; if(p==="main") listNotes(); if(p==="trash") listTrash(); folderUI(); if(!$("menuPop").hidden) placePop(POPS[0]); $("menuPop").scrollTop=0; if(kb){ const f=popItems(POPS[0])[0]; if(f) f.focus(); } }
+$("menuPop").addEventListener("click",e=>{ const b=e.target.closest("[data-pg]"); if(b) showPage(b.dataset.pg,e.detail===0); });
 const ago=t=>{ const a=new Date(), b=new Date(t), d=Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5); return !t?"":d<1?b.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):d===1?"kemarin":d<7?d+" hari lalu":b.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:a.getFullYear()===b.getFullYear()?undefined:"numeric"}); };
 const svg=n=>'<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
 function listNotes(){
-  const all=allNotes(), q=$("nq").value.trim().toLowerCase(), box=$("notes"); $("nq").hidden=all.length<7; box.textContent="";
+  const all=allNotes(), q=$("nq").value.trim().toLowerCase(), box=$("notes"); $("nq").hidden=all.length<7; box.textContent=""; { const c=trashed().length; $("trashMi").hidden=!c; $("trashMi").querySelector("small").textContent=c; }
   const L=q?all.filter(n=>(n.name+" "+n.title+" "+n.t).toLowerCase().includes(q)):all;
   if(!L.length){ const p=document.createElement("p"); p.textContent=q?"Tidak ada catatan yang cocok.":"Catatan muncul di sini setelah ada isinya."; box.append(p); return; }
   for(const n of L){
-    const nm=n.name||n.title||"Catatan tanpa judul", r=document.createElement("div"), b=document.createElement("button"), s=document.createElement("span"), a=document.createElement("small"); r.className="row"; b.type="button"; b.className="mi"+(n.id===M.id?" cur":""); if(n.id===M.id) b.setAttribute("aria-current","true"); s.textContent=nm; b.title=nm; a.textContent=ago(n.upd); b.append(s,a); b.onclick=()=>{ closePops(); if(n.id!==M.id){ openNote(n.id); focusEd(); } }; r.append(b);
-    for(const [i,l,f] of [["dup","Gandakan",()=>{ writeNote(Object.assign({},n,{id:uid(),name:(nm+" (salinan)").slice(0,80),upd:Date.now(),born:Date.now()})); listNotes(); }],["trash","Hapus",()=>{ delNote(n.id); listNotes(); }]]){ const k=document.createElement("button"); k.type="button"; k.className="b"; k.innerHTML=svg(i); k.title=l; k.setAttribute("aria-label",l+" "+nm); k.onclick=f; r.append(k); }
+    const nm=n.name||n.title||"Catatan tanpa judul", r=document.createElement("div"), b=document.createElement("button"), s=document.createElement("span"), a=document.createElement("small"); r.className="row"; b.type="button"; b.className="mi"+(n.id===M.id?" cur":""); if(n.id===M.id) b.setAttribute("aria-current","true"); s.textContent=nm; b.title=nm; a.textContent=ago(n.upd); b.append(s,a); b.onclick=()=>{ closePops(); if(n.id!==M.id){ const seen=(jget(PKEY)||{})[n.id]; openNote(n.id); if(!seen&&fine.matches) focusEd(); } }; r.append(b);
+    const m=document.createElement("button"), ra=document.createElement("div"); m.type="button"; m.className="b rm"; m.innerHTML=svg("more"); m.setAttribute("aria-label","Pilihan untuk "+nm); m.setAttribute("aria-expanded","false"); ra.className="ra"; m.onclick=()=>{ const o=!r.classList.contains("open"); box.querySelectorAll(".row.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".rm").setAttribute("aria-expanded","false"); }); r.classList.toggle("open",o); m.setAttribute("aria-expanded",o); if(o) r.scrollIntoView({block:"nearest"}); }; r.append(m,ra);
+    for(const [i,l,f] of [["dup","Gandakan",()=>{ writeNote(Object.assign({},n,{id:uid(),name:(nm+" (salinan)").slice(0,80),upd:Date.now(),born:Date.now()})); listNotes(); }],["trash","Hapus",()=>{ delNote(n.id); listNotes(); }]]){ const k=document.createElement("button"); k.type="button"; k.className="b"; k.innerHTML=svg(i)+"<span>"+l+"</span>"; k.title=l; k.setAttribute("aria-label",l+" "+nm); k.onclick=f; ra.append(k); }
     box.append(r);
   }
 }
 $("nq").oninput=listNotes;
+function listTrash(){
+  const box=$("trash"), L=trashed(); box.textContent=""; $("trashAll").hidden=!L.length;
+  if(!L.length){ showPage("main"); return; }
+  for(const n of L){ const nm=n.name||n.title||"Catatan tanpa judul", r=document.createElement("div"), d=document.createElement("div"), s=document.createElement("span"), a=document.createElement("small"), b=document.createElement("button"); r.className="row"; d.className="nm"; s.textContent=s.title=nm; a.textContent=Math.max(1,Math.ceil((n.del+KEEP-Date.now())/864e5))+" hari lagi"; b.type="button"; b.className="sec"; b.textContent="Pulihkan"; b.setAttribute("aria-label","Pulihkan "+nm); b.onclick=()=>{ if(untrash(n.id)) toast("“"+nm+"” dipulihkan."); listTrash(); }; d.append(s,a); r.append(d,b); box.append(r); }
+}
+$("trashAll").onclick=async()=>{ const L=trashed(); closePops(); if(await ask("Hapus "+L.length+" catatan secara permanen?","Catatan ini tidak bisa dipulihkan lagi dari Nulis.",[["Batal",0],["Hapus permanen",1]])){ L.forEach(n=>dropTrash(n.id)); toast(L.length+" catatan dihapus permanen."); } };
 
 /* ---------- Tata letak, layar penuh, dan bilah yang memudar ---------- */
 /* Teks digeser hanya bila panel tidak muat di margin */
@@ -2914,7 +3031,7 @@ const ALT={
   t:f=>{ const x=POPS[4]; if(x.pop.hidden){ openPop(x,true); x.back=f; } else{ closePops(); if(x.back) x.back.focus({preventScroll:true}); } },
   s:panel(()=>S.stats,()=>setStats(!S.stats)),
   k:panel(()=>!$("outline").hidden,()=>$("toggleOutline").click()),
-  "/":panel(()=>!$("cheatp").hidden,()=>setCheat($("cheatp").hidden))
+  "/":()=>{ closePops(); setCheat(true); }
 };
 document.addEventListener("keydown",e=>{
   const mod=e.ctrlKey||e.metaKey, inText=e.target===src||pv.contains(e.target);
@@ -2925,6 +3042,7 @@ document.addEventListener("keydown",e=>{
   if(mod&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="s"){ e.preventDefault(); if(!document.querySelector("dialog[open]")) saveFile(); return; }
   if(mod&&!e.altKey&&inText&&(e.key.toLowerCase()==="z"||!e.shiftKey&&e.key.toLowerCase()==="y")){ e.preventDefault(); undo(e.shiftKey||e.key.toLowerCase()==="y"); return; }
   if(mod&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="f"&&!e.defaultPrevented){ e.preventDefault(); openFind(true); return; }
+  if(e.ctrlKey&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="h"){ e.preventDefault(); if(document.querySelector("dialog[open]")) return; openFind(inText); if(fq.value) $("fr").focus(); return; }
   if(mod&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="p"){ e.preventDefault(); if(!document.querySelector("dialog[open]")&&!(dlg&&dlg.el.id==="pdfDlg")){ closePops(); openPdf(inText); } return; }
   if(e.altKey&&!mod&&!e.shiftKey&&!e.isComposing&&!e.getModifierState("AltGraph")){
     /* Option di Mac menghasilkan karakter khusus, jadi letak tombol dipakai bila hurufnya tidak dikenali */
@@ -2935,7 +3053,6 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){
     if(e.repeat||e.isComposing) return; hideTip();
     wake(); if(document.querySelector("dialog[open]")) return; if(dlg){ closeDlg(true); return; } if(closePops()) return;
-    if(!$("cheatp").hidden){ setCheat(false); return; }
     if(narrow&&olOpen){ olOpen=false; applyOutline(); refreshEditor(); return; }
     if(!$("findbar").hidden){ closeFind(); return; }
     if(inFocus()){ setFocus(false); return; }
@@ -2964,15 +3081,21 @@ if(!FONTS[S.font]) S.font="inter";
 S.edpt=clamp(parseInt(S.edpt,10)||10,10,18);
 S.pt=clamp(parseInt(S.pt,10)||12,10,18);
 if(!["720","860","1200","full"].includes(S.pw)) S.pw="860";
-delete S.ed; delete S.sync;
+delete S.ed; delete S.sync; delete S.target; delete S.det.dTarget; delete S.det.dLong;
 if(!["edit","preview"].includes(S.view)) S.view="preview";
 if(mqMobile.matches) S.stats=false;
 if(!["editor","view"].includes(S.mtab)) S.mtab="view";
 if(!["top","bottom","left","right"].includes(S.tb)) S.tb="bottom";
 $("remote").checked=S.remote; $("srcSel").value=S.srcMode; $("wpm").value=S.wpm;
-$("target").value=S.target||""; $("longT").value=S.longT; $("longHL").checked=S.longHL;
+$("longT").value=S.longT; $("longHL").checked=S.longHL;
 applyTheme(); applyFont(); applyPw(); applyFs(); applyBar(); applyOutline(); applyLn(); applyView();
 load(first); save();
+hold=true; const free=()=>{ hold=false; }; for(const t of ["wheel","pointerdown","keydown","touchstart"]) addEventListener(t,free,{capture:true,once:true,passive:true});
+/* huruf naskah selesai dimuat sesudah halaman tampil, jadi posisi dipasang sekali lagi */
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>{ if(hold) restorePos(); hold=false; }));
+scroller.addEventListener("scroll",placeSoon,{passive:true}); src.addEventListener("scroll",placeSoon,{passive:true}); document.addEventListener("selectionchange",placeSoon);
+for(const n of trashed()) if(Date.now()-n.del>KEEP) dropTrash(n.id);
+folderInit();
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 if(fine.matches&&!src.value.trim()) focusEd();
 setTimeout(bkCheck,1500); setInterval(bkCheck,36e5);
