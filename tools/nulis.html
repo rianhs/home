@@ -3099,6 +3099,103 @@ folderInit();
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 if(fine.matches&&!src.value.trim()) focusEd();
 setTimeout(bkCheck,1500); setInterval(bkCheck,36e5);
+
+/* ---------- Sambungan ke Drive (aktif bila halaman dibuka lewat Apps Script) ---------- */
+if(window.google&&google.script&&google.script.run){
+  const DKEY="nulis.drive";
+  const D=jget(DKEY)||{}; /* id catatan -> {f: id berkas, m: waktu ubah, h: sidik isi, crlf} */
+  const keep=()=>put(DKEY,JSON.stringify(D));
+  const call=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
+  const gagal=e=>{ console.warn(e); toast("Drive gagal diakses: "+(e&&e.message||e),{label:"Unduh .md",fn:dlMd,ms:10000}); };
+  const lf=t=>t.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
+  const link=(id,r,text,crlf)=>{ D[id]={f:r.id||D[id].f,m:r.m,h:mark(text),crlf}; keep(); };
+
+  const box=document.createElement("dialog"); document.body.appendChild(box);
+  box.style.cssText="width:min(440px,92vw);max-height:80vh;overflow:auto";
+  const el=(tag,text,cls)=>{ const e=document.createElement(tag); if(text) e.textContent=text; if(cls) e.className=cls; return e; };
+  const item=(label,fn)=>{ const b=el("button","","mi"); b.type="button"; b.style.width="100%"; b.appendChild(el("span",label)); b.onclick=fn; return b; };
+
+  /* mode "open": pilih berkas; mode "save": pilih folder tujuan catatan baru */
+  async function browse(mode,folderId){
+    if(!box.open) box.showModal();
+    box.replaceChildren(el("p","Memuat…"));
+    let r; try{ r=await call("sbList",folderId||null); }catch(e){ box.close(); gagal(e); return; }
+    if(!box.open) return;
+    box.replaceChildren(el("h2",(mode==="save"?"Simpan di ":"")+r.name));
+    if(r.parent) box.appendChild(item("◀ Kembali",()=>browse(mode,r.parent)));
+    for(const f of r.folders) box.appendChild(item("▶ "+f.name,()=>browse(mode,f.id)));
+    if(mode==="open") for(const f of r.files) box.appendChild(item(f.name,()=>{ box.close(); openDrive(f.id); }));
+    const act=el("div","","act");
+    const x=el("button","Tutup","sec"); x.type="button"; x.onclick=()=>box.close(); act.appendChild(x);
+    if(mode==="save"){ const s=el("button","Simpan di sini","pri"); s.type="button"; s.onclick=()=>{ box.close(); createIn(r.id); }; act.appendChild(s); }
+    box.appendChild(act);
+  }
+
+  async function openDrive(fileId){
+    toast("Membuka dari Drive…");
+    let r; try{ r=await call("sbRead",fileId); }catch(e){ gagal(e); return; }
+    const text=lf(r.text), crlf=r.text.includes("\r\n"), name=r.name.replace(/\.(md|markdown|txt)$/i,"").slice(0,80);
+    flush();
+    const id=Object.keys(D).find(k=>D[k].f===fileId&&readNote(k));
+    if(!id){ addNote({t:text,name}); link(M.id,r,text,crlf); $("toast").hidden=true; return; }
+    const d=D[id], lokal=readNote(id).t;
+    openNote(id);
+    if(mark(lokal)===d.h||lokal===text){ if(lokal!==text) setText(text,"Diperbarui dari Drive"); link(id,r,text,crlf); $("toast").hidden=true; }
+    else if(r.m===d.m) toast("Suntingan di perangkat ini belum disimpan ke Drive.");
+    else await pilih(id,r,text,crlf);
+  }
+
+  async function pilih(id,r,text,crlf){
+    const c=await ask("Berkas di Drive sudah berubah","Versi Drive berbeda dengan suntingan di perangkat ini.",[["Batal",0],["Buka versi Drive",1],["Timpa dengan versi ini",2]]);
+    if(!c||M.id!==id) return;
+    if(c===1){ setText(text,"Versi Drive dibuka"); link(id,r,text,crlf); }
+    else await push(id,true);
+  }
+
+  let sibuk=false;
+  async function push(id,paksa){
+    flush();
+    const d=D[id], text=src.value;
+    if(sibuk) return; sibuk=true; toast("Menyimpan ke Drive…");
+    let w, r;
+    try{
+      w=await call("sbWrite",d.f,d.crlf?text.replace(/\n/g,"\r\n"):text,d.m,!!paksa);
+      if(w.bentrok) r=await call("sbRead",d.f);
+    }catch(e){ sibuk=false; gagal(e); return; }
+    sibuk=false;
+    if(w.bentrok){ $("toast").hidden=true; if(M.id===id) await pilih(id,r,lf(r.text),r.text.includes("\r\n")); return; }
+    link(id,{m:w.m},text,d.crlf); toast("Tersimpan di Drive");
+  }
+
+  async function createIn(folderId){
+    flush();
+    const id=M.id, text=src.value;
+    let r; try{ r=await call("sbCreate",folderId,noteName()||"Tanpa judul",text); }catch(e){ gagal(e); return; }
+    if(r.ada){ toast(r.name+" sudah ada di folder itu. Ganti nama catatan atau buka berkasnya.",{label:"Tutup",ms:8000}); return; }
+    link(id,r,text,false); toast("Tersimpan di Drive: "+r.name);
+  }
+
+  /* Muat versi terbaru bila catatan ini belum disunting di perangkat ini */
+  async function segarkan(){
+    const id=M.id, d=D[id]; if(!d||sibuk||mark(src.value)!==d.h) return;
+    let r; try{ r=await call("sbRead",d.f); }catch(e){ return; }
+    if(M.id!==id||mark(src.value)!==d.h||r.m===d.m) return;
+    const text=lf(r.text), crlf=r.text.includes("\r\n");
+    if(text!==src.value) setText(text,"Diperbarui dari Drive");
+    link(id,r,text,crlf);
+  }
+
+  saveFile=async()=>{ if(D[M.id]) await push(M.id); else browse("save"); };
+  MENU.save=()=>saveFile();
+  MENU.drive=()=>browse("open");
+  const nb=document.querySelector('#menuPop [data-m="new"]'), db=item("Buka dari Second Brain",null);
+  db.dataset.m="drive"; db.onclick=null; nb.after(db);
+  $("saveMi").querySelector("span").textContent="Simpan ke Drive";
+  const tip=document.querySelector("#menuPop .info");
+  if(tip) tip.dataset.tip="Catatan disimpan otomatis di peramban ini. Berkas di Drive berubah saat Anda memilih Simpan ke Drive atau menekan Ctrl+S.";
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) segarkan(); });
+  setTimeout(segarkan,800);
+}
 })();
 </script>
 </body>
