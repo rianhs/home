@@ -136,7 +136,7 @@ body[data-tbshow="0"] #tools{display:none}
 #bubble .b{min-width:38px;height:38px}
 #bubble svg.i{width:20px;height:20px}
 /* bilah memudar selama mengetik */
-body.typing #top .bar,body.typing #hist,body.typing #tools,body.typing #remind,body.typing #count,body.typing #unfocus{opacity:0;pointer-events:none}
+body.typing #top .bar,body.typing #hist,body.typing #tools,body.typing #remind,body.typing #count,body.typing #unfocus,body.typing #linkbar,body.typing #codebar{opacity:0;pointer-events:none}
 body.focus #top,body.focus #hist,body.focus #tools,body.focus #count,body.focus #outline,body.focus #statsPanel,body.focus #remind{display:none!important}
 #unfocus{position:absolute;right:calc(var(--e) + var(--sr));top:calc(12px + var(--st));z-index:23;opacity:.55}
 #unfocus:hover,#unfocus:focus-within{opacity:1}
@@ -185,6 +185,17 @@ body.typing :is(#rPane,#edPane):after{opacity:0}
 #tblbar{position:absolute;z-index:3;display:flex;padding:2px;white-space:nowrap}
 #tblbar button{font-size:13px;height:34px;padding:0 10px;border-radius:8px}
 #tblbar button:hover{background:var(--soft)}
+#linkbar,#codebar{position:absolute;z-index:4;display:flex;align-items:center;padding:2px;white-space:nowrap;transition:opacity .25s}
+#linkbar[hidden],#codebar[hidden]{display:none}
+#linkbar{max-width:calc(100% - 16px)}
+#linkbar a{flex:0 1 auto;min-width:0;max-width:300px;overflow:hidden;text-overflow:ellipsis;font-size:13px;line-height:34px;padding:0 10px;border-radius:8px;color:var(--lnk)}
+#linkbar button{flex:none;font-size:13px;height:34px;padding:0 10px;border-radius:8px}
+#codebar button{font-size:12px;height:26px;padding:0 9px;border-radius:7px;color:var(--mut)}
+#linkbar a:hover,#linkbar button:hover,#codebar button:hover{background:var(--soft)}
+#codebar button:hover,#codebar button[aria-pressed=true]{color:inherit}
+#codebar button[aria-pressed=true]{background:var(--soft);font-weight:600}
+@media(pointer:coarse){#linkbar a{line-height:40px;max-width:170px}#linkbar button{height:40px}#codebar button{height:34px;padding:0 12px;font-size:13px}}
+body.cwrap #pv pre{white-space:pre-wrap;overflow-wrap:anywhere}
 ::highlight(kalimat){background-color:var(--hll)}
 ::highlight(kalimat-kini){background-color:var(--hllf)}
 ::highlight(cari){background-color:var(--hlf)}
@@ -376,7 +387,7 @@ body.v #pos{display:none}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff;display:block;position:static}
   body>*:not(main){display:none!important}
-  #edPane,#tblbar,#rPane:before,#rPane:after{display:none!important}
+  #edPane,#tblbar,#linkbar,#codebar,#rPane:before,#rPane:after{display:none!important}
   ::highlight(kalimat),::highlight(kalimat-kini),::highlight(cari),::highlight(cari-kini){background-color:transparent}
   #work,.split,#rPane,#scroll{display:block!important;overflow:visible;padding:0!important;height:auto;position:static}
   #pv.nil>p:before{content:none!important}
@@ -402,6 +413,8 @@ body.v #pos{display:none}
     </div></section>
     <section class="pane" id="rPane" aria-label="Mode Dokumen"><div id="scroll"><article id="pv" class="md" role="textbox" aria-multiline="true" aria-label="Isi dokumen"></article>
       <div id="tblbar" class="card" role="toolbar" aria-label="Alat tabel" hidden><button type="button" data-t="row+">+ Baris</button><button type="button" data-t="col+">+ Kolom</button><button type="button" data-t="row-">− Baris</button><button type="button" data-t="col-">− Kolom</button><button type="button" data-t="al" title="Ganti perataan kolom">Perataan</button><button type="button" data-t="del">Hapus tabel</button></div>
+      <div id="linkbar" class="card" role="toolbar" aria-label="Alat tautan" hidden><a id="lbUrl" target="_blank" rel="noopener noreferrer"></a><button type="button" data-l="copy" title="Salin alamat tautan">Salin</button><button type="button" data-l="edit" title="Ubah alamat tautan (Ctrl+K)">Ubah</button><button type="button" data-l="del" title="Hapus tautan, teksnya tetap ada">Hapus</button></div>
+      <div id="codebar" class="card" role="toolbar" aria-label="Alat blok kode" hidden><button type="button" id="cbWrap" aria-pressed="true" title="Lipat baris panjang di semua blok kode">Lipat baris</button><button type="button" id="cbCopy" title="Salin semua kode di blok ini">Salin</button></div>
     </div></section>
   </div>
 </main>
@@ -496,7 +509,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* ---------- Penyimpanan ----------
    Tiap catatan punya kunci sendiri di penyimpanan peramban; pengaturan disimpan terpisah.
    Sambungan ke berkas di komputer (Chrome dan Edge) disimpan di IndexedDB. */
-const defaults={theme:null,font:"inter",pt:12,pw:"860",pdf:{},view:"preview",stats:false,tb:"bottom",tbShow:true,mtab:"view",remote:false,srcMode:"view",wpm:238,outline:false,edpt:10,lnum:false,longT:25,longHL:false,det:{dCount:1},last:null};
+const defaults={theme:null,font:"inter",pt:12,pw:"860",pdf:{},view:"preview",stats:false,tb:"bottom",tbShow:true,mtab:"view",remote:false,srcMode:"view",wpm:238,outline:false,edpt:10,lnum:false,cwrap:true,longT:25,longHL:false,det:{dCount:1},last:null};
 let S=Object.assign({},defaults);
 const lsGet=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 const jget=k=>{ try{ return JSON.parse(lsGet(k)); }catch(e){ return null; } };
@@ -2084,7 +2097,7 @@ function toMd(el){
   if(/^H[1-6]$/.test(t)){ const s=inl(el.childNodes,true); return s?"#".repeat(+t[1])+" "+s.replace(/(\s)(#+)$/,"$1\\$2"):""; }
   if(t==="HR") return "---";
   if(t==="PRE"){
-    const c=el.querySelector("code"), lang=c&&(c.className.match(/lang-(\S+)/)||[])[1]||"", x=[...el.childNodes].map(function f(n){return n.nodeType===3?n.data:n.nodeName==="BR"?"\n":[...n.childNodes].map(f).join("");}).join("").replace(ZW,"").replace(/\u00a0/g," ").replace(/\n$/,"");
+    const c=el.querySelector("code"), lang=c&&(c.className.match(/lang-(\S+)/)||[])[1]||"", x=codeText(el);
     let f="```"; while(x.includes(f)) f+="`"; return f+lang+"\n"+x+"\n"+f;
   }
   if(t==="UL"||t==="OL") return listMd(el);
@@ -2097,6 +2110,7 @@ function toMd(el){
 /* ---------- Simpan perubahan Dokumen ke teks sumber ---------- */
 let pend=[]; const mo=new MutationObserver(r=>{pend.push(...r);}), recs=()=>{ const r=pend.concat(mo.takeRecords()); pend=[]; return r; }; mo.observe(pv,{childList:true,characterData:true,subtree:true});
 let loose=false; /* DOM tampilan belum berbentuk baku */
+const codeText=el=>[...el.childNodes].map(function f(n){return n.nodeType===3?n.data:n.nodeName==="BR"?"\n":[...n.childNodes].map(f).join("");}).join("").replace(ZW,"").replace(/\u00a0/g," ").replace(/\n$/,"");
 const topOf=n=>{ while(n&&n.parentNode!==pv) n=n.parentNode; return n; };
 function rename(el,tag){ const n=document.createElement(tag); n.append(...el.childNodes); el.replaceWith(n); moved.set(el,n); return n; }
 let moved=new Map();
@@ -2424,6 +2438,7 @@ pv.addEventListener("change",e=>{ if(e.target.type!=="checkbox") return; const t
 pv.addEventListener("click",e=>{
   const a=e.target.closest("a[href]");
   if(a&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); goLink(a.getAttribute("href")); return; }
+  if(a&&!e.altKey){ const r=vRange(); tapA=r&&r.collapsed?{a,n:r.startContainer,o:r.startOffset}:null; placeLink(); }
   if(e.altKey){ const el=e.target.closest("[data-line]"); if(el){ e.preventDefault(); toSource(+el.dataset.line-1,el); } }
 });
 scroller.addEventListener("mousedown",e=>{ /* klik di ruang kosong bawah naskah */
@@ -2486,6 +2501,54 @@ function tblAct(k){
 }
 tbar.addEventListener("mousedown",e=>e.preventDefault());
 tbar.addEventListener("click",e=>{ const b=e.target.closest("[data-t]"); if(b) tblAct(b.dataset.t); });
+/* ---------- Kartu tautan dan bilah blok kode ----------
+   Keduanya berada di luar #pv sehingga tidak ikut tersimpan, tersalin, atau tercetak */
+/* Salin lewat peristiwa copy lebih dulu: cara ini tetap jalan di dalam bingkai Apps Script, tempat navigator.clipboard bisa ditolak */
+async function copyText(t){
+  let set=false, ok=false; const h=e=>{ e.preventDefault(); e.stopImmediatePropagation(); e.clipboardData.setData("text/plain",t); set=true; };
+  document.addEventListener("copy",h,true); try{ ok=document.execCommand("copy"); }catch(_){} document.removeEventListener("copy",h,true);
+  if(ok&&set) return true;
+  try{ await navigator.clipboard.writeText(t); return true; }catch(_){ return false; }
+}
+const copyToast=async(t,msg)=>toast(await copyText(t)?msg:"Gagal menyalin. Pilih teksnya lalu salin secara manual.");
+const lbar=$("linkbar"), cbar=$("codebar"); let tapA=null, curA=null, lkOff=null, hoverPre=null, curPre=null;
+/* Kursor di dalam tautan, atau tautan yang baru diklik saat kursor jatuh tepat di tepinya */
+function linkHere(){
+  const r=isV()&&!dlg?vRange():null; if(!r||!r.collapsed) return null;
+  return near(r.startContainer,"a[href]")||(tapA&&tapA.a.isConnected&&tapA.n===r.startContainer&&tapA.o===r.startOffset?tapA.a:null);
+}
+function placeLink(){
+  const a=linkHere(); if(a!==lkOff) lkOff=null; curA=a; lbar.hidden=!a||a===lkOff; if(lbar.hidden) return;
+  const h=a.getAttribute("href"), u=$("lbUrl"); u.textContent=h.replace(/^(https?:\/\/|mailto:)/i,"").replace(/\/$/,"")||h; u.title="Buka "+h; if(safeUrl(h)) u.setAttribute("href",h); else u.removeAttribute("href");
+  const s=scroller.getBoundingClientRect(), R=[...a.getClientRects()], c=vRange().getClientRects()[0], q=c&&R.find(x=>c.top<x.bottom&&c.bottom>x.top)||R[R.length-1]; if(!q){ lbar.hidden=true; return; }
+  let y=q.bottom+6; if(y+lbar.offsetHeight>s.top+scroller.clientHeight-dockH()&&q.top-lbar.offsetHeight-6>s.top+8) y=q.top-lbar.offsetHeight-6;
+  lbar.style.top=(y-s.top+scroller.scrollTop)+"px"; lbar.style.left=(clamp(q.left-s.left,8,Math.max(8,scroller.clientWidth-lbar.offsetWidth-8))+scroller.scrollLeft)+"px";
+}
+lbar.addEventListener("mousedown",e=>e.preventDefault());
+$("lbUrl").onclick=e=>{ const h=curA&&curA.getAttribute("href"); if(h&&h[0]==="#"){ e.preventDefault(); goLink(h); } };
+lbar.addEventListener("click",e=>{
+  const b=e.target.closest("[data-l]"), a=curA; if(!b||!a||!a.isConnected) return;
+  if(b.dataset.l==="copy"){ copyToast(a.getAttribute("href"),"Alamat tautan disalin."); return; }
+  if(b.dataset.l==="del"){ keepSel(()=>a.replaceWith(...a.childNodes)); vcommit("vs"); vState(); return; }
+  if(!near(vRange().startContainer,"a")) caretEnd(a);
+  vLink(); lbar.hidden=true;
+});
+/* Bilah menempel di tepi atas blok; pada blok panjang ia ikut turun selama blok masih terlihat */
+function placeCode(){
+  if(hoverPre&&!hoverPre.isConnected) hoverPre=null;
+  const r=isV()?vRange():null, p=hoverPre||(r&&near(r.startContainer,"pre")); curPre=p; cbar.hidden=!p||!isV(); if(cbar.hidden) return;
+  const y=elY(p), h=cbar.offsetHeight, s=scroller.getBoundingClientRect();
+  cbar.style.top=Math.max(y-h+15,Math.min(scroller.scrollTop+10,y+p.offsetHeight-h-6))+"px";
+  cbar.style.left=(p.getBoundingClientRect().right-s.left+scroller.scrollLeft-cbar.offsetWidth-10)+"px";
+}
+scroller.addEventListener("mouseover",e=>{ if(!fine.matches||cbar.contains(e.target)) return; const p=e.target.closest("pre"); if(p!==hoverPre){ hoverPre=p; placeCode(); } });
+scroller.addEventListener("mouseleave",()=>{ if(hoverPre){ hoverPre=null; placeCode(); } });
+scroller.addEventListener("scroll",()=>{ if(!cbar.hidden) placeCode(); },{passive:true});
+new ResizeObserver(()=>{ placeLink(); placeCode(); }).observe(pv);
+cbar.addEventListener("mousedown",e=>e.preventDefault());
+$("cbCopy").onclick=()=>{ if(!curPre) return; const t=codeText(curPre); if(t.trim()) copyToast(t,"Kode disalin."); else toast("Blok kode masih kosong."); };
+function applyWrap(){ body.classList.toggle("cwrap",S.cwrap); $("cbWrap").setAttribute("aria-pressed",S.cwrap); placeLink(); placeCode(); }
+$("cbWrap").onclick=()=>{ S.cwrap=!S.cwrap; applyWrap(); save(); };
 /* Tombol bilah format mengikuti posisi kursor */
 function vState(){
   const v=isV(), r=v?vRange():null, on=q=>!!(r&&near(r.startContainer,q));
@@ -2494,6 +2557,7 @@ function vState(){
   st.para=!hd&&!li; $("paraLab").textContent=hd?"Judul "+hd:"Paragraf"; body.classList.toggle("v",v);
   actBtns.forEach(b=>{ if(b.dataset.act in st) b.classList.toggle("on",!!st[b.dataset.act]); }); placeBubble();
   const t=r&&near(r.startContainer,"table"); tbar.hidden=!t; if(t){ tbar.style.top=(elY(t)+t.offsetHeight+4)+"px"; tbar.style.left=(t.getBoundingClientRect().left-scroller.getBoundingClientRect().left+scroller.scrollLeft)+"px"; }
+  placeLink(); placeCode();
 }
 
 /* ---------- Cari dan sorot di Dokumen ---------- */
@@ -3053,6 +3117,7 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){
     if(e.repeat||e.isComposing) return; hideTip();
     wake(); if(document.querySelector("dialog[open]")) return; if(dlg){ closeDlg(true); return; } if(closePops()) return;
+    if(!lbar.hidden){ lkOff=curA; lbar.hidden=true; return; }
     if(narrow&&olOpen){ olOpen=false; applyOutline(); refreshEditor(); return; }
     if(!$("findbar").hidden){ closeFind(); return; }
     if(inFocus()){ setFocus(false); return; }
@@ -3086,7 +3151,7 @@ if(!["edit","preview"].includes(S.view)) S.view="preview";
 if(mqMobile.matches) S.stats=false;
 if(!["editor","view"].includes(S.mtab)) S.mtab="view";
 if(!["top","bottom","left","right"].includes(S.tb)) S.tb="bottom";
-$("remote").checked=S.remote; $("srcSel").value=S.srcMode; $("wpm").value=S.wpm;
+applyWrap(); $("remote").checked=S.remote; $("srcSel").value=S.srcMode; $("wpm").value=S.wpm;
 $("longT").value=S.longT; $("longHL").checked=S.longHL;
 applyTheme(); applyFont(); applyPw(); applyFs(); applyBar(); applyOutline(); applyLn(); applyView();
 load(first); save();
