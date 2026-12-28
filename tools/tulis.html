@@ -82,7 +82,7 @@ html[data-theme="gelap"]{--bg:#161616;--panel:#1f1f1f;--ink:#e0e0e0;--mut:#a0a0a
 html[data-theme="hitam"]{--bg:#000;--panel:#0f0f0f;--ink:#d9d9d9;--mut:#969696;--line:#2a2a2a;--soft:#1a1a1a;--acc:#d9d9d9;--on:#000;--acc-soft:#2b2b2b;--accb:#4a4a4a;--tip:#262626}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{height:100%;overflow:hidden;background:var(--bg)}
-body{margin:0;position:fixed;left:0;right:0;top:0;height:var(--h,100dvh);overflow:hidden;overscroll-behavior:none;font:15px/1.4 var(--f);color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;position:fixed;left:0;right:0;top:0;height:var(--h,100dvh);overflow:hidden;overscroll-behavior:none;font:14px/1.4 var(--f);color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 button:disabled{opacity:.35;cursor:default}
@@ -95,21 +95,22 @@ svg.c{width:14px;height:14px;stroke-width:2.2;color:var(--mut)}
 /* ===== Bilah melayang ===== */
 .bar,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
 .bar{display:flex;align-items:center;padding:3px;pointer-events:auto;transition:opacity .25s}
-.b{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;flex:none}
+.b{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;flex:none}
 .b.w{padding:0 10px 0 13px;font-size:14px}
 .b[aria-pressed=true],.b.on,.b[aria-expanded=true]{background:var(--acc-soft)}
 @media(hover:hover){.b:not(:disabled):hover{background:var(--soft)}.b[aria-pressed=true]:hover,.b.on:hover{background:var(--acc-soft)}}
 .sep{width:1px;height:24px;background:var(--line);margin:0 5px;flex:none}
 #top{position:absolute;z-index:20;left:calc(var(--e) + var(--sl));right:calc(var(--e) + var(--sr));top:calc(12px + var(--st));display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;pointer-events:none}
 #tl{justify-self:start;max-width:100%;min-width:0}#tr{justify-self:end}
-#name{height:44px;border:0;background:none;padding:0 8px;width:190px;field-sizing:content;min-width:110px;max-width:min(300px,24vw);font-weight:600;text-overflow:ellipsis;border-radius:9px}
+#name{height:44px;border:0;background:none;padding:0 8px;width:190px;field-sizing:content;min-width:110px;max-width:min(300px,24vw);font-weight:600;text-overflow:ellipsis;border-radius:8px}
 #name::placeholder{color:var(--mut);opacity:1}
 #name:hover{background:var(--soft)}
-#saved{color:var(--mut);font-size:13px;padding:0 12px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#saved:empty{display:none}
+#saved{height:44px;border-radius:8px;text-align:left;color:var(--mut);font-size:12px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#saved:empty{display:none}#saved:hover,#saved[aria-expanded=true]{background:var(--soft)}
+#expBtn .od{font-weight:600}
 #saved.warn{color:var(--warn);font-weight:600}
 #viewSeg{gap:2px}
-#viewSeg button{height:44px;padding:0 18px;border-radius:9px;font-weight:600;color:var(--mut)}
+#viewSeg button{height:44px;padding:0 18px;border-radius:8px;font-weight:600;color:var(--mut)}
 #viewSeg button[aria-pressed=true]{background:var(--acc-soft);color:var(--ink)}
 #hist{position:absolute;z-index:20;left:calc(var(--e) + var(--sl));bottom:calc(12px + var(--sb))}
 #count{position:absolute;z-index:20;right:calc(var(--e) + var(--sr));bottom:calc(12px + var(--sb));font-size:14px;font-variant-numeric:tabular-nums}
@@ -120,7 +121,6 @@ svg.c{width:14px;height:14px;stroke-width:2.2;color:var(--mut)}
 #tools{position:absolute;z-index:21;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--sb));gap:1px;max-width:calc(100% - 28px)}
 #tools .ov{display:none}
 #tools b,#bubble b{font-size:17px;font-weight:700}#tools i.it,#bubble i.it{font:italic 18px Georgia,serif}
-.aa{font-size:17px;font-weight:600;letter-spacing:-.01em}
 #paraLab{min-width:62px;text-align:left}
 body[data-tbshow="0"] #tools{display:none}
 @media(min-width:851px){
@@ -218,7 +218,7 @@ body.cwrap #pv pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .hero{display:flex;align-items:baseline;gap:8px;padding:0 0 12px}
 .hero b{font-size:30px;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums}
 .hero span{color:var(--mut)}
-.selbanner{margin:0 0 12px;padding:8px 10px;border-radius:9px;background:var(--acc-soft);font-size:13px}
+.selbanner{margin:0 0 12px;padding:8px 10px;border-radius:8px;background:var(--acc-soft);font-size:13px}
 .selbanner button{display:block;margin-top:4px;font-weight:600;color:var(--lnk);min-height:28px}
 details{border-top:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;border-radius:6px}
@@ -252,7 +252,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);margin:0;fle
 .info{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--mut);color:var(--mut);font-size:10px;font-weight:700;font-style:normal;cursor:pointer;margin-left:6px;vertical-align:1px;user-select:none;flex:none;position:relative}
 .info:after{content:"";position:absolute;inset:-6px}
 .info.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
-#tipbox{position:absolute;z-index:100;max-width:280px;background:var(--tip);color:#fff;font-size:13px;line-height:1.45;padding:8px 11px;border-radius:9px;box-shadow:var(--shadow);pointer-events:none}
+#tipbox{position:absolute;z-index:100;max-width:280px;background:var(--tip);color:#fff;font-size:13px;line-height:1.45;padding:8px 11px;border-radius:8px;box-shadow:var(--shadow);pointer-events:none}
 /* cari */
 #findbar{position:absolute;z-index:18;top:calc(74px + var(--st));right:calc(var(--e) + var(--sr) + var(--dr));width:290px;padding:8px;display:grid;gap:6px}
 body.stats #findbar{right:calc(var(--e) + var(--sr) + var(--dr) + 284px)}
@@ -267,38 +267,41 @@ body.stats #findbar{right:calc(var(--e) + var(--sr) + var(--dr) + 284px)}
 #findbar .chip:has(:focus-visible){outline:2px solid var(--acc)}
 .sec{height:36px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:14px;white-space:nowrap}
 .sec:hover{background:var(--soft)}
-.pri{height:44px;border-radius:9px;padding:0 18px;font-weight:600;background:var(--acc);color:var(--on)}
+.pri{height:44px;border-radius:8px;padding:0 18px;font-weight:600;background:var(--acc);color:var(--on)}
 .pri:hover{background:var(--acc-h)}
 
 /* ===== Menu dan dialog ===== */
 .pop{position:absolute;z-index:40;padding:6px;width:260px;max-width:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
-#menuPop,#dispPop{width:320px}
+#menuPop,#dispPop,#expMenu,#savePop{width:320px}
 .mi{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 10px;border-radius:8px;text-align:left}
 .mi:hover,.mi:focus-visible{background:var(--soft)}
 .mi.on{background:var(--acc-soft)}
 .mi>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mi small{color:var(--mut);font-size:13px;white-space:nowrap}
+.mi>span em{display:block;font-style:normal;font-weight:400;color:var(--mut);font-size:12px;line-height:1.35;margin-top:1px;white-space:normal;overflow-wrap:anywhere}.mi>span em:empty{display:none}
+.mi:disabled{opacity:.35;cursor:default}.mi:disabled:hover{background:none}
+.mi small{color:var(--mut);font-size:12px;white-space:nowrap}
 .mi.cur>span{font-weight:700}
 #paraPop .h1{font-size:20px;font-weight:700}#paraPop .h2{font-size:17px;font-weight:700}#paraPop .h3{font-weight:700}#paraPop .h4{font-size:14px;font-weight:700}#paraPop .h5{font-size:13px;font-weight:700;color:var(--mut)}
 #paraPop .on:after{content:"✓";font-size:14px}#moreBtn{color:var(--mut);font-size:14px}
 .pop hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
-.pop h3{font-size:13px;color:var(--mut);font-weight:600;margin:8px 10px 4px}
+.pop .sgl{font-size:14px;margin:6px 10px 4px}
+.pop h3{font-size:12px;color:var(--mut);font-weight:600;margin:8px 10px 4px}
 .pop p{margin:4px 10px 8px;color:var(--mut);font-size:14px}
 .row{display:flex;align-items:center;flex-wrap:wrap}.row .mi{flex:1;min-width:0}
 .ra{display:flex}.row .rm{display:none}.ra .b span{display:none}
 .row .sec{margin-right:6px}.row .nm{flex:1;min-width:0;padding:0 10px;min-height:44px;display:flex;align-items:center;gap:12px}.row .nm span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .nm small{color:var(--mut);font-size:13px;white-space:nowrap}
-#menuPop hr.om{display:none}.pgh{font-weight:600}.pga{margin:8px 10px 8px}.pg p:empty{display:none}
+.pgh{font-weight:600}.pga{margin:8px 10px 8px}.pg p:empty{display:none}
 h4.sub{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .row .b{min-width:38px;color:var(--mut)}.row .b svg{width:19px;height:19px}
 @media(hover:hover){.row:not(:hover):not(:focus-within) .b{display:none}}
 /* layar sentuh: Gandakan dan Hapus muncul setelah titik tiga ditekan */
 @media(hover:none){.row .rm{display:inline-flex}.row .ra{display:none}.row.open .ra{display:flex;flex-basis:100%;gap:8px;padding:0 10px 8px}.row.open .ra .b{flex:1;border:1px solid var(--line);color:var(--ink);font-size:14px}.ra .b span{display:inline}}
-#notes,#trash{max-height:clamp(196px,calc(100dvh - 620px),484px);overflow:auto;scrollbar-width:thin}
+#notes,#trash{max-height:clamp(190px,calc(100dvh - 740px),484px);overflow:auto;scrollbar-width:thin}
 #nq{width:calc(100% - 20px);margin:2px 10px 6px}
 #dispPop .fr{padding:0 10px}
 #dispPop select{width:156px}
-.seg{display:flex;gap:2px;margin:0 8px 6px;border:1px solid var(--line);border-radius:9px;padding:2px}
-.seg button{flex:1;min-height:38px;border-radius:7px;font-size:14px;padding:0 4px}
+.seg{display:flex;gap:2px;margin:0 8px 6px;border:1px solid var(--line);border-radius:12px;padding:2px}
+.seg button{flex:1;min-height:38px;border-radius:8px;font-size:14px;padding:0 4px}
 .seg button[aria-pressed=true]{background:var(--acc-soft);font-weight:600}
 #dispPop #fontSel{width:186px}
 #themeSeg button{display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;padding:0 2px}
@@ -319,15 +322,14 @@ h4.sub{display:flex;justify-content:space-between;font-size:14px;font-weight:600
 .tdlg .pre i.h{background:var(--acc-soft);border-color:var(--accb)}
 .tdlg .err{color:var(--warn);font-size:13px;min-height:1em}
 .act{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
-.act .sec{height:44px;border-radius:9px;padding:0 16px;font-weight:600}
+.act .sec{height:44px;border-radius:8px;padding:0 16px;font-weight:600}
 #pdfDlg{width:350px}#pdfDlg select{width:158px}
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);padding:20px;width:400px;max-width:calc(100vw - 24px)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);padding:20px;width:400px;max-width:calc(100vw - 24px)}
 dialog::backdrop{background:rgba(0,0,0,.4)}
-dialog h2{font-size:19px;margin:0 0 10px}dialog p{margin:0;color:var(--mut)}
+dialog h2{font-size:18px;margin:0 0 10px}dialog p{margin:0;color:var(--mut)}
 #cheatp{width:min(1020px,calc(100vw - 32px));max-height:min(760px,calc(100dvh - 32px));padding:0;overflow:hidden}#cheatp[open]{display:flex;flex-direction:column}
 #cheatp .ph{padding-left:20px}
 #cheatBody{overflow:auto;padding:0 20px 20px;scrollbar-width:thin;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 36px;align-items:start}
-.cheatx{grid-column:1/-1}
 #cheatp h3{font-size:15px;margin:14px 0 4px}table.cheat.k td:first-child{width:44%}
 table.cheat{width:100%;border-collapse:collapse;font-size:14px}
 table.cheat th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}
@@ -339,14 +341,22 @@ table.cheat .md>*{margin-bottom:.3em}
 table.cheat .md h1,table.cheat .md h2{font-size:1.1em;border:0;margin:0 0 .2em;padding:0}
 kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap}
 #conflict{position:absolute;z-index:25;left:50%;transform:translateX(-50%);top:calc(74px + var(--st));padding:14px 16px;width:min(440px,calc(100% - 28px));font-size:14px}
-#toast{position:absolute;z-index:50;left:50%;transform:translateX(-50%);bottom:calc(76px + var(--sb));background:var(--tip);color:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:10px;padding:4px 6px 4px 16px;min-height:44px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);width:max-content;font-size:14px}
+#toast{position:absolute;z-index:39;left:50%;transform:translateX(-50%);bottom:calc(76px + var(--sb));background:var(--tip);color:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:4px 6px 4px 16px;min-height:44px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);width:max-content;font-size:14px}
 #toast button{color:#9dc1fb;font-weight:600;min-height:40px;padding:0 10px;white-space:nowrap}
 #toast #toastx{color:#fff;opacity:.7}
 #remind{position:absolute;z-index:19;left:calc(var(--e) + var(--sl));bottom:calc(76px + var(--sb));width:300px;max-width:calc(100% - 28px);padding:14px 16px;font-size:14px;transition:opacity .25s}
 #remind p{margin:0}
 #saved.stale{color:var(--ink)}
-.cheatx{display:flex;align-items:center;gap:12px;margin:0 0 6px}.cheatx .note{flex:1;margin:0}
 .om{display:none}
+/* layar awal: teks tidak menghalangi klik ke lembar tulis */
+#hello{position:absolute;z-index:3;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;padding:0 24px;pointer-events:none}
+#hello p{margin:0;color:var(--mut);font-size:16px;line-height:1.6}#hello .act{justify-content:center;margin-top:18px}#hello button{pointer-events:auto;font-size:14px;padding:0 16px}#hello .sec{background:var(--panel)}#hello .sec:hover{background:var(--soft)}
+body.kbd #hello{display:none}
+/* titik di tombol menu: suntingan belum masuk ke Drive dan tulisan statusnya sedang tidak tampil */
+#menuBtn{position:relative}
+.dvh{margin:0 0 10px!important}#dvBox .mi{padding:4px 10px}#dvBox .lst{margin:0 -10px;max-height:min(420px,50vh);overflow:auto;scrollbar-width:thin}
+@media(max-width:1100px){body.dstale #menuBtn:after{content:"";position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--warn);border:2px solid var(--panel);box-sizing:content-box}}
+#cheatBody .full{grid-column:1/-1}#cheatBody .full table.cheat.k td:first-child{width:30%}
 
 @media(min-width:851px){
   body[data-view=edit] #rPane,body[data-view=preview] #edPane{display:none}
@@ -354,14 +364,16 @@ kbd{font:12px var(--mono);border:1px solid var(--line);border-radius:5px;padding
 body.v #pos{display:none}
 @media(max-width:1100px){#saved:not(.warn){display:none}#pos .l{display:none}#pos .s{display:inline}}
 @media(max-width:850px){
-  #menuPop hr.om{display:block}.om{display:flex}.od{display:none!important}
+  .om{display:flex}.od{display:none!important}
   #tools .oh{display:none}#tools .ov{display:block}#tools .b{min-width:40px;padding:0}#tools .sep{margin:0 2px}
   @media(max-width:380px){#tools .b{min-width:39px}#tools .sep{margin:0 1px}}
   #top{display:flex;justify-content:space-between;gap:6px;left:calc(8px + var(--sl));right:calc(8px + var(--sr));top:calc(8px + var(--st))}
   #tl #name,#tl #saved:not(.warn){display:none}
   #viewSeg button{padding:0 clamp(7px,2.8vw,11px);font-size:14px}
+  #expBtn{padding:0}
   body{--wt:calc(66px + var(--st))}#work{padding-top:var(--wt)}
-  #hist{display:none}
+  #hist{left:calc(8px + var(--sl));bottom:calc(66px + var(--sb));padding:0;border-radius:10px}#hist .b{height:36px;min-width:42px}#hist svg.i{width:20px;height:20px}
+  body[data-tbshow="0"] #hist{bottom:calc(8px + var(--sb))}
   body[data-mtab=editor] #rPane,body[data-mtab=view] #edPane{display:none}
   body[data-tb] #tools{left:50%;top:auto;right:auto;bottom:calc(8px + var(--sb));max-width:calc(100% - 16px);overflow:auto hidden;scrollbar-width:none;justify-content:flex-start}
   #remind{left:8px;bottom:calc(112px + var(--sb))}
@@ -376,10 +388,10 @@ body.v #pos{display:none}
   #outline{left:8px;right:8px;width:auto;z-index:24}
   #statsPanel{right:8px;left:8px;width:auto;z-index:24}
   #cheatp{width:calc(100vw - 16px);max-width:none;max-height:calc(100dvh - 16px)}#cheatBody{display:block;padding:0 14px 14px}#cheatp .ph{padding-left:14px}
-  .cheatx{flex-direction:column;align-items:flex-start}table.cheat{table-layout:fixed}table.cheat:not(.k) td:first-child,table.cheat th:first-child{width:23%}table.cheat th:nth-child(2){width:40%}table.cheat .md ul,table.cheat .md ol{padding-left:1.3em}
+  table.cheat{table-layout:fixed}table.cheat:not(.k) td:first-child,table.cheat th:first-child{width:23%}table.cheat th:nth-child(2){width:40%}table.cheat .md ul,table.cheat .md ol{padding-left:1.3em}
   #findbar,body.stats #findbar{left:8px;right:8px;width:auto;top:calc(66px + var(--st))}
   input[type=number],input[type=text],input[type=search],select,#name{font-size:16px}
-  #menuPop [data-m] small{display:none}
+  #menuPop [data-m]:not(#bkMi):not([data-m=restore]) small,#dispPop .mi small{display:none}
   #toast{bottom:calc(110px + var(--sb))}
 }
 @media(max-width:380px){#viewSeg button{padding:0 7px}}
@@ -387,7 +399,7 @@ body.v #pos{display:none}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff;display:block;position:static}
   body>*:not(main){display:none!important}
-  #edPane,#tblbar,#linkbar,#codebar,#rPane:before,#rPane:after{display:none!important}
+  #hello,#edPane,#tblbar,#linkbar,#codebar,#rPane:before,#rPane:after{display:none!important}
   ::highlight(kalimat),::highlight(kalimat-kini),::highlight(cari),::highlight(cari-kini){background-color:transparent}
   #work,.split,#rPane,#scroll{display:block!important;overflow:visible;padding:0!important;height:auto;position:static}
   #pv.nil>p:before{content:none!important}
@@ -404,7 +416,7 @@ body.v #pos{display:none}
 <style id="printcss"></style>
 </head>
 <body data-view="preview" data-mtab="view" data-tb="bottom">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 4.5L4 9l4.500 4.500M4 9h10a5.500 5.500 0 010 11h-3"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M15.500 4.500L20 9l-4.500 4.500M20 9H10a5.500 5.500 0 000 11h3"/></symbol><symbol id="i-exp" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8L12 3.500 16.500 8M5 14v6h14v-6"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-ol" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 4.500l1.500-.7V9M4 14.500c2-1.500 3 .5 0 4.500h3"/></symbol><symbol id="i-ul" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M5.500 5h13a2 2 0 012 2v10a2 2 0 01-2 2h-13a2 2 0 01-2-2V7a2 2 0 012-2M9.500 5v14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4.500a6.500 6.500 0 110 13 6.500 6.500 0 010-13M20 20l-4.300-4.300"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><path d="M7 4h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM3.500 10h17M3.500 14.500h17M9.500 5v14"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 7h4v4c0 3-1.500 5-4 6M14 7h4v4c0 3-1.500 5-4 6"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/></symbol><symbol id="i-block" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM9.500 10l-2 2 2 2M14.500 10l2 2-2 2"/></symbol><symbol id="i-brk" viewBox="0 0 24 24"><path d="M6 3v5h12V3M6 21v-5h12v5M3 12h3M9.500 12h1.500M13.500 12h1.500M18 12h3"/></symbol><symbol id="i-strike" viewBox="0 0 24 24"><path d="M4 12h16M16.500 7.500C16 5.500 14 4.500 12 4.500c-2.500 0-4.500 1.300-4.500 3.500 0 1.500 1 2.500 2.500 3M7.500 16c.3 2.200 2.200 3.500 4.500 3.500 2.700 0 4.800-1.400 4.800-3.700 0-.6-.1-1.200-.4-1.800"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M3.500 19V5.500h6l2 2.500h9V19zM3.500 11.500h17"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></symbol><symbol id="i-view" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M12 3a9 9 0 110 18 9 9 0 010-18M9.500 9.500a2.500 2.500 0 114 2c-1 .7-1.500 1.200-1.500 2.300M12 16.800v.01"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.500a2.500 2.500 0 110 5 2.500 2.500 0 010-5"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.500H6.500v17h11V7zM14 3.500V7h3.500M9.500 12h5M9.500 16h5"/></symbol><symbol id="i-pack" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/></symbol><symbol id="i-unpack" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zM12 17.500v-6M9.500 13.500l2.500-2.500 2.500 2.500"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-cr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-cd" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-dup" viewBox="0 0 24 24"><path d="M8.500 8.500h12v12h-12zM15.500 8.500v-5h-12v12h5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 14h10l1-14M10 10.500v6M14 10.500v6"/></symbol><symbol id="i-para" viewBox="0 0 24 24"><path d="M11 20V4M16 20V4M19 4H9.500a4.500 4.500 0 000 9H11"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.500h10V9M7 17H4V9h16v8h-3M7 14h10v6.500H7z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 4.5L4 9l4.500 4.500M4 9h10a5.500 5.500 0 010 11h-3"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M15.500 4.500L20 9l-4.500 4.500M20 9H10a5.500 5.500 0 000 11h3"/></symbol><symbol id="i-exp" viewBox="0 0 24 24"><path d="M12 15V4M7.500 8L12 3.500 16.500 8M5 14v6h14v-6"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-ol" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 4.500l1.500-.7V9M4 14.500c2-1.500 3 .5 0 4.500h3"/></symbol><symbol id="i-ul" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><path d="M5.500 5h13a2 2 0 012 2v10a2 2 0 01-2 2h-13a2 2 0 01-2-2V7a2 2 0 012-2M9.500 5v14"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="M11 4.500a6.500 6.500 0 110 13 6.500 6.500 0 010-13M20 20l-4.300-4.300"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol><symbol id="i-task" viewBox="0 0 24 24"><path d="M7 4h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM3.500 10h17M3.500 14.500h17M9.500 5v14"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 7h4v4c0 3-1.500 5-4 6M14 7h4v4c0 3-1.500 5-4 6"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/></symbol><symbol id="i-block" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM9.500 10l-2 2 2 2M14.500 10l2 2-2 2"/></symbol><symbol id="i-brk" viewBox="0 0 24 24"><path d="M6 3v5h12V3M6 21v-5h12v5M3 12h3M9.500 12h1.500M13.500 12h1.500M18 12h3"/></symbol><symbol id="i-strike" viewBox="0 0 24 24"><path d="M4 12h16M16.500 7.500C16 5.500 14 4.500 12 4.500c-2.500 0-4.500 1.300-4.500 3.500 0 1.500 1 2.500 2.500 3M7.500 16c.3 2.200 2.200 3.500 4.500 3.500 2.700 0 4.800-1.400 4.800-3.700 0-.6-.1-1.200-.4-1.800"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M3.500 19V5.500h6l2 2.500h9V19zM3.500 11.500h17"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.500 10.500L12 15l4.500-4.500M5 20h14"/></symbol><symbol id="i-view" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><path d="M12 3a9 9 0 110 18 9 9 0 010-18M9.500 9.500a2.500 2.500 0 114 2c-1 .7-1.500 1.200-1.500 2.300M12 16.800v.01"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.500h10.500a4 4 0 00.6-7.950 6 6 0 00-11.600-.9A4.500 4.500 0 007 18.500z"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3.500h6M10 3.500V9.500L5 18.500c-.6 1.200.1 2 1.300 2h11.400c1.200 0 1.900-.8 1.300-2L14 9.500V3.500M7.500 14.500h9"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.500a2.500 2.500 0 110 5 2.500 2.500 0 010-5"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3.500H6.500v17h11V7zM14 3.500V7h3.500M9.500 12h5M9.500 16h5"/></symbol><symbol id="i-pack" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zM10 12h4"/></symbol><symbol id="i-unpack" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM3 4h18v4H3zM12 17.500v-6M9.500 13.500l2.500-2.500 2.500 2.500"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-cr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-cd" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-dup" viewBox="0 0 24 24"><path d="M8.500 8.500h12v12h-12zM15.500 8.500v-5h-12v12h5"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 14h10l1-14M10 10.500v6M14 10.500v6"/></symbol><symbol id="i-para" viewBox="0 0 24 24"><path d="M11 20V4M16 20V4M19 4H9.500a4.500 4.500 0 000 9H11"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.500h10V9M7 17H4V9h16v8h-3M7 14h10v6.500H7z"/></symbol></svg>
 <main id="work">
   <div class="split" id="split">
     <section class="pane" id="edPane" aria-label="Mode Markdown"><div class="edwrap" id="edwrap">
@@ -417,12 +429,13 @@ body.v #pos{display:none}
       <div id="codebar" class="card" role="toolbar" aria-label="Alat blok kode" hidden><button type="button" id="cbWrap" aria-pressed="true" title="Lipat baris panjang di semua blok kode">Lipat baris</button><button type="button" id="cbCopy" title="Salin semua kode di blok ini">Salin</button></div>
     </div></section>
   </div>
+  <div id="hello" hidden><p>Klik di mana saja lalu mulai mengetik,<br>atau lepaskan berkas .md atau .txt di sini.</p><div class="act"><button type="button" class="pri" data-m="new">Catatan kosong</button><button type="button" class="sec" data-m="drive" data-drv hidden>Buka dari Drive</button><button type="button" class="sec" data-m="open">Buka berkas</button><button type="button" class="sec" data-m="sample" data-pub>Contoh catatan</button></div></div>
 </main>
 
 <header id="top">
-  <div class="bar" id="tl"><button type="button" class="b" id="menuBtn" aria-expanded="false" aria-label="Menu" title="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button type="button" class="b od" id="toggleOutline" aria-pressed="false" aria-label="Kerangka judul" title="Kerangka judul (Alt+K)"><svg class="i" aria-hidden="true"><use href="#i-panel"/></svg></button><input id="name" maxlength="80" spellcheck="false" autocomplete="off" placeholder="Catatan tanpa judul" aria-label="Nama catatan"><span id="saved" role="status"></span></div>
+  <div class="bar" id="tl"><button type="button" class="b" id="menuBtn" aria-expanded="false" aria-label="Menu" title="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button><button type="button" class="b od" id="toggleOutline" aria-pressed="false" aria-label="Kerangka judul" title="Kerangka judul (Alt+K)"><svg class="i" aria-hidden="true"><use href="#i-panel"/></svg></button><input id="name" maxlength="80" spellcheck="false" autocomplete="off" placeholder="Catatan tanpa judul" aria-label="Nama catatan"><button type="button" id="saved" aria-expanded="false" aria-live="polite" title="Status penyimpanan"></button></div>
   <div class="bar" id="viewSeg" role="group" aria-label="Mode mengetik"><button type="button" data-view="preview" title="Mengetik langsung di hasil jadi (Alt+M)">Dokumen</button><button type="button" data-view="edit" title="Mengetik dengan sintaks Markdown (Alt+M)">Markdown</button></div>
-  <div class="bar" id="tr"><button type="button" class="b om" data-act="undo" aria-label="Urungkan" title="Urungkan"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button><button type="button" class="b om" data-act="redo" aria-label="Ulangi" title="Ulangi"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg></button><button type="button" class="b od" id="findBtn" aria-pressed="false" aria-label="Cari dan ganti" title="Cari (Ctrl+F), ganti (Ctrl+H)"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button" class="b od" id="dispBtn" aria-expanded="false" aria-label="Tampilan" title="Tampilan (Alt+T)"><span class="aa" aria-hidden="true">Aa</span></button><button type="button" class="b od" id="expBtn" aria-expanded="false" aria-label="Ekspor" title="Ekspor"><svg class="i" aria-hidden="true"><use href="#i-exp"/></svg></button><button type="button" class="b od" id="fullBtn" aria-pressed="false" aria-label="Layar penuh" title="Layar penuh"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg></button></div>
+  <div class="bar" id="tr"><button type="button" class="b od" id="findBtn" aria-pressed="false" aria-label="Cari dan ganti" title="Cari (Ctrl+F), ganti (Ctrl+H)"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button><button type="button" class="b" id="dispBtn" aria-expanded="false" aria-label="Pengaturan" title="Pengaturan (Alt+T)"><svg class="i" aria-hidden="true"><use href="#i-view"/></svg></button><button type="button" class="b w" id="expBtn" aria-expanded="false" aria-label="Unduh" title="Unduh catatan"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span class="od">Unduh</span></button><button type="button" class="b od" id="fullBtn" aria-pressed="false" aria-label="Layar penuh" title="Layar penuh"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg></button></div>
 </header>
 <div class="bar" id="hist"><button type="button" class="b" data-act="undo" aria-label="Urungkan" title="Urungkan (Ctrl+Z)"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button><button type="button" class="b" data-act="redo" aria-label="Ulangi" title="Ulangi (Ctrl+Y)"><svg class="i" aria-hidden="true"><use href="#i-redo"/></svg></button></div>
 <div class="bar" id="count"><span id="pos"></span><button type="button" class="b" id="wc" aria-pressed="false"><span id="wcT"></span></button></div>
@@ -457,38 +470,40 @@ body.v #pos{display:none}
 <div class="card pop" id="menuPop" role="dialog" aria-label="Menu" hidden>
     <input type="text" class="om" id="nameM" maxlength="80" placeholder="Catatan tanpa judul" aria-label="Nama catatan" style="width:100%;height:44px;margin:0 0 4px;font-weight:600">
     <div class="pg" data-p="main">
-    <button type="button" class="mi" data-m="new"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Catatan baru</span></button>
-    <hr><h3>Catatan saya<span class="info" tabindex="0" role="button" aria-label="Keterangan penyimpanan" data-tip="Semua catatan disimpan otomatis di peramban ini dan tidak ada teks yang diunggah. Catatan hilang bila data peramban dihapus, jadi atur folder cadangan atau unduh cadangan secara berkala lewat menu ini.">i</span></h3>
+    <h3>Mulai catatan</h3><button type="button" class="mi" data-m="new"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span>Catatan kosong<em>Dari awal, diisi sendiri</em></span><small>Alt+N</small></button><button type="button" class="mi" data-m="drive" data-drv hidden><svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg><span>Buka dari Drive…<em>Dari folder Second Brain</em></span></button><button type="button" class="mi" data-m="open"><svg class="i" aria-hidden="true"><use href="#i-open"/></svg><span>Buka berkas…<em>Dari .md atau .txt</em></span><small>Ctrl+O</small></button><button type="button" class="mi" data-m="sample" data-pub><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg><span>Contoh catatan<em>Dari catatan yang disediakan</em></span></button>
+    <hr><h3>Catatan ini</h3><button type="button" class="mi" data-m="save" id="saveMi"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Simpan ke komputer<em></em></span><small>Ctrl+S</small></button><button type="button" class="mi om" data-m="find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Cari dan ganti</span></button><button type="button" class="mi om" data-m="outline"><svg class="i" aria-hidden="true"><use href="#i-panel"/></svg><span>Kerangka judul</span></button>
+    <hr><h3>Catatan saya<span class="info" tabindex="0" role="button" aria-label="Keterangan penyimpanan" data-tip="Semua catatan disimpan otomatis di peramban ini dan tidak ada yang diunggah. Catatan hilang bila data peramban dihapus, jadi buat cadangan secara berkala.">i</span></h3>
     <input type="search" id="nq" placeholder="Cari catatan" aria-label="Cari catatan" hidden><div id="notes"></div>
-    <button type="button" class="mi" data-pg="trash" id="trashMi"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span>Baru dihapus</span><small></small></button>
-    <hr class="om"><button type="button" class="mi om" data-m="find"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span>Cari dan ganti</span></button><button type="button" class="mi om" data-m="outline"><svg class="i" aria-hidden="true"><use href="#i-panel"/></svg><span>Kerangka judul</span></button><button type="button" class="mi om" data-m="disp"><svg class="i" aria-hidden="true"><use href="#i-view"/></svg><span>Tampilan</span></button>
-    <hr><button type="button" class="mi" data-m="open"><svg class="i" aria-hidden="true"><use href="#i-open"/></svg><span>Buka berkas…</span></button><button type="button" class="mi" data-m="save" id="saveMi"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span>Simpan berkas</span><small>Ctrl+S</small></button><button type="button" class="mi om" data-m="exp"><svg class="i" aria-hidden="true"><use href="#i-exp"/></svg><span>Ekspor…</span></button>
-    <hr><button type="button" class="mi" data-pg="folder" id="folderMi"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span>Folder cadangan…</span><small></small></button><button type="button" class="mi" data-m="backup"><svg class="i" aria-hidden="true"><use href="#i-pack"/></svg><span>Unduh cadangan</span></button><button type="button" class="mi" data-m="restore"><svg class="i" aria-hidden="true"><use href="#i-unpack"/></svg><span>Pulihkan cadangan…</span></button>
-    <hr><button type="button" class="mi om" data-m="full" id="fullMi"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg><span>Layar penuh</span></button><button type="button" class="mi" data-m="focus"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>Sembunyikan alat</span><small>Alt+A</small></button><button type="button" class="mi" data-m="cheat"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span>Contekan dan pintasan</span><small>Alt+/</small></button>
+    <button type="button" class="mi" data-pg="trash" id="trashMi"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><span>Baru dihapus<em>Tersimpan 30 hari</em></span><small></small></button>
+    <hr><h3>Cadangan</h3><button type="button" class="mi" data-pg="folder" id="folderMi" data-pub><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span>Folder cadangan…<em></em></span></button><button type="button" class="mi" data-m="backup" id="bkMi"><svg class="i" aria-hidden="true"><use href="#i-pack"/></svg><span>Cadangkan semua catatan<em></em></span><small>.json</small></button><button type="button" class="mi" data-m="restore"><svg class="i" aria-hidden="true"><use href="#i-unpack"/></svg><span>Pulihkan cadangan…<em>Salinan baru dari berkas cadangan</em></span><small>.json</small></button>
+    <hr><button type="button" class="mi" data-m="cheat"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span>Panduan dan pintasan<em>Alur kerja, sintaks, dan pintasan</em></span><small>Alt+/</small></button>
     </div>
     <div class="pg" data-p="trash" hidden><button type="button" class="mi pgh" data-pg="main" aria-label="Kembali dari Baru dihapus"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span>Baru dihapus</span></button><hr><p>Catatan di sini dihapus permanen setelah 30 hari.</p><div id="trash"></div><div class="act pga"><button type="button" class="sec" id="trashAll">Hapus semua sekarang</button></div></div>
     <div class="pg" data-p="folder" hidden><button type="button" class="mi pgh" data-pg="main" aria-label="Kembali dari Folder cadangan"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span>Folder cadangan</span></button><hr><p id="fdT"></p><p id="fdS" role="status"></p><div class="act pga"><button type="button" class="sec" id="fdOff">Lepas</button><button type="button" class="pri" id="fdPick">Pilih folder…</button></div></div>
 </div>
-<div class="card pop" id="dispPop" role="dialog" aria-label="Tampilan" hidden>
-    <h3>Warna</h3><div class="seg" id="themeSeg" role="group" aria-label="Warna"><button type="button" data-v="putih"><i style="background:#fff"></i>Putih</button><button type="button" data-v="terang"><i style="background:#f3f3f3"></i>Terang</button><button type="button" data-v="gelap"><i style="background:#161616"></i>Gelap</button><button type="button" data-v="hitam"><i style="background:#000"></i>Hitam</button></div>
+<div class="card pop" id="dispPop" role="dialog" aria-label="Pengaturan" hidden>
+    <h3>Tampilan</h3><div class="sgl">Warna</div><div class="seg" id="themeSeg" role="group" aria-label="Warna"><button type="button" data-v="putih"><i style="background:#fff"></i>Putih</button><button type="button" data-v="terang"><i style="background:#f3f3f3"></i>Terang</button><button type="button" data-v="gelap"><i style="background:#161616"></i>Gelap</button><button type="button" data-v="hitam"><i style="background:#000"></i>Hitam</button></div>
     <div id="optV">
-    <h3>Lebar naskah</h3><div class="seg" id="pwSeg" role="group" aria-label="Lebar naskah"><button type="button" data-v="720">Sempit</button><button type="button" data-v="860">Sedang</button><button type="button" data-v="1200">Lebar</button><button type="button" data-v="full">Penuh</button></div>
+    <div class="sgl">Lebar naskah</div><div class="seg" id="pwSeg" role="group" aria-label="Lebar naskah"><button type="button" data-v="720">Sempit</button><button type="button" data-v="860">Sedang</button><button type="button" data-v="1200">Lebar</button><button type="button" data-v="full">Penuh</button></div>
     <div class="fr"><label class="lab" for="fontSel">Huruf</label><select id="fontSel"><optgroup label="Tanpa kait"><option value="arial">Arial</option><option value="atkinson">Atkinson Hyperlegible</option><option value="geist">Geist</option><option value="inter">Inter</option><option value="source-sans">Source Sans 3</option></optgroup><optgroup label="Berkait"><option value="georgia">Georgia</option><option value="libre-baskerville">Libre Baskerville</option><option value="lora">Lora</option><option value="times">Times New Roman</option></optgroup><optgroup label="Mono"><option value="courier-new">Courier New</option><option value="geist-mono">Geist Mono</option></optgroup></select></div>
     <div class="fr"><span class="lab">Ukuran huruf</span><span class="step"><button type="button" class="b" id="szDown" aria-label="Perkecil huruf" title="Perkecil huruf"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="val" id="szVal"></span><button type="button" class="b" id="szUp" aria-label="Perbesar huruf" title="Perbesar huruf"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div>
     </div><div id="optM" hidden>
     <div class="fr"><span class="lab">Ukuran huruf</span><span class="step"><button type="button" class="b" id="fsDown" aria-label="Perkecil huruf Markdown" title="Perkecil huruf Markdown"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="val" id="fsVal"></span><button type="button" class="b" id="fsUp" aria-label="Perbesar huruf Markdown" title="Perbesar huruf Markdown"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div>
     <label class="fr"><span class="lab">Nomor baris</span><input type="checkbox" id="lnChk"></label>
     </div>
-    <div class="fr od"><label class="lab" for="tbSel">Bilah alat</label><select id="tbSel"><option value="bottom">Bawah</option><option value="top">Atas</option><option value="left">Kiri</option><option value="right">Kanan</option><option value="off">Sembunyi</option></select></div>
+    <hr><h3>Alat</h3>
+    <div class="fr od"><label class="lab" for="tbSel">Letak bilah alat</label><select id="tbSel"><option value="bottom">Bawah</option><option value="top">Atas</option><option value="left">Kiri</option><option value="right">Kanan</option><option value="off">Sembunyi</option></select></div>
     <label class="fr" id="optR"><span class="lab">Gambar internet<span class="info" tabindex="0" role="button" aria-label="Keterangan gambar internet" data-tip="Secara bawaan gambar dari internet diblokir agar tampilan tidak menghubungi server lain. Gambar yang ditanam langsung (data:image) selalu tampil.">i</span></span><input type="checkbox" id="remote"></label>
+    <button type="button" class="mi" data-m="focus"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span>Sembunyikan alat<em>Tampilkan lagi lewat ikon mata</em></span><small>Alt+A</small></button><button type="button" class="mi om" data-m="full" id="fullMi"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg><span>Layar penuh</span></button>
 </div>
-<div class="card pop" id="expMenu" role="menu" aria-label="Ekspor" hidden><button type="button" class="mi" role="menuitem" data-m="pdf"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span>PDF</span><small>.pdf</small></button><button type="button" class="mi" role="menuitem" data-m="dlmd"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span>Markdown</span><small>.md</small></button><button type="button" class="mi" role="menuitem" data-m="dlhtml"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span>Halaman web</span><small>.html</small></button></div>
+<div class="card pop" id="expMenu" role="menu" aria-label="Unduh" hidden><button type="button" class="mi" role="menuitem" data-m="pdf"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span>PDF…<em>Untuk dicetak atau dibagikan</em></span><small>.pdf</small></button><button type="button" class="mi" role="menuitem" data-m="dlmd"><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg><span>Markdown<em>Naskah asli, bisa disunting lagi</em></span><small>.md</small></button><button type="button" class="mi" role="menuitem" data-m="dlhtml"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span>Halaman web<em>Dapat dibuka di semua peramban</em></span><small>.html</small></button></div>
+<div class="card pop" id="savePop" role="dialog" aria-label="Status penyimpanan" hidden></div>
 <div class="card pop" id="paraPop" role="menu" aria-label="Gaya teks" hidden><button type="button" class="mi" role="menuitem" data-act="para" title="Paragraf (Ctrl+Alt+0)"><span>Paragraf</span></button><button type="button" class="mi" role="menuitem" data-act="h1" title="Judul 1 (Ctrl+Alt+1)"><span class="h1">Judul 1</span></button><button type="button" class="mi" role="menuitem" data-act="h2" title="Judul 2 (Ctrl+Alt+2)"><span class="h2">Judul 2</span></button><button type="button" class="mi" role="menuitem" data-act="h3" title="Judul 3 (Ctrl+Alt+3)"><span class="h3">Judul 3</span></button><button type="button" class="mi" role="menuitem" id="moreBtn" aria-expanded="false" aria-controls="paraMore"><span>Lainnya</span><svg class="i c" aria-hidden="true"><use href="#i-cd"/></svg></button><div id="paraMore" hidden><button type="button" class="mi" role="menuitem" data-act="h4" title="Judul 4 (Ctrl+Alt+4)"><span class="h4">Judul 4</span></button><button type="button" class="mi" role="menuitem" data-act="h5" title="Judul 5 (Ctrl+Alt+5)"><span class="h5">Judul 5</span></button><hr><button type="button" class="mi" role="menuitem" data-act="strike"><svg class="i" aria-hidden="true"><use href="#i-strike"/></svg><span>Coret</span></button><button type="button" class="mi" role="menuitem" data-act="code"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span>Kode sebaris</span></button></div></div>
 <div class="card pop" id="insPop" role="menu" aria-label="Sisipkan" hidden><button type="button" class="mi" role="menuitem" data-act="table"><svg class="i" aria-hidden="true"><use href="#i-table"/></svg><span>Tabel…</span></button><button type="button" class="mi" role="menuitem" data-act="quote"><svg class="i" aria-hidden="true"><use href="#i-quote"/></svg><span>Kutipan</span></button><button type="button" class="mi" role="menuitem" data-act="codeblock"><svg class="i" aria-hidden="true"><use href="#i-block"/></svg><span>Blok kode</span></button><button type="button" class="mi" role="menuitem" data-act="pagebreak"><svg class="i" aria-hidden="true"><use href="#i-brk"/></svg><span>Halaman baru di PDF</span></button></div>
 
 <div class="card" id="conflict" role="alert" hidden><span>Catatan ini juga diubah di tab lain. Pilih versi yang dipakai.</span><div class="act"><button type="button" class="sec" id="cfLoad">Muat versi tab lain</button><button type="button" class="pri" id="cfKeep">Pakai versi ini</button></div></div>
 <div class="bar" id="unfocus" hidden><button type="button" class="b" id="unfocusBtn" aria-label="Tampilkan alat" title="Tampilkan alat (Alt+A atau Esc)"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
-<dialog id="cheatp" aria-label="Contekan dan pintasan"><div class="ph"><span>Contekan dan pintasan</span><button type="button" class="b" id="cheatClose" aria-label="Tutup contekan" title="Tutup contekan"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div id="cheatBody"></div></dialog>
+<dialog id="cheatp" aria-label="Panduan dan pintasan"><div class="ph"><span>Panduan dan pintasan</span><button type="button" class="b" id="cheatClose" aria-label="Tutup panduan" title="Tutup panduan"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><div id="cheatBody"></div></dialog>
 <div id="tipbox" hidden role="tooltip"></div>
 <div id="toast" hidden role="status"><span id="toastm"></span><button type="button" id="toastu">Urungkan</button><button type="button" id="toastx" aria-label="Tutup pesan">✕</button></div>
 <div class="card" id="remind" role="status" hidden><p id="remindT"></p><div class="act"><button type="button" class="sec" id="remindNo">Nanti</button><button type="button" class="pri" id="remindOk">Cadangkan</button></div></div>
@@ -505,6 +520,11 @@ const bubble=$("bubble");
 const KEY="nulis.v1", NKEY="nulis.d.";
 const mqMobile=matchMedia("(max-width:850px)");
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* Satu berkas untuk dua peran: umum (GitHub) dan pribadi (Apps Script dengan Google Drive).
+   DV diisi oleh bagian sambungan Drive; DV.st(id,teks) bernilai "" (belum di Drive), "sama", atau "lama". */
+const DRIVE=!!(window.google&&google.script&&google.script.run); let DV=null, mulai=false;
+document.querySelectorAll(DRIVE?"[data-drv]":"[data-pub]").forEach(x=>{ x.hidden=false; }); document.querySelectorAll(DRIVE?"[data-pub]":"[data-drv]").forEach(x=>x.remove());
 
 /* ---------- Penyimpanan ----------
    Tiap catatan punya kunci sendiri di penyimpanan peramban; pengaturan disimpan terpisah.
@@ -527,13 +547,28 @@ function put(k,v){
   }
 }
 const save=()=>put(KEY,JSON.stringify(S));
+const GAGAL="Penyimpanan peramban penuh atau dinonaktifkan, misalnya di mode privat. Kosongkan Baru dihapus bila penuh. Unduh .md agar tulisan tidak hilang.";
 function setSaveState(t){
-  const el=$("saved");
-  if(!saveOK){ el.textContent="Gagal menyimpan"; el.className="warn"; el.title="Penyimpanan peramban penuh atau dinonaktifkan, misalnya di mode privat. Kosongkan Baru dihapus bila penuh. Unduh .md agar tulisan tidak hilang."; return; }
-  const at=savedAt?"Tersimpan di peramban pukul "+savedAt+".":"Tersimpan di peramban.", d=t||!M.stored?null:fileOld();
-  el.className=d?"stale":""; el.textContent=t||(!M.stored?"":d?"Berkas .md belum diperbarui":d===false?"Tersimpan di berkas .md":inFolder()?"Tersimpan di peramban dan folder":"Tersimpan di peramban");
-  el.title=!M.stored?"":d?at+" "+fh.h.name+" di komputer masih versi lama. Tekan Ctrl+S untuk memperbaruinya.":d===false?at+" "+fh.h.name+" di komputer juga sudah sama.":at+(fh?"":" Tekan Ctrl+S untuk menyimpan berkas .md di komputer.");
+  const el=$("saved"), s=DV&&M.stored&&!t?DV.st(M.id,src.value):null; helloUI();
+  if(!t) body.classList.toggle("dstale",s==="lama");
+  if(!saveOK){ el.textContent="Gagal menyimpan"; el.className="warn"; return; }
+  const d=DRIVE?s==="lama":!t&&M.stored&&fileOld();
+  el.className=d?"stale":""; el.textContent=t||(!M.stored?"":DRIVE?({sama:"Tersimpan di Drive",lama:"Belum disimpan ke Drive"})[s]||"Di peramban saja":d?"Berkas .md belum diperbarui":"Tersimpan");
 }
+const bkText=()=>{ const l=bkGet().last; return l?new Date(l).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}):"belum pernah"; };
+/* Isi kotak status: keadaan di peramban, lalu keadaan di Drive atau di berkas komputer */
+function fillSave(){
+  flush(); const p=$("savePop"), s=DV&&M.stored?DV.st(M.id,src.value):"", P=x=>{ const e=document.createElement("p"); e.textContent=x; return e; }, h=document.createElement("h3"); h.textContent="Status penyimpanan"; p.replaceChildren(h);
+  if(!saveOK) p.append(P(GAGAL));
+  else{
+    p.append(P("Catatan ini tersimpan otomatis di peramban pada perangkat ini"+(M.upd?", terakhir "+new Date(M.upd).toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"")+"."));
+    if(DRIVE) p.append(P(s==="sama"?"Isinya sama dengan "+DV.nm(M.id)+" di Drive.":s==="lama"?DV.nm(M.id)+" di Drive masih versi lama.":"Catatan ini belum punya berkas di Drive."));
+    else{ const d=fileOld(); if(d!==null) p.append(P(fh.h.name+" di komputer "+(d?"masih versi lama.":"sudah sama."))); if(inFolder()) p.append(P("Salinannya juga ada di folder “"+fd.h.name+"”.")); }
+  }
+  p.append(P("Cadangan semua catatan: "+bkText()+"."),document.createElement("hr"),$("saveMi").cloneNode(true),$("bkMi").cloneNode(true)); p.querySelectorAll("[id]").forEach(x=>x.removeAttribute("id"));
+}
+/* Tombol di tengah lembar kosong, sampai pengguna memilih atau mulai menulis */
+function helloUI(){ $("hello").hidden=mulai||M.stored||!!M.name||!!src.value.trim(); }
 function readNote(id){ const r=jget(NKEY+id); return r&&typeof r.t==="string"?{id,name:String(r.n||"").slice(0,80),t:r.t,upd:+r.u||0,born:+r.b||0,title:String(r.h||"")}:null; }
 function allNotes(){ const out=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith(NKEY)){ const n=readNote(k.slice(NKEY.length)); if(n) out.push(n); } } }catch(e){} return out.sort((a,b)=>b.upd-a.upd); }
 const writeNote=n=>{ const r=put(NKEY+n.id,JSON.stringify({n:n.name,h:n.title,u:n.upd,b:n.born,t:n.t})); if(r) folderSoon(); return r; };
@@ -566,7 +601,7 @@ function showName(){
 }
 /* Buka sebuah catatan di editor */
 function load(n){
-  flush(); clearTimeout(saveT); closeDlg(false); savePos(); keepHist();
+  mulai=false;   flush(); clearTimeout(saveT); closeDlg(false); savePos(); keepHist();
   M={id:n.id,name:n.name||"",born:n.born||Date.now(),upd:n.upd||0,stored:!!n.stored}; src.value=T=n.t||""; savedAt=null;
   const kh=HM.get(M.id), ok=kh&&kh.cur===T; Object.assign(hist,{cur:T,a:ok?kh.a:[],i:ok?kh.i:0,t:0,sel:null,kind:""}); edited=false; otherText=null; $("conflict").hidden=true; lsFocus=null; selKey=""; picked=null; vi=-1; paint("kalimat-kini",[]);
   fh=null; if(n.handle) bindFile(n.handle,n.mtime,src.value); else fhGet(M.id);
@@ -610,7 +645,7 @@ function delNote(id){
 }
 function renameNote(v){ M.name=v.trim().slice(0,80); if(M.name===autoTitle()) M.name=""; saveText(); showName(); }
 for(const x of [$("name"),$("nameM")]){ x.addEventListener("change",()=>renameNote(x.value)); x.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); x.blur(); if(x.id==="name") focusEd(); else closePops(); } else if(e.key==="Escape"){ e.stopPropagation(); x.value=noteName(); x.blur(); if(x.id==="nameM") closePops(); } }); }
-function backup(){ flush(); const a=allNotes(); if(!a.length){ toast("Belum ada catatan untuk dicadangkan."); return; } download("tulis-cadangan-"+new Date().toLocaleDateString("sv")+".json",JSON.stringify({app:"nulis",v:1,notes:a}),"application/json"); bkSet({last:Date.now(),no:0}); $("remind").hidden=true; toast(a.length+" catatan dicadangkan."); }
+function backup(){ flush(); const a=allNotes(); if(!a.length){ toast("Belum ada catatan untuk dicadangkan."); return; } download("Cadangan Tulis "+new Date().toLocaleDateString("sv")+" ("+a.length+" catatan).json",JSON.stringify({app:"nulis",v:1,notes:a}),"application/json"); bkSet({last:Date.now(),no:0}); $("remind").hidden=true; toast(a.length+" catatan dicadangkan dalam satu berkas."); }
 /* Pengingat: 14 hari tanpa cadangan dan ada catatan yang berubah. "Nanti" menundanya 3 hari. */
 const BKEY="nulis.cadangan", DAY=864e5;
 const bkGet=()=>jget(BKEY)||{};
@@ -634,7 +669,7 @@ const folderMap=()=>jget(FKEY)||{};
 const inFolder=()=>{ const r=fd&&fd.ok&&!fd.err&&folderMap()[M.id]; return !!r&&r.s===mark(src.value); };
 async function fdPut(h){ const d=await fdbOpen(), o=d.transaction("berkas","readwrite").objectStore("berkas"); h?o.put(h,"#folder"):o.delete("#folder"); }
 async function folderInit(){
-  if(!window.showDirectoryPicker){ $("folderMi").hidden=true; return; }
+  if(DRIVE) return; if(!window.showDirectoryPicker){ $("folderMi").hidden=true; return; }
   try{ const d=await fdbOpen(), h=await new Promise((ok,no)=>{ const r=d.transaction("berkas").objectStore("berkas").get("#folder"); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }); if(!h||fd) return;
     fd={h,ok:await h.queryPermission({mode:"readwrite"})==="granted"}; fd.ok?folderSync():folderAsk(); folderUI(); }catch(e){}
 }
@@ -678,7 +713,8 @@ async function folderSync(loud){
   fdBusy=false; folderUI(); setSaveState(); if(fdMore){ fdMore=false; folderSoon(); } return done;
 }
 function folderUI(){
-  $("folderMi").querySelector("small").textContent=!fd?"belum diatur":!fd.ok?"perlu izin":fd.err?"bermasalah":fd.h.name;
+  if(DRIVE) return;
+  $("folderMi").querySelector("em").textContent=!fd?"Salinan .md otomatis, belum diatur":!fd.ok?"Perlu izin ulang":fd.err?"Bermasalah, buka untuk melihat":"Salinan otomatis ke "+fd.h.name;
   $("fdT").textContent=fd?"Setiap catatan disalin otomatis sebagai berkas .md ke folder “"+fd.h.name+"”.":"Pilih satu folder di komputer. Setiap catatan akan disalin otomatis ke sana sebagai berkas .md. Pilih folder Google Drive untuk desktop bila salinannya ingin ikut tersimpan di Google Drive.";
   $("fdS").textContent=!fd?"":!fd.ok?"Peramban belum memberi izin menulis ke folder ini.":fd.err||(fd.at?"Terakhir diperbarui pukul "+new Date(fd.at).toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+". Menghapus catatan tidak menghapus berkasnya.":"Sedang menyalin…");
   $("fdOff").hidden=!fd; $("fdPick").textContent=!fd?"Pilih folder…":!fd.ok?"Izinkan":"Ganti folder…"; if(!$("menuPop").hidden) placePop(POPS[0]);
@@ -723,48 +759,57 @@ async function saveFile(){
 }
 function ask(t,p,ops){ return new Promise(ok=>{ const d=document.createElement("dialog"), H=document.createElement("h2"), q=document.createElement("p"), a=document.createElement("div"); H.textContent=t; q.textContent=p; a.className="act"; let v=0; ops.forEach(([l,x],i)=>{ const b=document.createElement("button"); b.type="button"; b.className=i===ops.length-1?"pri":"sec"; b.textContent=l; b.onclick=()=>{ v=x; d.close(); }; a.append(b); }); d.append(H,q,a); d.onclose=()=>{ d.remove(); ok(v); }; body.append(d); d.showModal(); }); }
 
-const SAMPLE=`# Mengenal Tulis
+const SAMPLE_NAME="Contoh: notulen rapat kunjungan lapangan (fiktif)";
+const SAMPLE=`# Notulen rapat kunjungan lapangan
 
-Klik di mana saja lalu mulai mengetik. Bilah alat memudar selama Anda mengetik dan muncul lagi saat tetikus digerakkan. Semua tulisan tersimpan di peramban ini dan tidak ada teks yang diunggah.
+- **Tanggal:** Senin, 12 Januari 2026
+- **Tempat:** Ruang rapat lantai 2
+- **Pencatat:** Dina
 
-## Dua mode mengetik
+> Catatan ini fiktif. Isinya bebas diubah untuk mencoba Tulis.
 
-- **Dokumen**: mengetik langsung di hasil jadi, seperti di aplikasi pengolah kata
-- **Markdown**: mengetik dengan sintaks Markdown
+## Keputusan
 
-Keduanya mengubah naskah yang sama. Tekan Alt+M untuk berpindah.
+1. Kunjungan ke peternakan sapi perah berlangsung satu hari pada *Sabtu, 24 Januari 2026*.
+2. Peserta dibagi menjadi tiga kelompok dengan satu pendamping.
+3. Berangkat pukul ~~06.00~~ **06.30** karena bus baru tersedia setelah pukul enam.
 
-## Cara memakai
+## Pembagian kelompok
 
-- Ketik \`#\` atau \`-\` lalu spasi di awal paragraf untuk membuat judul atau daftar
-- Ctrl+B tebal, Ctrl+I miring, Ctrl+K tautan, dan Ctrl+S menyimpan berkas .md di komputer
-- Teks dari Word atau Google Docs tetap membawa formatnya saat ditempel
-- Alt+A menyembunyikan alat, Alt+/ membuka contekan dan daftar pintasan
-- Letak bilah alat, warna, dan huruf diatur di Tampilan (tombol Aa)
-- Pilih Sisipkan, Halaman baru untuk memulai halaman baru di PDF
+| Kelompok | Lokasi | Pendamping | Peserta |
+| :--- | :--- | :--- | ---: |
+| A | Kandang dan pakan | Bu Ratna | 12 |
+| B | Ruang pemerahan | Pak Hasan | 11 |
+| C | Pengolahan susu | Bu Lestari | 12 |
 
-## Menyimpan dan mencadangkan
+## Tugas sebelum berangkat
 
-Catatan tersimpan otomatis di peramban ini. Bila data peramban dihapus atau perangkat rusak, catatan ikut hilang. Karena itu, siapkan cadangan lewat tombol menu di kiri atas.
+- [x] Mengirim surat izin ke pengelola peternakan
+- [x] Memesan bus untuk 38 orang
+- [ ] Membagikan daftar perlengkapan
+    - Sepatu bot
+    - Baju pelindung
+    - Botol minum
+- [ ] Menyiapkan lembar pengamatan
 
-- **Folder cadangan**: pilih satu folder di komputer, lalu setiap catatan disalin otomatis ke sana sebagai berkas .md. Fitur ini memerlukan Chrome atau Edge di komputer. Folder Google Drive untuk desktop juga bisa dipilih.
-- **Unduh cadangan**: semua catatan diunduh menjadi satu berkas. Simpan berkas itu di tempat lain, lalu buka lewat **Pulihkan cadangan** saat diperlukan.
+## Pertanyaan untuk pengelola
 
-Folder cadangan bekerja satu arah: suntingan pada berkas di folder tidak masuk ke Tulis. Catatan yang dihapus masih bisa dipulihkan selama 30 hari lewat **Baru dihapus** di menu.
+- Berapa kali sapi diperah dalam sehari?
+- Bagaimana susu dijaga tetap dingin sampai ke tempat pengolahan?
+- Apa yang dilakukan bila ada sapi yang sakit?
 
-## Contoh format
+## Penamaan berkas
 
-Tersedia ~~teks coret~~, kode sebaris seperti \`const lokal = true;\`, dan tabel.
+Foto dan lembar pengamatan disimpan dengan pola \`kelompok_lokasi_nomor\`, misalnya:
 
-| Alat | Berjalan di |
-| --- | :---: |
-| Penyuntingan | Lokal |
-| Statistik | Lokal |
+\`\`\`
+A_kandang_01.jpg
+B_pemerahan_01.jpg
+\`\`\`
 
-- [x] Menulis
-- [ ] Menerbitkan
+---
 
-> Gambar dari internet diblokir secara bawaan, sehingga halaman ini tidak menghubungi server lain.
+Rapat berikutnya: Rabu, 21 Januari 2026, pukul 10.00.
 `;
 
 /* ---------- Parser Markdown ----------
@@ -1561,7 +1606,7 @@ function openDlg(title,html,o){
   });
   document.addEventListener("mousedown",dlgOutside,true); return d;
 }
-/* Letak dialog: dekat kursor (link), di bawah tombol Ekspor (pdf), atau di dekat bilah format */
+/* Letak dialog: dekat kursor (link), di bawah tombol Unduh (pdf), atau di dekat bilah format */
 function placeDlg(d,at){
   const W=body.clientWidth, H=body.clientHeight, w=d.offsetWidth, h=d.offsetHeight; let x=(W-w)/2, y=(H-h)/2;
   if(at==="pdf"){ const b=$("expBtn").getBoundingClientRect(); if(b.width){ x=b.right+3-w; y=b.bottom+10; } }
@@ -2791,21 +2836,38 @@ const CHEAT=[
   ["Tanda apa adanya","\\*bukan miring\\*"]
 ];
 const KEYS=[
-  ["Alt+M","Berpindah antara Dokumen dan Markdown"],["Alt+A","Sembunyikan atau tampilkan alat"],["Alt+T","Tampilan"],["Alt+S","Statistik"],["Alt+K","Kerangka judul"],["Alt+/","Contekan dan pintasan"],["Esc","Bertahap: tutup kotak yang terbuka, tampilkan alat, lalu keluar dari layar penuh"],
+  ["Alt+N","Catatan kosong baru"],["Ctrl+O","Buka berkas"],["Ctrl+S",DRIVE?"Simpan ke Drive":"Simpan ke berkas .md di komputer"],
+  ["Alt+M","Berpindah antara Dokumen dan Markdown"],["Alt+A","Sembunyikan atau tampilkan alat"],["Alt+T","Pengaturan"],["Alt+S","Statistik"],["Alt+K","Kerangka judul"],["Alt+/","Panduan dan pintasan"],["Esc","Bertahap: tutup kotak yang terbuka, tampilkan alat, lalu keluar dari layar penuh"],
   ["Ctrl+B / Ctrl+I","Tebal / miring"],["Ctrl+K","Sisipkan tautan"],["Ctrl+F","Cari"],["Ctrl+H","Cari dan ganti"],["F3 / Shift+F3","Hasil cari berikutnya / sebelumnya"],
-  ["Ctrl+P","Ekspor PDF"],["Ctrl+Z / Ctrl+Y","Urungkan / ulangi, berlaku di kedua mode"],["Ctrl+Alt+1 / Ctrl+Alt+0","Judul 1 (sampai 5) / paragraf"],["Ctrl+S","Simpan ke berkas .md di komputer"],["Ctrl+Shift+V","Tempel sebagai teks biasa"],["Ctrl+V di teks terpilih","Alamat web menjadi tautan"],["Enter","Lanjutkan daftar atau kutipan"],["Tab / Shift+Tab","Jorokkan butir daftar"],
+  ["Ctrl+P","Unduh PDF"],["Ctrl+Z / Ctrl+Y","Urungkan / ulangi, berlaku di kedua mode"],["Ctrl+Alt+1 / Ctrl+Alt+0","Judul 1 (sampai 5) / paragraf"],["Ctrl+Shift+V","Tempel sebagai teks biasa"],["Ctrl+V di teks terpilih","Alamat web menjadi tautan"],["Enter","Lanjutkan daftar atau kutipan"],["Tab / Shift+Tab","Jorokkan butir daftar"],
   ["Alt+Klik di Dokumen","Menuju baris sumbernya di Markdown"],["Ctrl+Klik tautan","Membuka tautan di Dokumen"]
+];
+const GUIDE=[
+  ["Dua mode mengetik","Dokumen: mengetik langsung di hasil jadi. Markdown: mengetik dengan sintaks. Keduanya mengubah naskah yang sama"],
+  ["Judul dan daftar","Ketik # atau - lalu spasi di awal paragraf, atau pakai bilah alat"],
+  ["Menempel dari Word atau Google Docs","Formatnya ikut terbawa"],
+  ["Halaman baru di PDF","Pilih Sisipkan, Halaman baru di PDF"],
+  ["Warna, huruf, dan letak bilah alat","Tombol Pengaturan di kanan atas"],
+  ["Statistik teks","Klik jumlah kata di sudut layar"],
+  ["Gambar dari internet","Diblokir secara bawaan. Dapat dinyalakan di Pengaturan"]
+];
+const SIMPAN=[
+  ["Simpan otomatis","Setiap catatan tersimpan di peramban perangkat ini. Catatan hilang bila data peramban dihapus"],
+  ...(DRIVE?[["Simpan ke Drive","Berkas di Drive berubah saat Anda memilih Simpan ke Drive atau menekan Ctrl+S"],["Belum disimpan ke Drive","Ada suntingan di peramban yang belum masuk ke berkas Drive"],["Di peramban saja","Catatan belum punya berkas di Drive"]]
+  :[["Simpan ke komputer","Satu catatan menjadi satu berkas .md. Di Chrome dan Edge, simpanan berikutnya memperbarui berkas yang sama"],["Folder cadangan","Setiap catatan disalin otomatis ke folder pilihan. Perlu Chrome atau Edge di komputer. Suntingan pada berkas di folder tidak masuk ke Tulis"]]),
+  ["Cadangkan semua catatan","Semua catatan menjadi satu berkas .json, yang dapat dibuka lewat Pulihkan cadangan"],
+  ["Baru dihapus","Catatan yang dihapus masih dapat dipulihkan selama 30 hari"]
 ];
 let cheatBuilt=false;
 function buildCheat(){
   if(cheatBuilt) return; cheatBuilt=true;
   const keep=allowRemote; allowRemote=false;
-  let h='<section><h3>Sintaks</h3><table class="cheat"><thead><tr><th>Elemen</th><th>Tulis</th><th>Hasil</th></tr></thead><tbody>';
+  const tb=(t,a)=>'<section class="full"><h3>'+t+'</h3><table class="cheat k"><tbody>'+a.map(([k,d])=>"<tr><td>"+esc(k)+"</td><td>"+esc(d)+"</td></tr>").join("")+"</tbody></table></section>";
+  let h=tb("Alur kerja",GUIDE)+tb("Penyimpanan",SIMPAN)+'<section><h3>Sintaks</h3><p class="note">Berlaku di kedua mode. Di Dokumen, sintaks yang diketik langsung berubah menjadi format.</p><table class="cheat"><thead><tr><th>Elemen</th><th>Tulis</th><th>Hasil</th></tr></thead><tbody>';
   for(const [n,ex] of CHEAT) h+="<tr><td>"+esc(n)+"</td><td><pre>"+esc(ex)+'</pre></td><td><div class="md">'+render(ex)+"</div></td></tr>";
   h+='</tbody></table></section><section><h3>Pintasan</h3><p class="note">Di Mac, Ctrl adalah Cmd dan Alt adalah Option.</p><table class="cheat k"><tbody>';
   for(const [k,d] of KEYS) h+="<tr><td>"+k.split(" / ").map(x=>/Klik|terpilih/.test(x)?esc(x):"<kbd>"+esc(x)+"</kbd>").join(" / ")+"</td><td>"+esc(d)+"</td></tr>";
-  $("cheatBody").innerHTML='<div class="cheatx"><p class="note">Sintaks ini berlaku di kedua mode. Di Dokumen, sintaks yang diketik langsung berubah menjadi format.</p><button type="button" class="sec" id="sampleBtn">Buka Mengenal Tulis</button></div>'+h+"</tbody></table></section>"; allowRemote=keep;
-  $("sampleBtn").onclick=()=>{ setCheat(false); addNote({t:SAMPLE}); };
+  $("cheatBody").innerHTML=h+"</tbody></table></section>"; allowRemote=keep;
 }
 function setCheat(o){
   const d=$("cheatp"); if(o===d.open) return; if(o){ buildCheat(); d.showModal(); $("cheatBody").scrollTop=0; } else d.close();
@@ -2964,14 +3026,14 @@ let oldTitle=null;
 addEventListener("beforeprint",()=>{ ["kalimat","kalimat-kini","cari","cari-kini"].forEach(n=>paint(n,[])); pv.querySelectorAll(".flash").forEach(e=>e.classList.remove("flash")); clearTimeout(pvT); renderPreview(); applyPrintCss(); fitTables(); if(oldTitle===null) oldTitle=document.title; document.title=baseName(); });
 addEventListener("afterprint",()=>{ updateStats(); vPaint(); if(oldTitle!==null){ document.title=oldTitle; oldTitle=null; } });
 async function doPrint(){
-  if(!src.value.trim()){ toast("Belum ada teks untuk diekspor."); return; }
+  if(!src.value.trim()){ toast("Belum ada teks untuk diunduh."); return; }
   if(document.fonts){ const f=[FONTS[S.font][0]]; if(pv.querySelector("code")) f.push('"Source Code Pro"'); try{ await Promise.all(f.flatMap(n=>["","bold ","italic ","italic bold "].map(x=>document.fonts.load(x+"12pt "+n)))); }catch(e){} }
   window.print();
 }
 function openPdf(kb){
   const tip=(l,t)=>'<span class="info" tabindex="0" role="button" aria-label="Keterangan '+l+'" data-tip="'+t+'">i</span>';
   const sel=(k,l,op,t)=>'<div class="fld"><label for="pdf_'+k+'">'+l+(t||"")+'</label><select id="pdf_'+k+'" data-k="'+k+'">'+op.map(([v,x])=>'<option value="'+v+'">'+x+"</option>").join("")+"</select></div>";
-  const d=openDlg("Ekspor PDF",sel("paper","Kertas",[["a4","A4"],["f4","F4 (21,5 × 33 cm)"],["letter","Letter"]])
+  const d=openDlg("Unduh PDF",sel("paper","Kertas",[["a4","A4"],["f4","F4 (21,5 × 33 cm)"],["letter","Letter"]])
    +sel("margin","Margin",[["15","Sempit (1,5 cm)"],["20","Normal (2 cm)"],["25","Lebar (2,5 cm)"],["30","Ekstra (3 cm)"]])
    +sel("pt","Ukuran huruf",[10,11,12,13,14].map(x=>[x,x+" pt"]),tip("ukuran huruf","Terpisah dari ukuran huruf di layar. Huruf di dalam tabel otomatis 1 pt lebih kecil."))
    +sel("align","Perataan",[["left","Rata kiri"],["justify","Rata kiri-kanan"]],tip("perataan","Berlaku untuk paragraf dan daftar. Judul dan isi tabel tidak berubah."))
@@ -2992,18 +3054,18 @@ function openPdf(kb){
   d.querySelector("select").focus();
 }
 const MENU={
-  new:()=>{ if(src.value.trim()||M.name) addNote({}); focusEd(); },
+  new:()=>{ if(src.value.trim()||M.name) addNote({}); mulai=true; helloUI(); focusEd(); },
+  sample:()=>addNote({t:SAMPLE,name:SAMPLE_NAME}),
   open:pickFile, save:saveFile, backup, restore:()=>$("fileB").click(), full:goFull, focus:()=>setFocus(true), cheat:()=>setCheat(true),
   find:()=>openFind(false), outline:()=>$("toggleOutline").click(),
-  exp:()=>openPop(POPS[1]), disp:()=>openPop(POPS[4]),
   dlhtml:dlHtml,
   dlmd:dlMd,
   pdf:()=>openPdf()
 };
 
 /* ---------- Menu ---------- */
-const OPENERS="#menuBtn,#dispBtn,#expBtn,#paraBtn,#insBtn";
-const POPS=[["menuBtn","menuPop"],["expBtn","expMenu"],["paraBtn","paraPop"],["insBtn","insPop"],["dispBtn","dispPop"]].map(([b,p])=>({btn:$(b),pop:$(p)}));
+const OPENERS="#saved,#menuBtn,#dispBtn,#expBtn,#paraBtn,#insBtn";
+const POPS=[["menuBtn","menuPop"],["expBtn","expMenu"],["paraBtn","paraPop"],["insBtn","insPop"],["dispBtn","dispPop"],["saved","savePop"]].map(([b,p])=>({btn:$(b),pop:$(p)}));
 function closePops(except){ let c=false; for(const x of POPS) if(x!==except&&!x.pop.hidden){ x.pop.hidden=true; x.btn.setAttribute("aria-expanded","false"); c=true; } return c; }
 function placePop(x){
   const r=x.btn.getBoundingClientRect(), p=x.pop, W=body.clientWidth, H=body.clientHeight, side=x.btn.closest("#tools")&&!mqMobile.matches&&/left|right/.test(S.tb); p.style.top=p.style.bottom="auto"; p.style.maxHeight="none";
@@ -3017,7 +3079,8 @@ function paraMore(o){ $("paraMore").hidden=!o; $("moreBtn").hidden=o; $("moreBtn
 $("moreBtn").addEventListener("mousedown",e=>e.preventDefault());
 $("moreBtn").onclick=e=>{ paraMore(true); placePop(POPS[2]); if(!e.detail) $("paraMore").querySelector("button").focus(); };
 const popItems=x=>[...x.pop.querySelectorAll("button,input,select")].filter(e=>e.offsetWidth);
-function openPop(x,kb){ closePops(x); hideTip(); x.back=null; if(x.pop.id==="menuPop") fillMenu(); if(x.pop.id==="paraPop") paraMore(!!$("paraMore").querySelector(".on")); x.pop.hidden=false; x.btn.setAttribute("aria-expanded","true"); placePop(x); x.pop.scrollTop=0; if(kb){ const f=popItems(x)[0]; if(f) f.focus(); } }
+function openPop(x,kb){ closePops(x); hideTip(); x.back=null; if(x.pop.id==="menuPop") fillMenu(); if(x.pop.id==="savePop"){ fillMenu(); fillSave(); } if(x.pop.id==="paraPop") paraMore(!!$("paraMore").querySelector(".on")); x.pop.hidden=false; x.btn.setAttribute("aria-expanded","true"); placePop(x); x.pop.scrollTop=0; if(kb){ const f=popItems(x)[0]; if(f) f.focus(); } }
+$("hello").addEventListener("mousedown",e=>e.preventDefault()); $("hello").addEventListener("click",e=>{ const b=e.target.closest("[data-m]"); if(b) MENU[b.dataset.m](); });
 for(const x of POPS){
   x.btn.addEventListener("mousedown",e=>e.preventDefault());
   x.btn.addEventListener("click",e=>{ x.pop.hidden?openPop(x,e.detail===0):closePops(); });
@@ -3028,7 +3091,13 @@ for(const x of POPS){
   });
 }
 document.addEventListener("pointerdown",e=>{ if(!e.target.closest(".pop,"+OPENERS)) closePops(); },true);
-function fillMenu(){ flush(); $("nq").value=""; showName(); $("saveMi").title=fh?"Menyimpan ke "+fh.h.name:window.showSaveFilePicker?"Pilih tempat penyimpanan di komputer":"Mengunduh berkas .md"; $("saveMi").querySelector("span").textContent=fh?"Simpan ke "+fh.h.name:"Simpan berkas"; $("saveMi").querySelector("small").textContent=fileOld()?"belum diperbarui":"Ctrl+S"; showPage("main"); }
+function miText(b,l,e){ const s=b.querySelector("span"), m=document.createElement("em"); m.textContent=e; s.replaceChildren(l,m); }
+function fillMenu(){
+  flush(); $("nq").value=""; showName(); const n=allNotes().length, st=DV&&M.stored?DV.st(M.id,src.value):"", d=fileOld();
+  if(DRIVE) miText($("saveMi"),"Simpan ke Drive",st?DV.nm(M.id)+(st==="lama"?", belum diperbarui":", sudah sama"):"Pilih folder tujuan");
+  else miText($("saveMi"),"Simpan ke komputer",fh?fh.h.name+(d?", belum diperbarui":d===false?", sudah sama":""):window.showSaveFilePicker?"Menjadi berkas .md":"Mengunduh berkas .md");
+  const l=bkGet().last; $("bkMi").disabled=!n; miText($("bkMi"),"Cadangkan semua catatan",n?n+" catatan, "+(l?"terakhir "+bkText():"belum pernah dicadangkan"):"Belum ada catatan"); showPage("main");
+}
 function showPage(p,kb){ document.querySelectorAll("#menuPop .pg").forEach(x=>{ x.hidden=x.dataset.p!==p; }); $("nameM").hidden=p!=="main"; if(p==="main") listNotes(); if(p==="trash") listTrash(); folderUI(); if(!$("menuPop").hidden) placePop(POPS[0]); $("menuPop").scrollTop=0; if(kb){ const f=popItems(POPS[0])[0]; if(f) f.focus(); } }
 $("menuPop").addEventListener("click",e=>{ const b=e.target.closest("[data-pg]"); if(b) showPage(b.dataset.pg,e.detail===0); });
 const ago=t=>{ const a=new Date(), b=new Date(t), d=Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5); return !t?"":d<1?b.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}):d===1?"kemarin":d<7?d+" hari lalu":b.toLocaleDateString("id-ID",{day:"numeric",month:"short",year:a.getFullYear()===b.getFullYear()?undefined:"numeric"}); };
@@ -3038,7 +3107,7 @@ function listNotes(){
   const L=q?all.filter(n=>(n.name+" "+n.title+" "+n.t).toLowerCase().includes(q)):all;
   if(!L.length){ const p=document.createElement("p"); p.textContent=q?"Tidak ada catatan yang cocok.":"Catatan muncul di sini setelah ada isinya."; box.append(p); return; }
   for(const n of L){
-    const nm=n.name||n.title||"Catatan tanpa judul", r=document.createElement("div"), b=document.createElement("button"), s=document.createElement("span"), a=document.createElement("small"); r.className="row"; b.type="button"; b.className="mi"+(n.id===M.id?" cur":""); if(n.id===M.id) b.setAttribute("aria-current","true"); s.textContent=nm; b.title=nm; a.textContent=ago(n.upd); b.append(s,a); b.onclick=()=>{ closePops(); if(n.id!==M.id){ const seen=(jget(PKEY)||{})[n.id]; openNote(n.id); if(!seen&&fine.matches) focusEd(); } }; r.append(b);
+    const nm=n.name||n.title||"Catatan tanpa judul", r=document.createElement("div"), b=document.createElement("button"), s=document.createElement("span"), a=document.createElement("small"); r.className="row"; b.type="button"; b.className="mi"+(n.id===M.id?" cur":""); if(n.id===M.id) b.setAttribute("aria-current","true"); s.textContent=nm; b.title=nm; a.textContent=DV&&({"":"belum di Drive",lama:"belum diperbarui"})[DV.st(n.id,n.t)]||ago(n.upd); b.append(s,a); b.onclick=()=>{ closePops(); if(n.id!==M.id){ const seen=(jget(PKEY)||{})[n.id]; openNote(n.id); if(!seen&&fine.matches) focusEd(); } }; r.append(b);
     const m=document.createElement("button"), ra=document.createElement("div"); m.type="button"; m.className="b rm"; m.innerHTML=svg("more"); m.setAttribute("aria-label","Pilihan untuk "+nm); m.setAttribute("aria-expanded","false"); ra.className="ra"; m.onclick=()=>{ const o=!r.classList.contains("open"); box.querySelectorAll(".row.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".rm").setAttribute("aria-expanded","false"); }); r.classList.toggle("open",o); m.setAttribute("aria-expanded",o); if(o) r.scrollIntoView({block:"nearest"}); }; r.append(m,ra);
     for(const [i,l,f] of [["dup","Gandakan",()=>{ writeNote(Object.assign({},n,{id:uid(),name:(nm+" (salinan)").slice(0,80),upd:Date.now(),born:Date.now()})); listNotes(); }],["trash","Hapus",()=>{ delNote(n.id); listNotes(); }]]){ const k=document.createElement("button"); k.type="button"; k.className="b"; k.innerHTML=svg(i)+"<span>"+l+"</span>"; k.title=l; k.setAttribute("aria-label",l+" "+nm); k.onclick=f; ra.append(k); }
     box.append(r);
@@ -3061,7 +3130,7 @@ function layout(){
   if(m||(W-tw)/2>=Math.max(l,r)) l=r=0;
   $("work").style.paddingLeft=l+"px"; $("work").style.paddingRight=r+"px";
 }
-const dockH=()=>S.tbShow&&!body.classList.contains("focus")&&(mqMobile.matches||S.tb==="bottom")?84:28;
+const dockH=()=>S.tbShow&&!body.classList.contains("focus")&&(mqMobile.matches||S.tb==="bottom")?mqMobile.matches?120:84:28;
 function goFull(){ if(document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().then(()=>{ if(navigator.keyboard&&navigator.keyboard.lock) return navigator.keyboard.lock(["Escape"]); }).catch(()=>{}); } /* Chrome dan Edge: Esc diteruskan ke halaman agar bisa bekerja bertahap */
 if(!root.requestFullscreen){ $("fullBtn").remove(); $("fullMi").remove(); }else{ $("fullBtn").onclick=goFull; document.addEventListener("fullscreenchange",()=>{ $("fullBtn").setAttribute("aria-pressed",!!document.fullscreenElement); if(!document.fullscreenElement&&navigator.keyboard&&navigator.keyboard.unlock) navigator.keyboard.unlock(); }); }
 const fine=matchMedia("(hover:hover) and (pointer:fine)");
@@ -3090,6 +3159,7 @@ document.querySelectorAll("#statsPanel details").forEach(d=>{ d.open=!!S.det[d.i
 const inFocus=()=>body.classList.contains("focus");
 const panel=(open,toggle)=>()=>{ closePops(); if(inFocus()){ setFocus(false); if(open()) return; } toggle(); };
 const ALT={
+  n:()=>{ closePops(); MENU.new(); },
   m:()=>{ closePops(); setMode(isV()?"edit":"preview"); },
   a:()=>setFocus(!inFocus()),
   t:f=>{ const x=POPS[4]; if(x.pop.hidden){ openPop(x,true); x.back=f; } else{ closePops(); if(x.back) x.back.focus({preventScroll:true}); } },
@@ -3104,6 +3174,7 @@ document.addEventListener("keydown",e=>{
     if(a){ e.preventDefault(); ACT[a](); return; }
   }
   if(mod&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="s"){ e.preventDefault(); if(!document.querySelector("dialog[open]")) saveFile(); return; }
+  if(mod&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="o"){ e.preventDefault(); if(!e.repeat&&!dlg&&!document.querySelector("dialog[open]")){ closePops(); pickFile(); } return; }
   if(mod&&!e.altKey&&inText&&(e.key.toLowerCase()==="z"||!e.shiftKey&&e.key.toLowerCase()==="y")){ e.preventDefault(); undo(e.shiftKey||e.key.toLowerCase()==="y"); return; }
   if(mod&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="f"&&!e.defaultPrevented){ e.preventDefault(); openFind(true); return; }
   if(e.ctrlKey&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==="h"){ e.preventDefault(); if(document.querySelector("dialog[open]")) return; openFind(inText); if(fq.value) $("fr").focus(); return; }
@@ -3139,7 +3210,7 @@ addEventListener("resize",()=>{ bubble.hidden=true; const x=POPS.find(x=>!x.pop.
 let first=null;
 { let id=null; try{ id=sessionStorage.getItem("nulis.id"); }catch(e){} const all=allNotes(), n=all.find(n=>n.id===id)||all.find(n=>n.id===S.last)||all[0];
   if(n) first=Object.assign(n,{stored:true});
-  else first={id:uid(),t:own?"":SAMPLE}; }
+  else first={id:uid(),t:""}; }
 /* Pilihan lama: light menjadi putih, dark menjadi gelap. Tanpa pilihan, warna perangkat dibaca sekali lalu disimpan. */
 if(!THEMES.includes(S.theme)) S.theme=S.theme==="light"?"putih":S.theme==="dark"||matchMedia("(prefers-color-scheme: dark)").matches?"gelap":"putih";
 if(!FONTS[S.font]) S.font="inter";
@@ -3166,19 +3237,20 @@ if(fine.matches&&!src.value.trim()) focusEd();
 setTimeout(bkCheck,1500); setInterval(bkCheck,36e5);
 
 /* ---------- Sambungan ke Drive (aktif bila halaman dibuka lewat Apps Script) ---------- */
-if(window.google&&google.script&&google.script.run){
+if(DRIVE){
   const DKEY="nulis.drive";
-  const D=jget(DKEY)||{}; /* id catatan -> {f: id berkas, m: waktu ubah, h: sidik isi, crlf} */
+  const D=jget(DKEY)||{}; /* id catatan -> {f: id berkas, m: waktu ubah, h: sidik isi, crlf, n: nama berkas} */
   const keep=()=>put(DKEY,JSON.stringify(D));
   const call=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
   const gagal=e=>{ console.warn(e); toast("Drive gagal diakses: "+(e&&e.message||e),{label:"Unduh .md",fn:dlMd,ms:10000}); };
   const lf=t=>t.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
-  const link=(id,r,text,crlf)=>{ D[id]={f:r.id||D[id].f,m:r.m,h:mark(text),crlf}; keep(); };
+  const link=(id,r,text,crlf)=>{ D[id]={f:r.id||D[id].f,m:r.m,h:mark(text),crlf,n:r.name||(D[id]||{}).n}; keep(); setSaveState(); };
+  DV={st:(id,t)=>!D[id]?"":mark(t)===D[id].h?"sama":"lama",nm:id=>D[id]&&D[id].n||"Berkas ini"};
 
-  const box=document.createElement("dialog"); document.body.appendChild(box);
+  const box=document.createElement("dialog"); box.id="dvBox"; document.body.appendChild(box);
   box.style.cssText="width:min(440px,92vw);max-height:80vh;overflow:auto";
   const el=(tag,text,cls)=>{ const e=document.createElement(tag); if(text) e.textContent=text; if(cls) e.className=cls; return e; };
-  const item=(label,fn)=>{ const b=el("button","","mi"); b.type="button"; b.style.width="100%"; b.appendChild(el("span",label)); b.onclick=fn; return b; };
+  const item=(icon,label,fn)=>{ const b=el("button","","mi"); b.type="button"; b.innerHTML=svg(icon); b.title=label; b.appendChild(el("span",label)); b.onclick=fn; return b; };
 
   /* mode "open": pilih berkas; mode "save": pilih folder tujuan catatan baru */
   async function browse(mode,folderId){
@@ -3186,10 +3258,11 @@ if(window.google&&google.script&&google.script.run){
     box.replaceChildren(el("p","Memuat…"));
     let r; try{ r=await call("sbList",folderId||null); }catch(e){ box.close(); gagal(e); return; }
     if(!box.open) return;
-    box.replaceChildren(el("h2",(mode==="save"?"Simpan di ":"")+r.name));
-    if(r.parent) box.appendChild(item("◀ Kembali",()=>browse(mode,r.parent)));
-    for(const f of r.folders) box.appendChild(item("▶ "+f.name,()=>browse(mode,f.id)));
-    if(mode==="open") for(const f of r.files) box.appendChild(item(f.name,()=>{ box.close(); openDrive(f.id); }));
+    const L=el("div","","lst"); box.replaceChildren(el("h2",mode==="save"?"Simpan ke Drive":"Buka dari Drive"),el("p","Folder: "+r.name,"dvh"),L);
+    if(r.parent) L.appendChild(item("back","Kembali",()=>browse(mode,r.parent)));
+    for(const f of r.folders) L.appendChild(item("folder",f.name,()=>browse(mode,f.id)));
+    if(mode==="open") for(const f of r.files) L.appendChild(item("doc",f.name,()=>{ box.close(); openDrive(f.id); }));
+    if(!r.folders.length&&!(mode==="open"&&r.files.length)) L.appendChild(el("p",mode==="open"?"Folder ini kosong.":"Tidak ada subfolder."));
     const act=el("div","","act");
     const x=el("button","Tutup","sec"); x.type="button"; x.onclick=()=>box.close(); act.appendChild(x);
     if(mode==="save"){ const s=el("button","Simpan di sini","pri"); s.type="button"; s.onclick=()=>{ box.close(); createIn(r.id); }; act.appendChild(s); }
@@ -3253,11 +3326,8 @@ if(window.google&&google.script&&google.script.run){
   saveFile=async()=>{ if(D[M.id]) await push(M.id); else browse("save"); };
   MENU.save=()=>saveFile();
   MENU.drive=()=>browse("open");
-  const nb=document.querySelector('#menuPop [data-m="new"]'), db=item("Buka dari Second Brain",null);
-  db.dataset.m="drive"; db.onclick=null; nb.after(db);
-  $("saveMi").querySelector("span").textContent="Simpan ke Drive";
-  const tip=document.querySelector("#menuPop .info");
-  if(tip) tip.dataset.tip="Catatan disimpan otomatis di peramban ini. Berkas di Drive berubah saat Anda memilih Simpan ke Drive atau menekan Ctrl+S.";
+  document.querySelector("#menuPop .info").dataset.tip="Catatan disimpan otomatis di peramban ini. Berkas di Drive berubah saat Anda memilih Simpan ke Drive atau menekan Ctrl+S.";
+  setSaveState();
   document.addEventListener("visibilitychange",()=>{ if(!document.hidden) segarkan(); });
   setTimeout(segarkan,800);
 }
