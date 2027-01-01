@@ -1760,7 +1760,7 @@ function normObj(o){
   if(o.t==='box')return{...b,k:KINDS[o.k]?o.k:'text',html:clean(String(o.html||'')),s:normStyle(o.s),fill:okCol(o.fill,'none'),line:okCol(o.line,'none'),lw:num(o.lw,2,0,100),dash:o.dash?1:0,ar:o.ar?num(o.ar,undefined,.05,20):undefined};
   if(o.t==='eq')return{...b,tex:String(o.tex||'').slice(0,20000),z:num(o.z,32,2,3000),c:okCol(o.c,'auto'),fill:okCol(o.fill,'none'),line:okCol(o.line,'none'),lw:num(o.lw,1.5,0,100)};
   if(o.t==='doc')return{...b,v:['j','c','p'].includes(o.v)?o.v:'c',md:rapiMd(o.md||''),...(o.n?{n:String(o.n).slice(0,120)}:{}),f:FONTS[o.f]?o.f:BF,z:num(o.z,15,2,600),fill:okCol(o.fill,'none'),line:okCol(o.line,'auto'),lw:num(o.lw,1,0,100)};
-  if(o.t==='web')return{...b,a:String(o.a),...(o.n?{n:String(o.n).slice(0,120)}:{}),h:num(o.h,300,1),sk:num(o.sk,1,.0001,1e4),fill:'none',line:'auto',lw:num(o.lw,1,0,100)};
+  if(o.t==='web')return{...b,a:String(o.a),...(o.n?{n:String(o.n).slice(0,120)}:{}),h:num(o.h,300,1),sk:num(o.sk,1,.0001,1e4),fill:'none',line:'auto',lw:num(o.sk,1,.0001,1e4)};
   if(o.t==='table'&&Array.isArray(o.cells)&&Array.isArray(o.cols)){const nc=clamp(o.cols.length,1,60);const cells=o.cells.slice(0,1000).map(r=>Array.from({length:nc},(_,i)=>clean(String((Array.isArray(r)&&r[i])||''))));if(!cells.length)return null;const cols=o.cols.slice(0,nc).map(v=>num(v,100,10));return{...b,w:cols.reduce((p,c)=>p+c,0),cols,rows:cells.map((_,i)=>num((o.rows||[])[i],0,0)),cells,s:normStyle(o.s),line:okCol(o.line,'gray'),lw:num(o.lw,1,0,40),head:o.head?1:0,hl:o.hl?1:undefined,hf:okCol(o.hf,'#e6e6e6'),fill:okCol(o.fill,'none')}}
   return null;
 }
@@ -2706,6 +2706,7 @@ function webPenuh(){const e=hidup3.get(webOn);if(e&&e.f.requestFullscreen)e.f.re
 /* ketukan di luar halaman mengakhirinya, kecuali pada zoom dan pesan */
 document.addEventListener('pointerdown',e=>{if(webOn&&!(e.target.closest&&e.target.closest('#webBar,#zoom,#toast')))webSelesai()},true);
 function renderWeb(o,el){
+  o.lw=o.sk; /* garis tepi ikut mengecil dan membesar bersama isinya */
   const c=dokWarna(o),st=el.style,v=el.children[1],f=el.children[2],g=v.firstChild,w=hidup3.get(o.id),on=webOn===o.id,s=webSampul(o),r=Math.min(16,o.w/2,o.h/2);
   st.height=o.h+'px';st.fontSize=15*o.sk+'px';st.color=c.t;for(const[k,x]of[['lw',o.lw+'px'],['tp',c.l],['dt',c.t],['dl',c.g],['dm',c.m],['ds',c.s]])st.setProperty('--'+k,x);
   v.style.height=Math.max(0,o.h-WF*o.sk)+'px';v.style.borderRadius='0 0 '+r+'px '+r+'px';f.style.height=WF*o.sk+'px';
@@ -2725,7 +2726,7 @@ const bukaKartu=o=>o.t==='web'?webJalan(o):bukaDok(o);
 const webUkuran=()=>W>760?[960,540]:[400,520];
 function tambahWeb(t,n,c){
   setMode('susun');setTool('select');c=c||toW(W/2,H/2);const[pw,ph]=webUkuran(),k=+(Math.min(1,W*(W>760?.6:.86)/pw,H*.6/(ph+WF))/V.z).toPrecision(5),w=r2(pw*k),hh=r2((ph+WF)*k);
-  const o=put({id:uid(),t:'web',a:webSimpan(t),...(n?{n}:{}),x:r2(c.x-w/2),y:r2(c.y-hh/2),w,h:hh,sk:k,fill:'none',line:'auto',lw:r2(1/V.z)});setSel([o.id]);commit();return o;
+  const o=put({id:uid(),t:'web',a:webSimpan(t),...(n?{n}:{}),x:r2(c.x-w/2),y:r2(c.y-hh/2),w,h:hh,sk:k,fill:'none',line:'auto',lw:k});setSel([o.id]);commit();return o;
 }
 /* menunggu halaman termuat lalu sampulnya jadi */
 const webTunggu=o=>new Promise(r=>{const e=webHidup(o);if(e.siap)r(webPotret(o.id,400));else e.f.addEventListener('load',()=>r(webPotret(o.id,900)),{once:true})});
